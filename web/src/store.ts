@@ -59,3 +59,15 @@ export const actions = {
   },
   reset() { set(empty()); },
 };
+
+/** Išsaugo (perrašo) mano komandos įrašą turui, jei jis pasikeitė. Kviečiama tik iki termino. */
+export function saveRoundRecord(rec: import("./types").MyRoundRecord) {
+  const prev = state.history?.[String(rec.round)];
+  const same = prev && JSON.stringify({ ...prev, savedAt: "" }) === JSON.stringify({ ...rec, savedAt: "" });
+  if (same) return;
+  // Laikome paskutinius 40 turų.
+  const hist = { ...(state.history ?? {}), [String(rec.round)]: rec };
+  const keys = Object.keys(hist).sort((a, b) => +a - +b);
+  for (const k of keys.slice(0, Math.max(0, keys.length - 40))) delete hist[k];
+  set({ history: hist });
+}

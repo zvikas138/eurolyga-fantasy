@@ -143,12 +143,24 @@ Tikėtini taškai = bazė × minutės × varžovas × namai/išvyka × pergalės
 - **namai / išvyka** – koeficientas iš duomenų;
 - **pergalės bonusas** – +10 % × pergalės tikimybė (iš komandų taškų skirtumo);
 - **trauma** – nežais 0, abejotinas 0.5, tikėtinai žais 0.9;
-- **dviguba savaitė** – kiekvienas Eurolygos turas yra atskiras fantasy turas, todėl dvigubą savaitę
-  mainai gali būti vertinami abiem turams kartu (perjungiklis „Savaitė“).
+- **komandos draugų traumos** – kai nežais reguliariai žaidžiantis žaidėjas, pusė jo produkcijos
+  (alpha 0.5) perskirstoma likusiems, tos pačios pozicijos žaidėjams – 3 kartus daugiau. Jei žaidėjas
+  nežaidžia jau seniai, jo nebuvimas jau atsispindi draugų formoje ir antrą kartą neskaičiuojamas.
+  Backtest'e su tikrais nebuvimais tai pagerino žaidėjų eiliškumą (koreliaciją) ir panaikino
+  sistemingą komandos draugų prognozių sumažinimą. Rankinis traumos žymėjimas programėlėje
+  iškart perskaičiuoja ir draugų prognozes;
+- **keli turai į priekį** – mainai ir ideali komanda gali būti vertinami 1, 2 ar 3 turams
+  (svoriai 1 / 0.85 / 0.7: tolimesni turai mažiau patikimi, be to, dar bus mainų). Taip renkami
+  žaidėjai, kurių kelios artimiausios rungtynės palankios, ir mažiau švaistoma mainų.
 
 **Backtest** (`data/backtest.json`, programėlėje „Tvarkaraštis“): kiekvienas praėjęs turas
 prognozuojamas tik iš ankstesnių duomenų ir lyginamas su tikrais taškais bei paprastu sezono vidurkiu
 (vid. absoliuti paklaida, koreliacija, kiek top-20 atspėta).
+
+**Tikras tikslumas** (`data/history/`, `data/tracking.json`): prieš kiekvieno turo terminą prognozės
+„užšaldomos“, o po turo palyginamos su realiais taškais. Rodoma ir kiek surinko siūlyta ideali komanda
+bei geriausia įmanoma komanda (žinant rezultatus). Programėlė taip pat įsimena jūsų rekomenduotą
+penketą ir kapitoną prieš terminą ir po turo parodo, kiek jie realiai surinko („Tvarkaraštis“ → „Mano rezultatai“).
 
 ---
 

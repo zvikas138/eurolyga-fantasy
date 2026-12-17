@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { AppData } from "../data";
-import { injuryStatus, priceOf, projFor } from "../lib/effective";
-import { fmtDateTime, fullName, INJ_LT, num, POS_LT } from "../lib/fmt";
+import { effective, injuryStatus, priceOf, projFor } from "../lib/effective";
+import { fmtDateTime, fullName, INJ_LT, num, POS_LT, shortName } from "../lib/fmt";
 import { actions, useUser } from "../store";
 import type { InjuryStatus, Player } from "../types";
 import { Bars, InjuryBadge } from "./ui";
@@ -57,7 +57,13 @@ export function PlayerCard({ p, data }: { p: Player; data: AppData }) {
       )) : <div className="muted">Komanda šiame ture nežaidžia</div>}
 
       <h3>Kodėl?</h3>
-      <ul className="why">{p.why.map((w, i) => <li key={i}>{w}</li>)}</ul>
+      <ul className="why">
+        {(nextRound ? effective(data, user).boostFrom.get(p.id)?.[String(nextRound)] ?? [] : [])
+          .filter(([, v]) => v >= 0.3).map(([src, v]) => (
+            <li key={"b" + src}>Komandos draugas {shortName(data.byId.get(src)?.name ?? src)} nežais/abejotinas: +{v.toFixed(1)} tšk.</li>
+          ))}
+        {p.why.filter((w) => !w.startsWith("Komandos draugas")).map((w, i) => <li key={i}>{w}</li>)}
+      </ul>
 
       <h3>Paskutinės rungtynės ({isCoach ? "trenerio taškai" : "fantasy taškai"})</h3>
       <Bars values={p.log.slice(-10).map((g) => g.fp)} labels={p.log.slice(-10).map((g) => g.opp)} />

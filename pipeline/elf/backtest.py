@@ -93,3 +93,47 @@ def default_grid() -> list[dict]:
         grid.append({**PARAMS, "form_share": fs, "minutes_exp": me, "prior_games": pg})
     # Pirmas – dabartiniai parametrai.
     return [PARAMS] + grid
+
+
+def eval_absences(rows, games, prev_rows, pos_of, alphas=(0.0, 0.25, 0.5, 0.75, 1.0),
+                  first_round=5, rot_min=0.6):
+    """Įvertina absence_boosts: laikome, kad iš anksto žinojome, kurie reguliarūs žaidėjai
+    (žaidė ≥ rot_min paskutinių komandos rungtynių) nežais. Lyginame MAE su įvairiais alpha –
+    visiems žaidusiems ir tik tiems, kuriems boost'as pritaikytas."""
+    from .model import absence_boosts
+    starts = round_starts(games)
+    res = {a: {"pred": [], "act": [], "aff_pred": [], "aff_act": []} for a in alphas}
+    n_absent = 0
+    for rnd in sorted({r["round"] for r in rows}):
+        if rnd < first_round or rnd not in starts:
+            continue
+        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd])
+        fx = fixtures_by_team(games, rnd)
+        actual = {r["id"]: r for r in rows if r["round"] == rnd and r["min"] > 0}
+        by_team: dict[str, list[dict]] = defaultdict(list)
+        for pid, team in ctx.team_of_last.items():
+            if team not in fx or ctx.rot.get(pid, 0) <= 0:
+                continue
+            played = pid in actual and actual[pid]["team"] == team
+            absent = 0.0 if played else (1.0 if ctx.rot[pid] >= rot_min else None)
+            if absent is None:
+                continue  # retai žaidžiantis – neaišku, ar "traumuotas"
+            pr = ctx.project(pid, team, rnd, fixtures=fx)["proj"]
+            by_team[team].append({"id": pid, "pos": pos_of.get(pid, "F"), "base": pr,
+                                  "rot": ctx.rot[pid], "absent": absent})
+        for team, tp in by_team.items():
+            n_absent += sum(1 for t in tp if t["absent"] >= 1)
+            for a in alphas:
+                boosts = absence_boosts(tp, a, ctx.p["absence_same_pos_w"])
+                for t in tp:
+                    if t["absent"] >= 1 or t["id"] not in actual:
+                        continue
+                    b = sum(v for _, v in boosts.get(t["id"], []))
+                    res[a]["pred"].append(t["base"] + b)
+                    res[a]["act"].append(actual[t["id"]]["fp"])
+                    if t["id"] in boosts:
+                        res[a]["aff_pred"].append(t["base"] + b)
+                        res[a]["aff_act"].append(actual[t["id"]]["fp"])
+    return {"absences": n_absent,
+            "by_alpha": [{"alpha": a, "all": _metrics(v["pred"], v["act"]),
+                          "affected": _metrics(v["aff_pred"], v["aff_act"])} for a, v in res.items()]}

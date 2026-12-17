@@ -1,6 +1,7 @@
 import { Card } from "../components/ui";
 import type { AppData } from "../data";
-import { fmtDay, fmtTime, ago } from "../lib/fmt";
+import { fmtDay, fmtTime, ago, shortName } from "../lib/fmt";
+import { roundPlayed, scoreRecord } from "../lib/history";
 import { useUser } from "../store";
 
 export function Schedule({ data }: { data: AppData }) {
@@ -35,6 +36,36 @@ export function Schedule({ data }: { data: AppData }) {
           </Card>
         );
       })}
+      <MyResults data={data} />
+      <Card title="Tikras tikslumas (užšaldytos prognozės)">
+        {!data.tracking?.rounds.length ? (
+          <div className="muted small">Prognozės užšaldomos prieš kiekvieno turo terminą ir po turo palyginamos su realiais taškais.
+            Pirmi rezultatai atsiras, kai baigsis pirmas sekamas turas.</div>
+        ) : (
+          <>
+            <table className="tbl">
+              <thead><tr><th>Turas</th><th>Paklaida</th><th>Vidurkio</th><th>Top-20</th><th>Ideali: prog./real.</th><th>Geriausia</th></tr></thead>
+              <tbody>
+                {[...data.tracking.rounds].reverse().map((r) => (
+                  <tr key={r.round}>
+                    <td>{r.round}</td>
+                    <td className={r.model.mae <= r.baseline.mae ? "good" : "bad"}>{r.model.mae}</td>
+                    <td>{r.baseline.mae}</td>
+                    <td>{Math.round(r.top20_model * 100)} %</td>
+                    <td>{r.ideal_pred?.toFixed(0) ?? "—"} / {r.ideal_actual?.toFixed(0) ?? "—"}</td>
+                    <td>{r.hindsight_best?.toFixed(0) ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {data.tracking.summary.rounds ? (
+              <div className="muted small">Vidutiniškai per {data.tracking.summary.rounds} t.: modelio paklaida {data.tracking.summary.model_mae},
+                paprasto vidurkio – {data.tracking.summary.baseline_mae}; top-20 atspėta {Math.round((data.tracking.summary.top20_model ?? 0) * 100)} %
+                (vidurkis – {Math.round((data.tracking.summary.top20_baseline ?? 0) * 100)} %). „Geriausia“ – maksimumas, žinant rezultatus.</div>
+            ) : null}
+          </>
+        )}
+      </Card>
       <Card title="Modelio tikslumas (backtest)">
         {!bt?.season ? <div className="muted">Dar neapskaičiuota.</div> : (
           <>
@@ -60,5 +91,41 @@ export function Schedule({ data }: { data: AppData }) {
         ))}
       </Card>
     </div>
+  );
+}
+
+function MyResults({ data }: { data: AppData }) {
+  const user = useUser();
+  const recs = Object.values(user.history ?? {}).filter((r) => roundPlayed(data, r.round)).sort((a, b) => b.round - a.round);
+  if (!recs.length) {
+    return (
+      <Card title="Mano rezultatai">
+        <div className="muted small">Kai įvesite komandą, prieš kiekvieno turo terminą programėlė įsimins rekomenduotą penketą ir kapitoną,
+          o po turo parodys, kiek jie surinko.</div>
+      </Card>
+    );
+  }
+  return (
+    <Card title="Mano rezultatai">
+      <table className="tbl">
+        <thead><tr><th>Turas</th><th>Prognozė</th><th>Realiai</th><th>Kapitonas</th></tr></thead>
+        <tbody>
+          {recs.map((r) => {
+            const s = scoreRecord(r, data);
+            const cap = r.captain ? data.byId.get(r.captain) : null;
+            const capPts = s.rows.find((x) => x.id === r.captain)?.pts ?? 0;
+            return (
+              <tr key={r.round}>
+                <td>{r.round}</td>
+                <td>{r.projected.toFixed(1)}</td>
+                <td className={s.total >= r.projected ? "good" : "bad"}>{s.total.toFixed(1)}</td>
+                <td>{cap ? `${shortName(cap.name)} ${capPts.toFixed(0)}×2` : "—"}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <div className="muted small">Skaičiuojama su programėlės rekomenduotu penketu ir kapitonu (jei žaidime pasirinkote kitaip – realus rezultatas gali skirtis).</div>
+    </Card>
   );
 }

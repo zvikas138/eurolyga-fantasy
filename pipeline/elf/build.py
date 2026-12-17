@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 from . import collect
 from .collect import now_iso, write_json
-from .model import PARAMS, Context, fixtures_by_team, reasons
+from .model import PARAMS, Context, absence_boosts, fixtures_by_team, reasons
 from .optimizer import candidate_lists, optimize_squad
 from .settings import DATA, SEASON
 
@@ -145,26 +145,26 @@ def estimate_coach_prices(players: list[dict]) -> None:
             c["price_src"] = "įvertinta"
 
 
+HORIZON_WEIGHTS = [1.0, 0.85, 0.7]  # tolimesni turai – mažesnis svoris (neapibrėžtumas, dar bus mainų)
+
+
 def build_optimizer(players: list[dict], schedule: dict, rules: dict) -> dict:
-    """Ideali komanda kitam turui (ir visai dvigubai savaitei, jei tokia)."""
+    """Ideali komanda kitam turui ir keliems turams į priekį (svertinė suma)."""
     nxt = schedule["next_round"]
-    out = {"updated": now_iso(), "round": nxt, "ideal": None, "ideal_week": None,
-           "candidates": candidate_lists(players)}
+    out = {"updated": now_iso(), "round": nxt, "ideal": None, "ideal_h": None,
+           "horizon_weights": HORIZON_WEIGHTS, "candidates": candidate_lists(players)}
     pool = [p for p in players if p.get("price") is not None]
     if nxt is None or not pool:
         return out
     out["ideal"] = optimize_squad(pool, rules, points_key="proj")
-    rnd = next(r for r in schedule["rounds"] if r["round"] == nxt)
-    if rnd["double_week"]:
-        week = [str(r) for r in rnd["week_rounds"] if r >= nxt]
-        if len(week) > 1:
-            for p in pool:
-                f = PARAMS["injury_factor"].get((p.get("injury") or {}).get("status", "healthy"), 1.0)
-                p["_week"] = sum(p.get("proj_fit", {}).get(r, 0) for r in week) * f
-            out["ideal_week"] = {"rounds": [int(r) for r in week],
-                                 **(optimize_squad(pool, rules, points_key="_week") or {})}
-            for p in pool:
-                p.pop("_week", None)
+    rounds = sorted({r for p in pool for r in (p.get("proj_h") or {})}, key=int)[:len(HORIZON_WEIGHTS)]
+    if len(rounds) > 1:
+        for p in pool:
+            p["_h"] = sum(w * (p.get("proj_h") or {}).get(r, 0) for w, r in zip(HORIZON_WEIGHTS, rounds))
+        sol = optimize_squad(pool, rules, points_key="_h")
+        out["ideal_h"] = {"rounds": [int(r) for r in rounds], **sol} if sol else None
+        for p in pool:
+            p.pop("_h", None)
     return out
 
 
@@ -204,9 +204,32 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
             per_round[str(r)] = pr["proj"]
             if r == nxt:
                 detail = pr
+        p["proj_fit"] = per_round            # jei sveikas, be draugų traumų įtakos
+        p["rot"] = round(ctx.rot.get(p["id"], 0.0), 2)
+        p["_detail"] = detail
+
+    # Komandos draugų traumos: prarasta produkcija perskirstoma likusiems (žr. model.absence_boosts).
+    names = {p["id"]: p["name"] for p in players}
+    boosts: dict[str, dict[str, list]] = defaultdict(dict)   # id -> {round: [(from, pts)]}
+    by_team: dict[str, list[dict]] = defaultdict(list)
+    for p in players:
+        if p["pos"] != ["HC"]:
+            by_team[p["team"]].append(p)
+    for team, tps in by_team.items():
+        for r in rounds:
+            tp = [{"id": p["id"], "pos": (p["pos"] or ["F"])[0], "base": p["proj_fit"].get(str(r), 0),
+                   "rot": p["rot"], "absent": PARAMS["absence_prob"].get((p.get("injury") or {}).get("status", "healthy"), 0)}
+                  for p in tps]
+            for pid, lst in absence_boosts(tp, PARAMS["absence_alpha"], PARAMS["absence_same_pos_w"]).items():
+                boosts[pid][str(r)] = lst
+
+    for p in players:
+        detail = p.pop("_detail")
+        inj = (p.get("injury") or {}).get("status", "healthy")
         f = PARAMS["injury_factor"].get(inj, 1.0)
-        p["proj_fit"] = per_round            # jei sveikas (programėlė pritaiko traumos koeficientą)
-        p["proj"] = round(per_round.get(str(nxt), 0) * f, 1)
+        b = {r: sum(v for _, v in lst) for r, lst in boosts.get(p["id"], {}).items()}
+        p["proj"] = round((p["proj_fit"].get(str(nxt), 0) + b.get(str(nxt), 0)) * f, 1)
+        p["proj_h"] = {r: round((v + b.get(r, 0)) * f, 1) for r, v in p["proj_fit"].items()}
         p["std"] = round(detail.get("std", 6.0), 1) if detail else 6.0
         p["next"] = detail["games"] if detail else []
         if detail and p["pos"] != ["HC"]:
@@ -215,9 +238,23 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
         p["value"] = round(p["proj"] / p["price"], 2) if p.get("price") else None
         p["why"] = reasons(detail or {"games": [], "pos": None, "proj": 0}, p.get("injury"), p.get("price"),
                            dbl.get(nxt, False))
+        nb = boosts.get(p["id"], {}).get(str(nxt), [])
+        big = sorted([x for x in nb if x[1] >= 0.5], key=lambda x: -x[1])[:2]
+        for src, v in big:
+            p["why"].insert(0, f"Komandos draugas {short(names.get(src, src))} nežais/abejotinas: +{v:.1f} tšk.")
     return {"next_round": nxt, "rounds": rounds,
-            "injury_factor": PARAMS["injury_factor"], "params": {k: v for k, v in PARAMS.items()
-                                                                 if not isinstance(v, (dict, tuple))}}
+            "injury_factor": PARAMS["injury_factor"],
+            "absence": {"alpha": PARAMS["absence_alpha"], "same_pos_w": PARAMS["absence_same_pos_w"],
+                        "prob": PARAMS["absence_prob"]},
+            "params": {k: v for k, v in PARAMS.items() if not isinstance(v, (dict, tuple))}}
+
+
+def short(name: str) -> str:
+    if "," not in name:
+        return name
+    last, first = [x.strip() for x in name.split(",", 1)]
+    last = " ".join(w if w in {"II", "III", "IV", "JR"} else w.title() for w in last.split())
+    return f"{first[:1]}. {last}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -236,7 +273,14 @@ def main(argv: list[str] | None = None) -> int:
     model_info = add_projections(players, d, schedule)
     write_json(DATA / "schedule.json", schedule)
     write_json(DATA / "model.json", {"updated": now_iso(), **model_info})
-    write_json(DATA / "optimizer.json", build_optimizer(players, schedule, d["rules"]))
+    optimizer = build_optimizer(players, schedule, d["rules"])
+    write_json(DATA / "optimizer.json", optimizer)
+    from . import tracking
+    try:
+        tracking.snapshot(schedule, players, optimizer)
+        tracking.evaluate(d["rows"], d["coach_rows"], d["games"], d["rules"])
+    except Exception as e:  # noqa: BLE001 – sekimas neturi sustabdyti atnaujinimo
+        log.warning("Tikslumo sekimas nepavyko: %s", e)
     if args.backtest:
         write_json(DATA / "backtest.json", run_backtests(d, players))
     write_json(DATA / "players.json", {"updated": now_iso(), "season": SEASON, "players": players},

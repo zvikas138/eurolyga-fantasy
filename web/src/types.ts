@@ -24,6 +24,8 @@ export interface Player {
   log: GameLog[];
   proj: number;
   proj_fit: Record<string, number>;
+  proj_h?: Record<string, number>;
+  rot?: number;
   std: number;
   next: NextGame[];
   form?: number | null;
@@ -68,7 +70,7 @@ export interface OptimizerSolution {
 
 export interface OptimizerData {
   updated: string; round: number | null; ideal: OptimizerSolution | null;
-  ideal_week: OptimizerSolution | null; candidates: Record<Pos, string[]>;
+  ideal_h?: OptimizerSolution | null; horizon_weights?: number[]; candidates: Record<Pos, string[]>;
 }
 
 export interface Backtest {
@@ -78,7 +80,23 @@ export interface Backtest {
 }
 export interface Metrics { n: number; mae: number; rmse: number; bias: number; corr: number; top20_hit?: number }
 
-export interface ModelInfo { next_round: number; rounds: number[]; injury_factor: Record<InjuryStatus, number> }
+export interface ModelInfo {
+  next_round: number; rounds: number[]; injury_factor: Record<InjuryStatus, number>;
+  absence?: { alpha: number; same_pos_w: number; prob: Record<InjuryStatus, number> };
+}
+
+export interface TrackRound {
+  round: number; saved_at: string; model: Metrics; baseline: Metrics; top20_model: number; top20_baseline: number;
+  ideal_pred?: number; ideal_actual?: number; hindsight_best?: number | null;
+}
+export interface Tracking { updated: string; summary: { rounds?: number; model_mae?: number; baseline_mae?: number;
+  top20_model?: number; top20_baseline?: number }; rounds: TrackRound[] }
+
+/** Mano komandos įrašas turui (išsaugomas prieš terminą, įvertinamas po turo). */
+export interface MyRoundRecord {
+  round: number; savedAt: string; squad: string[]; starters: string[]; sixth: string | null;
+  captain: string | null; coach: string | null; projected: number;
+}
 
 /** Telefone saugoma būsena. */
 export interface UserState {
@@ -88,5 +106,6 @@ export interface UserState {
   transfersLeft: number;
   injuryOverrides: Record<string, InjuryStatus>;
   priceOverrides: Record<string, number>;
+  history?: Record<string, MyRoundRecord>;
   updatedAt: string;
 }

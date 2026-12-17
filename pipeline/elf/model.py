@@ -35,7 +35,44 @@ PARAMS = {
     "home_adv_pts": 3.0,        # namų pranašumas taškais pergalės tikimybei
     "margin_sd": 12.0,
     "injury_factor": {"out": 0.0, "doubtful": 0.5, "probable": 0.9, "healthy": 1.0},
+    # Traumų poveikis komandos draugams (žr. absence_boosts). alpha – kokia dalis
+    # nežaidžiančio žaidėjo produkcijos atitenka likusiems; parenkama backtest'u.
+    # Backtest (tikri nebuvimai, E2025 ir E2026): alpha 0.5 + same_pos_w 3 pakelia koreliaciją
+    # (0.488→0.494, 0.400→0.405) ir sumažina per mažo prognozavimo poslinkį; MAE beveik nekinta.
+    "absence_alpha": 0.5,
+    "absence_same_pos_w": 3.0,
+    "absence_prob": {"out": 1.0, "doubtful": 0.5, "probable": 0.1, "healthy": 0.0},
+    "rotation_n": 5,            # kiek paskutinių komandos rungtynių žiūrima "rotacijai"
 }
+
+
+def absence_boosts(team_players: list[dict], alpha: float, same_pos_w: float = 1.5) -> dict[str, list[tuple[str, float]]]:
+    """Kiek papildomų taškų gauna kiekvienas komandos žaidėjas dėl nežaidžiančių draugų.
+
+    team_players: [{id, pos, base, rot, absent}] – base: prognozė sveikam (1 turui),
+      rot: kokią dalį paskutinių komandos rungtynių žaidė (0..1),
+      absent: tikimybė, kad nežais (out 1, doubtful 0.5).
+    Prarandama produkcija = base × rot × absent (jei žaidėjas seniai nežaidžia, rot≈0 –
+    jo nebuvimas jau atsispindi draugų formoje). Ji × alpha paskirstoma likusiems pagal
+    base × rot (tos pačios pozicijos – × same_pos_w).
+    Grąžina {gavėjo id: [(nežaidžiančio id, taškai), ...]}.
+    Ta pati logika TypeScript'e: web/src/lib/boost.ts.
+    """
+    out: dict[str, list[tuple[str, float]]] = {}
+    for miss in team_players:
+        lost = max(0.0, miss["base"]) * miss["rot"] * miss["absent"] * alpha
+        if lost <= 0.01:
+            continue
+        recv = [t for t in team_players if t["id"] != miss["id"] and t["absent"] < 1 and t["rot"] > 0]
+        weights = [max(0.0, t["base"]) * t["rot"] * (1 - t["absent"]) *
+                   (same_pos_w if t["pos"] == miss["pos"] else 1.0) for t in recv]
+        tot = sum(weights)
+        if tot <= 0:
+            continue
+        for t, w in zip(recv, weights):
+            if w > 0:
+                out.setdefault(t["id"], []).append((miss["id"], lost * w / tot))
+    return out
 
 
 def phi(x: float) -> float:
@@ -169,6 +206,21 @@ class Context:
                 seen.add((r["code"], r["team"]))
                 tw[r["team"]].append(r["won"])
         self.win_rate = {t: sum(v) / len(v) for t, v in tw.items() if v}
+        # Rotacija: kokią dalį paskutinių N komandos rungtynių žaidėjas žaidė (min > 0).
+        team_games: dict[str, list[tuple[str, int]]] = defaultdict(list)
+        played_in: dict[str, set] = defaultdict(set)
+        for r in self.rows:
+            team_games[r["team"]].append((r["utc"] or "", r["code"]))
+            if r["min"] > 0:
+                played_in[r["id"]].add(r["code"])
+        self.last_codes = {t: [c for _, c in sorted(set(v))[-p["rotation_n"]:]] for t, v in team_games.items()}
+        self.team_of_last: dict[str, str] = {}
+        for r in self.rows:
+            self.team_of_last[r["id"]] = r["team"]
+        self.rot = {}
+        for pid, team in self.team_of_last.items():
+            codes = self.last_codes.get(team, [])
+            self.rot[pid] = sum(1 for c in codes if c in played_in[pid]) / len(codes) if codes else 0.0
 
     def project(self, pid: str, team: str, rnd: int, injury: str = "healthy",
                 fixtures: dict | None = None) -> dict:

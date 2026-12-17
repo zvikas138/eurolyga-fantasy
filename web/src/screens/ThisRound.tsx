@@ -6,7 +6,8 @@ import { bankOf, injuryStatus, priceOf, projFor, squadCost, toLPH } from "../lib
 import { ago, countdown, fmtDateTime, shortName } from "../lib/fmt";
 import { bestLineup, type Lineup } from "../lib/lineup";
 import { recommendPlan, suggestTransfers, type Plan } from "../lib/transfers";
-import { actions, useUser } from "../store";
+import { actions, saveRoundRecord, useUser } from "../store";
+import { roundPlayed, scoreRecord } from "../lib/history";
 import type { Player } from "../types";
 
 export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPlayer: (id: string) => void; goTeam: () => void }) {
@@ -17,9 +18,12 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 30000); return () => clearInterval(t); }, []);
 
-  const weekRounds = round?.double_week ? round.week_rounds.filter((r) => r >= (nextR ?? 0)) : [];
-  const [horizon, setHorizon] = useState<"round" | "week">("round");
-  const hRounds = horizon === "week" && weekRounds.length > 1 ? weekRounds : nextR ? [nextR] : [];
+  // Mainų horizontas: 1–3 turai; tolimesni turai sveriami mažiau (optimizer.horizon_weights).
+  const allRounds = (data.model?.rounds ?? (nextR ? [nextR] : [])).filter((r) => r >= (nextR ?? 0));
+  const [horizon, setHorizon] = useState<"1" | "2" | "3">(() => (localStorage.getItem("elf-horizon") as "1" | "2" | "3") || "2");
+  const setH = (h: "1" | "2" | "3") => { setHorizon(h); localStorage.setItem("elf-horizon", h); };
+  const hRounds = allRounds.slice(0, +horizon);
+  const weights = (data.optimizer?.horizon_weights ?? [1, 0.85, 0.7]).slice(0, hRounds.length);
 
   const squadPlayers = user.squad.map((id) => data.byId.get(id)).filter(Boolean) as Player[];
   const complete = squadPlayers.length === 11;
@@ -43,7 +47,7 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
       const squad = squadPlayers.map(lph);
       const inSquad = new Set(user.squad);
       const all = data.players.filter((p) => !inSquad.has(p.id) && priceOf(p, user) != null && !p.inactive).map(lph);
-      const total = (x: { projR: number[] }) => x.projR.reduce((a, b) => a + b, 0);
+      const total = (x: { projR: number[] }) => x.projR.reduce((a, b, i) => a + b * (weights[i] ?? 1), 0);
       const pool: typeof all = [];
       for (const pos of ["G", "F", "C", "HC"] as const) {
         const ofPos = all.filter((p) => p.pos.includes(pos));
@@ -51,13 +55,26 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
         const byVal = [...ofPos].sort((a, b) => total(b) / b.price - total(a) / a.price).slice(0, 10);
         for (const p of [...byPts, ...byVal]) if (!pool.includes(p)) pool.push(p);
       }
-      setPlans(suggestTransfers({ squad, pool, bank: bankOf(user, data), maxTransfers: maxT, rules: data.rules }));
+      setPlans(suggestTransfers({ squad, pool, bank: bankOf(user, data), maxTransfers: maxT, rules: data.rules,
+                                  weights, beam: hRounds.length > 1 ? 8 : 10 }));
       setBusy(false);
     }, 30);
     return () => clearTimeout(t);
   }, [user, data, horizon, maxT, complete]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rec = plans ? recommendPlan(plans) : null;
+
+  // Iki termino išsaugome rekomenduotą sudėtį – po turo palyginsime su realiais taškais.
+  useEffect(() => {
+    if (!complete || !lineup || !nextR || !sch.deadline || Date.now() >= new Date(sch.deadline).getTime()) return;
+    saveRoundRecord({ round: nextR, savedAt: new Date().toISOString(), squad: [...user.squad],
+      starters: lineup.starters, sixth: lineup.sixth, captain: lineup.captain, coach: lineup.coach,
+      projected: lineup.points });
+  }, [lineup, complete, nextR]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const lastRec = Object.values(user.history ?? {}).filter((r) => roundPlayed(data, r.round))
+    .sort((a, b) => b.round - a.round)[0];
+  const lastScore = lastRec ? scoreRecord(lastRec, data) : null;
   const nextGame = round?.games.find((g) => new Date(g.utc).getTime() > now);
   const stale = data.meta.any_stale;
 
@@ -79,6 +96,13 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
         {nextGame && <> · Artimiausios rungtynės: {nextGame.home} – {nextGame.away}, {fmtDateTime(nextGame.utc)}</>}
       </div>
 
+      {lastRec && lastScore && (
+        <div className="note">
+          {lastRec.round} turas: jūsų komanda (su rekomenduotu penketu ir kapitonu) surinko <b>{lastScore.total.toFixed(1)}</b> tšk.,
+          prognozė buvo {lastRec.projected.toFixed(1)}. Daugiau – „Tvarkaraštis“ → Rezultatai.
+        </div>
+      )}
+
       {!complete && (
         <Card title="Įveskite savo komandą">
           <p className="muted">Turite {squadPlayers.length}/11 (10 žaidėjų + treneris). Kol komanda nepilna, rodoma ideali komanda.</p>
@@ -93,10 +117,15 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
       )}
 
       {complete && (
-        <Card title="Siūlomi mainai" right={weekRounds.length > 1 && (
-          <Segmented value={horizon} onChange={setHorizon}
-            options={[{ v: "round", label: `${nextR} t.` }, { v: "week", label: `Savaitė (${weekRounds.join("+")})` }]} />
+        <Card title="Siūlomi mainai" right={allRounds.length > 1 && (
+          <Segmented value={horizon} onChange={setH}
+            options={(["1", "2", "3"] as const).slice(0, allRounds.length).map((v) => ({ v, label: v === "1" ? "1 turas" : `${v} turai` }))} />
         )}>
+          <div className="muted small">
+            {hRounds.length > 1
+              ? `Vertinama ${hRounds.join(", ")} turams (svoriai ${weights.join(" / ")}): renkami žaidėjai, kurie bus naudingi ne tik šį turą.`
+              : "Vertinamas tik artimiausias turas."}
+          </div>
           <div className="muted small">Liko mainų: {user.transfersLeft} · Bankas: {bankOf(user, data).toFixed(1)} kr. · Sudėties vertė: {squadCost(user.squad, user, data).toFixed(1)}</div>
           {maxT <= 0 && <div className="muted">Mainų neliko.</div>}
           {busy && <div className="muted">Skaičiuojama…</div>}
@@ -119,7 +148,9 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
                 );
               })}
               {pl.moves.map((m) => data.byId.get(m.in)!).map((n) => (
-                <div key={n.id} className="muted small why-line">{shortName(n.name)}: {n.why.slice(0, 2).join("; ")}</div>
+                <div key={n.id} className="muted small why-line">{shortName(n.name)}: {n.why.slice(0, 2).join("; ")}
+                  {hRounds.length > 1 && <> · {hRounds.map((r) => `${r} t.: ${projFor(n, r, user, data).toFixed(1)}`).join(", ")}</>}
+                </div>
               ))}
               <div className="row between">
                 <span className="muted small">Bankas po mainų: {pl.bankAfter.toFixed(1)}</span>
@@ -185,9 +216,9 @@ function MyLineup({ lineup, data, proj, openPlayer }: { lineup: Lineup; data: Ap
 
 function IdealTeam({ data, openPlayer, collapsed = false }: { data: AppData; openPlayer: (id: string) => void; collapsed?: boolean }) {
   const [open, setOpen] = useState(!collapsed);
-  const [which, setWhich] = useState<"round" | "week">("round");
+  const [which, setWhich] = useState<"round" | "h">("round");
   const user = useUser();
-  const sol = which === "week" && data.optimizer?.ideal_week?.players ? data.optimizer.ideal_week : data.optimizer?.ideal;
+  const sol = which === "h" && data.optimizer?.ideal_h?.players ? data.optimizer.ideal_h : data.optimizer?.ideal;
   if (!sol) return null;
   const lineup: Lineup = {
     starters: sol.players.filter((p) => p.role === "starter" || p.role === "captain").map((p) => p.id),
@@ -203,10 +234,13 @@ function IdealTeam({ data, openPlayer, collapsed = false }: { data: AppData; ope
     <Card title="Ideali komanda (100 kr.)" right={<button className="btn small" onClick={() => setOpen(!open)}>{open ? "Slėpti" : "Rodyti"}</button>}>
       {open && (
         <>
-          {data.optimizer?.ideal_week?.players && (
-            <Segmented value={which} onChange={setWhich} options={[{ v: "round", label: "Šis turas" }, { v: "week", label: "Visa savaitė" }]} />
+          {data.optimizer?.ideal_h?.players && (
+            <Segmented value={which} onChange={setWhich} options={[{ v: "round", label: "Šis turas" },
+              { v: "h", label: `${data.optimizer.ideal_h.rounds?.length ?? 3} turai` }]} />
           )}
-          <div className="muted small">Kaina {sol.cost.toFixed(1)} · tikėtina {sol.points.toFixed(1)} tšk. (apskaičiuota serveryje, be jūsų rankinių pataisymų)</div>
+          <div className="muted small">Kaina {sol.cost.toFixed(1)} · {which === "h" && data.optimizer?.ideal_h
+            ? `svertiniai ${sol.points.toFixed(1)} tšk. per ${data.optimizer.ideal_h.rounds?.join(", ")} turus`
+            : `tikėtina ${sol.points.toFixed(1)} tšk.`} (apskaičiuota serveryje, be jūsų rankinių pataisymų)</div>
           <Court lineup={lineup} data={data} proj={proj} onPick={openPlayer} />
           {[lineup.sixth, lineup.coach, ...lineup.bench].filter(Boolean).map((id) => {
             const p = data.byId.get(id!)!;

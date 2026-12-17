@@ -6,8 +6,8 @@ import { fullName, num, shortName } from "../lib/fmt";
 import { useUser } from "../store";
 import type { Player, Pos } from "../types";
 
-type Sort = "proj" | "value" | "form" | "price" | "fp";
-const SORT_LT: Record<Sort, string> = { proj: "Prognozė", value: "Vertė", form: "Forma", price: "Kaina", fp: "Vidurkis" };
+type Sort = "proj" | "proj3" | "value" | "form" | "price" | "fp";
+const SORT_LT: Record<Sort, string> = { proj: "Prognozė", proj3: "3 turai", value: "Vertė", form: "Forma", price: "Kaina", fp: "Vidurkis" };
 
 export function PlayerList({ data, onPick, fixedPos, compact = false, excludeIds }: {
   data: AppData; onPick: (id: string) => void; fixedPos?: Pos; compact?: boolean; excludeIds?: Set<string>;
@@ -29,6 +29,7 @@ export function PlayerList({ data, onPick, fixedPos, compact = false, excludeIds
       const price = priceOf(p, user);
       switch (sort) {
         case "proj": return pr;
+        case "proj3": return (data.model?.rounds ?? []).slice(0, 3).reduce((a, r) => a + projFor(p, r, user, data), 0);
         case "value": return price ? pr / price : -1;
         case "form": return p.form ?? p.fp;
         case "price": return price ?? -1;

@@ -22,28 +22,30 @@ export function squadValid(squad: LPH[], rules: Rules): boolean {
   return assignSlots(players, { G: rules.squad.G ?? SQUAD_NEED.G, F: rules.squad.F ?? SQUAD_NEED.F, C: rules.squad.C ?? SQUAD_NEED.C }) !== null;
 }
 
-/** Sudėties taškai per horizontą: kiekvienam turui atskirai parenkamas geriausias penketas. */
-export function squadPoints(squad: LPH[], rules: Rules): number {
+/**
+ * Sudėties taškai per horizontą: kiekvienam turui atskirai parenkamas geriausias penketas.
+ * weights – turų svoriai (tolimesni turai mažiau svarbūs; numatyta – visi po 1).
+ */
+export function squadPoints(squad: LPH[], rules: Rules, weights?: number[]): number {
   const n = squad[0]?.projR.length ?? 1;
   let total = 0;
   for (let r = 0; r < n; r++) {
-    total += bestLineup(squad.map((p) => ({ ...p, proj: p.projR[r] ?? 0 })), rules).points;
+    total += (weights?.[r] ?? 1) * bestLineup(squad.map((p) => ({ ...p, proj: p.projR[r] ?? 0 })), rules).points;
   }
   return Math.round(total * 10) / 10;
 }
 
-const sum = (a: number[]) => a.reduce((s, x) => s + x, 0);
 
 /**
  * Mainų paieška (beam search): kiekvienam mainų skaičiui k = 1..maxTransfers
  * randamas geriausias planas. Tikrinami biudžetas, pozicijos, ≤6 iš klubo.
  */
 export function suggestTransfers(opts: {
-  squad: LPH[]; pool: LPH[]; bank: number; maxTransfers: number; rules: Rules; beam?: number;
+  squad: LPH[]; pool: LPH[]; bank: number; maxTransfers: number; rules: Rules; beam?: number; weights?: number[];
 }): Plan[] {
-  const { squad, pool, bank, maxTransfers, rules } = opts;
+  const { squad, pool, bank, maxTransfers, rules, weights } = opts;
   const beamW = opts.beam ?? 10;
-  const base = squadPoints(squad, rules);
+  const base = squadPoints(squad, rules, weights);
   const byId = new Map<string, LPH>([...pool, ...squad].map((p) => [p.id, p]));
   type State = { ids: string[]; bank: number; moves: Move[]; points: number };
   let beam: State[] = [{ ids: squad.map((p) => p.id), bank, moves: [], points: base }];
@@ -57,20 +59,21 @@ export function suggestTransfers(opts: {
       const boughtNow = new Set(st.moves.map((m) => m.in));
       for (const out of cur) {
         if (boughtNow.has(out.id)) continue; // ką tik nupirkto neparduodame
-        const outSum = sum(out.projR);
+        const wsum = (x: LPH) => x.projR.reduce((a, v, i) => a + v * (weights?.[i] ?? 1), 0);
+        const outSum = wsum(out);
         const budget = st.bank + out.price;
         for (const cand of pool) {
           if (inSquad.has(cand.id) || cand.price > budget + 1e-9) continue;
           const isCoach = out.pos.includes("HC");
           if (isCoach !== cand.pos.includes("HC")) continue;
           if (!isCoach && !cand.pos.some((q) => out.pos.includes(q)) && cand.pos.length === 1 && out.pos.length === 1) continue;
-          if (sum(cand.projR) <= outSum + 0.05) continue; // prastesnis – nėra prasmės
+          if (wsum(cand) <= outSum + 0.05) continue; // prastesnis – nėra prasmės
           const ids = st.ids.map((id) => (id === out.id ? cand.id : id));
           const key = [...ids].sort().join(",");
           if (next.has(key)) continue;
           const sq = ids.map((id) => byId.get(id)!);
           if (!squadValid(sq, rules)) continue;
-          const points = squadPoints(sq, rules);
+          const points = squadPoints(sq, rules, weights);
           next.set(key, { ids, bank: Math.round((budget - cand.price) * 10) / 10,
                           moves: [...st.moves, { out: out.id, in: cand.id }], points });
         }

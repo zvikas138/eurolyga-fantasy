@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T08:55:38+00:00",
+ "updated": "2026-12-17T09:18:17+00:00",
  "next_round": 18,
  "rounds": [
   18,
@@ -11,6 +11,16 @@
   "doubtful": 0.5,
   "probable": 0.9,
   "healthy": 1.0
+ },
+ "absence": {
+  "alpha": 0.5,
+  "same_pos_w": 3.0,
+  "prob": {
+   "out": 1.0,
+   "doubtful": 0.5,
+   "probable": 0.1,
+   "healthy": 0.0
+  }
  },
  "params": {
   "form_n": 5,
@@ -28,6 +38,9 @@
   "minutes_exp": 0.0,
   "opp_shrink_games": 8.0,
   "home_adv_pts": 3.0,
-  "margin_sd": 12.0
+  "margin_sd": 12.0,
+  "absence_alpha": 0.5,
+  "absence_same_pos_w": 3.0,
+  "rotation_n": 5
  }
 }
