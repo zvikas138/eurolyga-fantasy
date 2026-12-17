@@ -104,6 +104,7 @@ export interface UserState {
   squad: string[];               // 10 žaidėjų + treneris (id)
   bank: number | null;           // likę kreditai (jei null – skaičiuojama 100 − sudėties kaina)
   transfersLeft: number;
+  transfersRound?: number | null; // kuriam turui galioja transfersLeft
   injuryOverrides: Record<string, InjuryStatus>;
   priceOverrides: Record<string, number>;
   history?: Record<string, MyRoundRecord>;

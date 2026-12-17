@@ -34,6 +34,11 @@ export const actions = {
   removeFromSquad(id: string) { set({ squad: state.squad.filter((x) => x !== id) }); },
   setSquad(ids: string[]) { set({ squad: ids }); },
   setBank(bank: number | null) { set({ bank }); },
+  /** Prasidėjus naujam turui mainų skaičius atstatomas į taisyklėse nurodytą (pvz. 4). */
+  syncRound(round: number | null, perRound: number) {
+    if (round == null || state.transfersRound === round) return;
+    set({ transfersRound: round, transfersLeft: state.transfersRound == null ? state.transfersLeft : perRound });
+  },
   setTransfersLeft(n: number) { set({ transfersLeft: Math.max(0, Math.min(99, n)) }); },
   /** Atlikti mainus: pakeičia sudėtį, koreguoja banką ir likusius mainus. */
   applyMoves(moves: { out: string; in: string }[], bankAfter: number) {

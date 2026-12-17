@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { actions } from "./store";
 import { PlayerCard } from "./components/PlayerCard";
 import { Sheet } from "./components/ui";
 import { useData } from "./data";
@@ -22,6 +23,9 @@ export default function App() {
   const { data, error, loading, reload } = useData();
   const [tab, setTab] = useState<Tab>(() => (localStorage.getItem("elf-tab") as Tab) || "round");
   const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => {
+    if (data) actions.syncRound(data.schedule.next_round, data.rules.transfers_per_round);
+  }, [data]);
   const go = (t: Tab) => { setTab(t); localStorage.setItem("elf-tab", t); window.scrollTo(0, 0); };
 
   if (!data) {
