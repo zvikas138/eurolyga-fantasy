@@ -173,6 +173,9 @@ h3 { font-size: 0.95rem; margin: 18px 0 6px; color: var(--muted); font-weight: 6
 .day { margin: 10px 0 4px; color: var(--muted); font-size: 0.85rem; text-transform: capitalize; }
 .game { display: flex; gap: 10px; padding: 8px 4px; border-top: 1px solid var(--line); }
 .game.mine { background: rgba(255, 122, 26, 0.08); }
+.game .fav { font-weight: 700; }
+.game .wp { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.legend { padding: 0 4px 12px; }
 .time { color: var(--accent); font-variant-numeric: tabular-nums; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .tbl th, .tbl td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; }

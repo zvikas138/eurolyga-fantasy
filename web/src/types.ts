@@ -48,8 +48,11 @@ export interface Round {
   round: number; start: string; end: string; played: boolean; started: boolean; week: string;
   double_week: boolean; week_rounds: number[];
   games: { code: number; utc: string; home: string; away: string; home_name: string; away_name: string;
-           played: boolean; home_score: number | null; away_score: number | null }[];
+           played: boolean; home_score: number | null; away_score: number | null; pred?: GamePred }[];
 }
+
+/** Rungtynių baigties prognozė: šeimininkų pergalės tikimybė ir tikėtinas skirtumas (frozen – užšaldyta prieš terminą). */
+export interface GamePred { p_home: number; margin: number; frozen?: boolean }
 
 export interface Schedule {
   season: string; updated: string; next_round: number | null; deadline: string | null;
@@ -77,7 +80,10 @@ export interface Backtest {
   updated: string; note: string;
   season?: { model: Metrics; baseline_season_avg: Metrics; per_round: ({ round: number; base_mae: number } & Metrics)[] };
   prev_season?: { model: Metrics; baseline_season_avg: Metrics };
+  win?: { season?: WinBacktest; prev_season?: WinBacktest };
 }
+export interface WinMetrics { n: number; accuracy: number; brier?: number; log_loss?: number; margin_mae?: number }
+export interface WinBacktest { model: WinMetrics | null; old_model: WinMetrics | null; home_always: WinMetrics | null }
 export interface Metrics { n: number; mae: number; rmse: number; bias: number; corr: number; top20_hit?: number }
 
 export interface ModelInfo {
@@ -88,9 +94,10 @@ export interface ModelInfo {
 export interface TrackRound {
   round: number; saved_at: string; model: Metrics; baseline: Metrics; top20_model: number; top20_baseline: number;
   ideal_pred?: number; ideal_actual?: number; hindsight_best?: number | null;
+  win?: { n: number; correct: number } | null;
 }
 export interface Tracking { updated: string; summary: { rounds?: number; model_mae?: number; baseline_mae?: number;
-  top20_model?: number; top20_baseline?: number }; rounds: TrackRound[] }
+  top20_model?: number; top20_baseline?: number; win_n?: number; win_correct?: number }; rounds: TrackRound[] }
 
 /** Mano komandos įrašas turui (išsaugomas prieš terminą, įvertinamas po turo). */
 export interface MyRoundRecord {

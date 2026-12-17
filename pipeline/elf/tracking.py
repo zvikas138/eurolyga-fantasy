@@ -33,6 +33,10 @@ def snapshot(schedule: dict, players: list[dict], optimizer: dict, now: datetime
         "players": {p["id"]: [p.get("proj", 0), p.get("fp", 0), p.get("price"), p["pos"], p["team"]]
                     for p in players},
         "ideal": optimizer.get("ideal"),
+        # rungtynių kodas -> [šeimininkų pergalės tikimybė, tikėtinas skirtumas]
+        "games": {str(g["code"]): [g["pred"]["p_home"], g["pred"]["margin"]]
+                  for r in schedule.get("rounds", []) if r["round"] == nxt
+                  for g in r["games"] if g.get("pred")},
     }
     path = HIST / f"pred_R{nxt}.json"
     write_json(path, doc, compact=True)
@@ -44,6 +48,30 @@ def _lineup_actual(sol: dict, actual: dict[str, float], rules: dict) -> float:
     mult = {"captain": m["captain"], "starter": m["starter"], "sixth": m["sixth_man"], "bench": m["bench"]}
     tot = sum(actual.get(p["id"], 0.0) * mult[p["role"]] for p in sol["players"])
     return round(tot + actual.get(sol["coach"], 0.0) * m["coach"], 1)
+
+
+def win_record(snap: dict, games: list[dict]) -> dict | None:
+    """Kiek užšaldytų rungtynių baigčių prognozių pasitvirtino."""
+    preds = snap.get("games") or {}
+    res = [(preds[str(g["code"])][0] >= 0.5) == (g["home_score"] > g["away_score"])
+           for g in games if g["round"] == snap["round"] and g["played"] and g["home_score"] is not None
+           and str(g["code"]) in preds]
+    return {"n": len(res), "correct": sum(res)} if res else None
+
+
+def attach_frozen_game_preds(schedule: dict) -> None:
+    """Sužaistoms rungtynėms prideda prieš terminą užšaldytą prognozę (kad matytųsi, ar atspėta)."""
+    if not HIST.exists():
+        return
+    for r in schedule["rounds"]:
+        f = HIST / f"pred_R{r['round']}.json"
+        if not r["started"] or not f.exists():
+            continue
+        preds = json.loads(f.read_text(encoding="utf-8")).get("games") or {}
+        for g in r["games"]:
+            pr = preds.get(str(g["code"]))
+            if g["played"] and pr:
+                g["pred"] = {"p_home": pr[0], "margin": pr[1], "frozen": True}
 
 
 def evaluate_round(snap: dict, rows: list[dict], coach_rows: list[dict], rules: dict, top_n: int = 20) -> dict | None:
@@ -101,10 +129,11 @@ def evaluate(rows: list[dict], coach_rows: list[dict], games: list[dict], rules:
         if not total or played < total:
             continue
         if rnd in cached and cached[rnd].get("saved_at") == snap["saved_at"]:
-            out.append(cached[rnd])          # jau įvertinta – neperskaičiuojame
-            continue
-        ev = evaluate_round(snap, rows, coach_rows, rules)
+            ev = cached[rnd]                 # jau įvertinta – neperskaičiuojame
+        else:
+            ev = evaluate_round(snap, rows, coach_rows, rules)
         if ev:
+            ev["win"] = win_record(snap, games)
             out.append(ev)
     out.sort(key=lambda r: r["round"])
     summary = {}
@@ -117,6 +146,10 @@ def evaluate(rows: list[dict], coach_rows: list[dict], games: list[dict], rules:
             "top20_model": round(sum(r["top20_model"] for r in out) / n, 2),
             "top20_baseline": round(sum(r["top20_baseline"] for r in out) / n, 2),
         }
+        wins = [r["win"] for r in out if r.get("win")]
+        if wins:
+            summary["win_n"] = sum(w["n"] for w in wins)
+            summary["win_correct"] = sum(w["correct"] for w in wins)
     doc = {"updated": now_iso(), "summary": summary, "rounds": out}
     write_json(DATA / "tracking.json", doc)
     return doc

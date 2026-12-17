@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 from . import collect
 from .collect import now_iso, write_json
-from .model import PARAMS, Context, absence_boosts, fixtures_by_team, reasons
+from .model import PARAMS, Context, absence_boosts, expected_margin, fixtures_by_team, reasons, win_prob
 from .optimizer import candidate_lists, optimize_squad
 from .settings import DATA, SEASON
 
@@ -202,6 +202,12 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
     ctx.apply_absences({p["id"]: (p.get("injury") or {}).get("status", "healthy")
                         for p in players if p["pos"] != ["HC"]})
     fx = {r: fixtures_by_team(d["games"], r) for r in rounds}
+    # Rungtynių baigčių prognozė (tvarkaraščiui): šeimininkų pergalės tikimybė ir tikėtinas skirtumas.
+    for rd in schedule["rounds"]:
+        for g in rd["games"]:
+            if not g["played"]:
+                g["pred"] = {"p_home": round(win_prob(g["home"], g["away"], True, ctx.ratings, ctx.p), 3),
+                             "margin": round(expected_margin(g["home"], g["away"], True, ctx.ratings, ctx.p), 1)}
     for p in players:
         inj = (p.get("injury") or {}).get("status", "healthy")
         per_round = {}
@@ -281,7 +287,6 @@ def main(argv: list[str] | None = None) -> int:
     schedule = build_schedule(d["games"])
     players = build_players(d)
     model_info = add_projections(players, d, schedule)
-    write_json(DATA / "schedule.json", schedule)
     write_json(DATA / "model.json", {"updated": now_iso(), **model_info})
     optimizer = build_optimizer(players, schedule, d["rules"])
     write_json(DATA / "optimizer.json", optimizer)
@@ -289,8 +294,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         tracking.snapshot(schedule, players, optimizer)
         tracking.evaluate(d["rows"], d["coach_rows"], d["games"], d["rules"])
+        tracking.attach_frozen_game_preds(schedule)
     except Exception as e:  # noqa: BLE001 – sekimas neturi sustabdyti atnaujinimo
         log.warning("Tikslumo sekimas nepavyko: %s", e)
+    write_json(DATA / "schedule.json", schedule)
     if args.backtest:
         write_json(DATA / "backtest.json", run_backtests(d, players))
     write_json(DATA / "players.json", {"updated": now_iso(), "season": SEASON, "players": players},

@@ -1,4 +1,5 @@
 import { Card } from "../components/ui";
+import type { Round } from "../types";
 import type { AppData } from "../data";
 import { fmtDay, fmtTime, ago, shortName } from "../lib/fmt";
 import { roundPlayed, scoreRecord } from "../lib/history";
@@ -18,24 +19,39 @@ export function Schedule({ data }: { data: AppData }) {
           const d = fmtDay(g.utc);
           days.set(d, [...(days.get(d) ?? []), g]);
         });
+        const judged = r.games.filter((g) => g.played && g.pred && g.home_score != null);
+        const hits = judged.filter((g) => hit(g)).length;
         return (
           <Card key={r.round} title={<>{r.round} turas {r.round === nxt && <span className="badge good">kitas</span>}</>}
-            right={r.double_week ? <span className="badge dbl">Dviguba savaitė ({r.week_rounds.join("+")})</span> : null}>
+            right={<>
+              {r.double_week && <span className="badge dbl">Dviguba savaitė ({r.week_rounds.join("+")})</span>}
+              {judged.length > 0 && <span className={`badge ${hits * 2 >= judged.length ? "up" : "down"}`}>atspėta {hits}/{judged.length}</span>}
+            </>}>
             {[...days.entries()].map(([d, gs]) => (
               <div key={d}>
                 <div className="day">{d}</div>
-                {gs.map((g) => (
-                  <div key={g.code} className={`game ${myTeams.has(g.home) || myTeams.has(g.away) ? "mine" : ""}`}>
-                    <span className="time">{fmtTime(g.utc)}</span>
-                    <span className="grow">{g.home_name} – {g.away_name}</span>
-                    {g.played && <b>{g.home_score}:{g.away_score}</b>}
-                  </div>
-                ))}
+                {gs.map((g) => {
+                  const favHome = g.pred ? g.pred.p_home >= 0.5 : null;
+                  return (
+                    <div key={g.code} className={`game ${myTeams.has(g.home) || myTeams.has(g.away) ? "mine" : ""}`}>
+                      <span className="time">{fmtTime(g.utc)}</span>
+                      <span className="grow">
+                        <span className={favHome === true ? "fav" : ""}>{g.home_name}</span> –{" "}
+                        <span className={favHome === false ? "fav" : ""}>{g.away_name}</span>
+                        {g.pred && !g.played && <span className="wp">{winText(g.pred)}</span>}
+                      </span>
+                      {g.played && <b>{g.home_score}:{g.away_score}</b>}
+                      {g.played && g.pred && <span className={hit(g) ? "good" : "bad"} title="ar prognozė prieš terminą pasitvirtino">{hit(g) ? "✓" : "✗"}</span>}
+                    </div>
+                  );
+                })}
               </div>
             ))}
           </Card>
         );
       })}
+      <div className="muted small legend">Paryškinta – favoritas; po pavadinimais – jo pergalės tikimybė ir tikėtinas taškų skirtumas.
+        ✓/✗ – ar pasitvirtino prieš terminą užšaldyta prognozė.</div>
       <MyResults data={data} />
       <Card title="Tikras tikslumas (užšaldytos prognozės)">
         {!data.tracking?.rounds.length ? (
@@ -61,7 +77,9 @@ export function Schedule({ data }: { data: AppData }) {
             {data.tracking.summary.rounds ? (
               <div className="muted small">Vidutiniškai per {data.tracking.summary.rounds} t.: modelio paklaida {data.tracking.summary.model_mae},
                 paprasto vidurkio – {data.tracking.summary.baseline_mae}; top-20 atspėta {Math.round((data.tracking.summary.top20_model ?? 0) * 100)} %
-                (vidurkis – {Math.round((data.tracking.summary.top20_baseline ?? 0) * 100)} %). „Geriausia“ – maksimumas, žinant rezultatus.</div>
+                (vidurkis – {Math.round((data.tracking.summary.top20_baseline ?? 0) * 100)} %). „Geriausia“ – maksimumas, žinant rezultatus.
+                {data.tracking.summary.win_n ? <> Rungtynių laimėtojai: atspėta {data.tracking.summary.win_correct}/{data.tracking.summary.win_n}
+                  ({Math.round((data.tracking.summary.win_correct ?? 0) / data.tracking.summary.win_n * 100)} %).</> : null}</div>
             ) : null}
           </>
         )}
@@ -78,6 +96,17 @@ export function Schedule({ data }: { data: AppData }) {
                 {bt.prev_season && <tr><td>Vidurkis (praeitas sez.)</td><td>{bt.prev_season.baseline_season_avg.mae}</td><td>{bt.prev_season.baseline_season_avg.corr}</td><td>{Math.round((bt.prev_season.baseline_season_avg.top20_hit ?? 0) * 100)} %</td></tr>}
               </tbody>
             </table>
+            {bt.win?.season?.model && (
+              <table className="tbl">
+                <thead><tr><th>Laimėtojai</th><th>Atspėta</th><th>Skirtumo paklaida</th></tr></thead>
+                <tbody>
+                  <tr><td>Modelis (šis sez.)</td><td>{pct(bt.win.season.model.accuracy)}</td><td>{bt.win.season.model.margin_mae}</td></tr>
+                  {bt.win.season.old_model && <tr><td>Senas modelis</td><td>{pct(bt.win.season.old_model.accuracy)}</td><td>{bt.win.season.old_model.margin_mae}</td></tr>}
+                  {bt.win.season.home_always && <tr><td>Visada šeimininkai</td><td>{pct(bt.win.season.home_always.accuracy)}</td><td>—</td></tr>}
+                  {bt.win.prev_season?.model && <tr><td>Modelis (praeitas sez.)</td><td>{pct(bt.win.prev_season.model.accuracy)}</td><td>{bt.win.prev_season.model.margin_mae}</td></tr>}
+                </tbody>
+              </table>
+            )}
             <div className="muted small">Kiekvienas turas prognozuotas tik iš ankstesnių duomenų. {bt.season.model.n} prognozių. {bt.note} Atnaujinta {ago(bt.updated)}.</div>
           </>
         )}
@@ -128,4 +157,20 @@ function MyResults({ data }: { data: AppData }) {
       <div className="muted small">Skaičiuojama su programėlės rekomenduotu penketu ir kapitonu (jei žaidime pasirinkote kitaip – realus rezultatas gali skirtis).</div>
     </Card>
   );
+}
+
+type Game = Round["games"][number];
+
+function hit(g: Game): boolean {
+  return !!g.pred && g.home_score != null && g.away_score != null && (g.pred.p_home >= 0.5) === (g.home_score > g.away_score);
+}
+
+function winText(p: NonNullable<Game["pred"]>): string {
+  const pr = Math.max(p.p_home, 1 - p.p_home);
+  const m = Math.abs(p.margin);
+  return `${Math.round(pr * 100)} %${m >= 1 ? ` · ~${m.toFixed(0)} tšk.` : ""}`;
+}
+
+function pct(x: number): string {
+  return `${(x * 100).toFixed(1)} %`;
 }

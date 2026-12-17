@@ -166,6 +166,9 @@ Backtest'as (kiekvienas turas prognozuojamas tik iš ankstesnių duomenų):
 | 2026–27 | **63.1 %** | 0.637 | 9.7 tšk. | 60.0 % (0.668) | 52.3 % |
 | 2025–26 | **63.0 %** | 0.635 | 9.2 tšk. | 62.2 % (0.638) | 64.1 % |
 
+Programėlėje „Tvarkaraštis“ prie kiekvienų būsimų rungtynių paryškintas favoritas, jo pergalės
+tikimybė ir tikėtinas skirtumas. Prieš turo terminą prognozės užšaldomos, o po rungtynių prie
+rezultato rodoma ✓ arba ✗ ir turo „atspėta X/10“.
 Didžiausią naudą duoda praeito sezono jėga sezono pradžioje. Traumų korekcija backtest'e beveik
 nieko nekeitė, todėl palikta maža.
 
