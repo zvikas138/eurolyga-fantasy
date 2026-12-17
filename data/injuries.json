@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:22:18+00:00",
+ "updated": "2026-12-17T12:28:40+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -775,8 +775,8 @@
   {
    "name": "Shaquielle McKissic",
    "team_name": "Olympiacos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 18",
    "note": "New signing (12.15)",
    "team": "OLY",
@@ -792,6 +792,17 @@
    "note": "Underwent a left knee meniscus injury, expected to be sidelined until the end of April.",
    "team": "OLY",
    "player_id": "010042",
+   "source": "basketnews"
+  },
+  {
+   "name": "Kostas Papanikolaou",
+   "team_name": "Olympiacos",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Set to miss Round 18 due to illness (tested positive for COVID-19)",
+   "team": "OLY",
+   "player_id": "001255",
    "source": "basketnews"
   },
   {
@@ -957,6 +968,17 @@
    "note": "DNP in Rounds 2-17 (coach's decision)",
    "team": "PAR",
    "player_id": "012453",
+   "source": "basketnews"
+  },
+  {
+   "name": "Robert Franks",
+   "team_name": "Partizan Mozzart Bet",
+   "label": "Uncertain",
+   "status": "doubtful",
+   "until": "Round 17",
+   "note": "DNP in Round 17 (coach's decision)",
+   "team": "PAR",
+   "player_id": "015400",
    "source": "basketnews"
   },
   {
