@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:23:10+00:00",
+ "updated": "2026-12-17T10:22:27+00:00",
  "next_round": 18,
  "rounds": [
   18,
@@ -38,7 +38,11 @@
   "minutes_exp": 0.0,
   "opp_shrink_games": 8.0,
   "home_adv_pts": 3.0,
-  "margin_sd": 12.0,
+  "margin_sd": 12.5,
+  "rating_half_life": 30.0,
+  "rating_ridge": 10.0,
+  "rating_carry": 1.0,
+  "team_absence_k": 0.1,
   "absence_alpha": 0.5,
   "absence_same_pos_w": 3.0,
   "rotation_n": 5
