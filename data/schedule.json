@@ -1,6 +1,6 @@
 {
  "season": "E2026",
- "updated": "2026-12-17T10:22:27+00:00",
+ "updated": "2026-12-17T10:32:13+00:00",
  "next_round": 18,
  "deadline": "2026-12-17T18:00:00Z",
  "live_round": null,
@@ -2144,7 +2144,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.614,
+      "margin": 3.6
+     }
     },
     {
      "code": 173,
@@ -2155,7 +2159,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.834,
+      "margin": 12.1
+     }
     },
     {
      "code": 172,
@@ -2166,7 +2174,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.297,
+      "margin": -6.7
+     }
     },
     {
      "code": 174,
@@ -2177,7 +2189,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.604,
+      "margin": 3.3
+     }
     },
     {
      "code": 176,
@@ -2188,7 +2204,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.512,
+      "margin": 0.4
+     }
     },
     {
      "code": 180,
@@ -2199,7 +2219,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.843,
+      "margin": 12.6
+     }
     },
     {
      "code": 179,
@@ -2210,7 +2234,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.369,
+      "margin": -4.2
+     }
     },
     {
      "code": 177,
@@ -2221,7 +2249,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.454,
+      "margin": -1.4
+     }
     },
     {
      "code": 175,
@@ -2232,7 +2264,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.764,
+      "margin": 9.0
+     }
     },
     {
      "code": 178,
@@ -2243,7 +2279,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.637,
+      "margin": 4.4
+     }
     }
    ]
   },
@@ -2268,7 +2308,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.336,
+      "margin": -5.3
+     }
     },
     {
      "code": 182,
@@ -2279,7 +2323,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.692,
+      "margin": 6.3
+     }
     },
     {
      "code": 184,
@@ -2290,7 +2338,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.252,
+      "margin": -8.4
+     }
     },
     {
      "code": 183,
@@ -2301,7 +2353,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.352,
+      "margin": -4.7
+     }
     },
     {
      "code": 185,
@@ -2312,7 +2368,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.378,
+      "margin": -3.9
+     }
     },
     {
      "code": 187,
@@ -2323,7 +2383,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.525,
+      "margin": 0.8
+     }
     },
     {
      "code": 188,
@@ -2334,7 +2398,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.473,
+      "margin": -0.8
+     }
     },
     {
      "code": 186,
@@ -2345,7 +2413,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.761,
+      "margin": 8.9
+     }
     },
     {
      "code": 189,
@@ -2356,7 +2428,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.529,
+      "margin": 0.9
+     }
     },
     {
      "code": 190,
@@ -2367,7 +2443,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.575,
+      "margin": 2.4
+     }
     }
    ]
   },
@@ -2392,7 +2472,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.616,
+      "margin": 3.7
+     }
     },
     {
      "code": 191,
@@ -2403,7 +2487,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.771,
+      "margin": 9.3
+     }
     },
     {
      "code": 192,
@@ -2414,7 +2502,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.328,
+      "margin": -5.6
+     }
     },
     {
      "code": 194,
@@ -2425,7 +2517,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.512,
+      "margin": 0.4
+     }
     },
     {
      "code": 195,
@@ -2436,7 +2532,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.701,
+      "margin": 6.6
+     }
     },
     {
      "code": 197,
@@ -2447,7 +2547,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.526,
+      "margin": 0.8
+     }
     },
     {
      "code": 198,
@@ -2458,7 +2562,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.608,
+      "margin": 3.4
+     }
     },
     {
      "code": 196,
@@ -2469,7 +2577,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.148,
+      "margin": -13.1
+     }
     },
     {
      "code": 199,
@@ -2480,7 +2592,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.538,
+      "margin": 1.2
+     }
     },
     {
      "code": 200,
@@ -2491,7 +2607,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.55,
+      "margin": 1.6
+     }
     }
    ]
   },
@@ -2516,7 +2636,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.697,
+      "margin": 6.5
+     }
     },
     {
      "code": 203,
@@ -2527,7 +2651,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.332,
+      "margin": -5.4
+     }
     },
     {
      "code": 204,
@@ -2538,7 +2666,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.374,
+      "margin": -4.0
+     }
     },
     {
      "code": 202,
@@ -2549,7 +2681,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.604,
+      "margin": 3.3
+     }
     },
     {
      "code": 206,
@@ -2560,7 +2696,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.776,
+      "margin": 9.5
+     }
     },
     {
      "code": 205,
@@ -2571,7 +2711,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.546,
+      "margin": 1.4
+     }
     },
     {
      "code": 210,
@@ -2582,7 +2726,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.506,
+      "margin": 0.2
+     }
     },
     {
      "code": 208,
@@ -2593,7 +2741,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.738,
+      "margin": 8.0
+     }
     },
     {
      "code": 207,
@@ -2604,7 +2756,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.856,
+      "margin": 13.3
+     }
     },
     {
      "code": 209,
@@ -2615,7 +2771,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.533,
+      "margin": 1.0
+     }
     }
    ]
   },
@@ -2641,7 +2801,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.503,
+      "margin": 0.1
+     }
     },
     {
      "code": 212,
@@ -2652,7 +2816,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.623,
+      "margin": 3.9
+     }
     },
     {
      "code": 213,
@@ -2663,7 +2831,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.312,
+      "margin": -6.1
+     }
     },
     {
      "code": 211,
@@ -2674,7 +2846,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.501,
+      "margin": 0.0
+     }
     },
     {
      "code": 218,
@@ -2685,7 +2861,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.561,
+      "margin": 1.9
+     }
     },
     {
      "code": 214,
@@ -2696,7 +2876,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.556,
+      "margin": 1.8
+     }
     },
     {
      "code": 216,
@@ -2707,7 +2891,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.62,
+      "margin": 3.8
+     }
     },
     {
      "code": 215,
@@ -2718,7 +2906,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.581,
+      "margin": 2.6
+     }
     },
     {
      "code": 219,
@@ -2729,7 +2921,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.525,
+      "margin": 0.8
+     }
     },
     {
      "code": 220,
@@ -2740,7 +2936,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.88,
+      "margin": 14.7
+     }
     }
    ]
   },
@@ -2766,7 +2966,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.559,
+      "margin": 1.9
+     }
     },
     {
      "code": 221,
@@ -2777,7 +2981,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.493,
+      "margin": -0.2
+     }
     },
     {
      "code": 225,
@@ -2788,7 +2996,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.793,
+      "margin": 10.2
+     }
     },
     {
      "code": 223,
@@ -2799,7 +3011,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.814,
+      "margin": 11.2
+     }
     },
     {
      "code": 224,
@@ -2810,7 +3026,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.804,
+      "margin": 10.7
+     }
     },
     {
      "code": 227,
@@ -2821,7 +3041,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.769,
+      "margin": 9.2
+     }
     },
     {
      "code": 226,
@@ -2832,7 +3056,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.591,
+      "margin": 2.9
+     }
     },
     {
      "code": 228,
@@ -2843,7 +3071,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.552,
+      "margin": 1.6
+     }
     },
     {
      "code": 229,
@@ -2854,7 +3086,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.402,
+      "margin": -3.1
+     }
     },
     {
      "code": 230,
@@ -2865,7 +3101,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.794,
+      "margin": 10.2
+     }
     }
    ]
   },
@@ -2890,7 +3130,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.527,
+      "margin": 0.8
+     }
     },
     {
      "code": 233,
@@ -2901,7 +3145,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.817,
+      "margin": 11.3
+     }
     },
     {
      "code": 240,
@@ -2912,7 +3160,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.899,
+      "margin": 16.0
+     }
     },
     {
      "code": 232,
@@ -2923,7 +3175,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.485,
+      "margin": -0.5
+     }
     },
     {
      "code": 236,
@@ -2934,7 +3190,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.847,
+      "margin": 12.8
+     }
     },
     {
      "code": 235,
@@ -2945,7 +3205,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.299,
+      "margin": -6.6
+     }
     },
     {
      "code": 234,
@@ -2956,7 +3220,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.724,
+      "margin": 7.4
+     }
     },
     {
      "code": 239,
@@ -2967,7 +3235,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.464,
+      "margin": -1.1
+     }
     },
     {
      "code": 238,
@@ -2978,7 +3250,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.677,
+      "margin": 5.8
+     }
     },
     {
      "code": 237,
@@ -2989,7 +3265,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.671,
+      "margin": 5.5
+     }
     }
    ]
   },
@@ -3014,7 +3294,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.406,
+      "margin": -3.0
+     }
     },
     {
      "code": 243,
@@ -3025,7 +3309,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.337,
+      "margin": -5.3
+     }
     },
     {
      "code": 245,
@@ -3036,7 +3324,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.894,
+      "margin": 15.6
+     }
     },
     {
      "code": 244,
@@ -3047,7 +3339,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.517,
+      "margin": 0.5
+     }
     },
     {
      "code": 242,
@@ -3058,7 +3354,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.445,
+      "margin": -1.7
+     }
     },
     {
      "code": 249,
@@ -3069,7 +3369,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.574,
+      "margin": 2.3
+     }
     },
     {
      "code": 246,
@@ -3080,7 +3384,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.295,
+      "margin": -6.7
+     }
     },
     {
      "code": 250,
@@ -3091,7 +3399,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.772,
+      "margin": 9.3
+     }
     },
     {
      "code": 248,
@@ -3102,7 +3414,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.534,
+      "margin": 1.1
+     }
     },
     {
      "code": 247,
@@ -3113,7 +3429,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.646,
+      "margin": 4.7
+     }
     }
    ]
   },
@@ -3139,7 +3459,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.482,
+      "margin": -0.6
+     }
     },
     {
      "code": 251,
@@ -3150,7 +3474,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.503,
+      "margin": 0.1
+     }
     },
     {
      "code": 256,
@@ -3161,7 +3489,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.662,
+      "margin": 5.2
+     }
     },
     {
      "code": 253,
@@ -3172,7 +3504,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.339,
+      "margin": -5.2
+     }
     },
     {
      "code": 255,
@@ -3183,7 +3519,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.382,
+      "margin": -3.8
+     }
     },
     {
      "code": 254,
@@ -3194,7 +3534,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.727,
+      "margin": 7.5
+     }
     },
     {
      "code": 257,
@@ -3205,7 +3549,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.395,
+      "margin": -3.3
+     }
     },
     {
      "code": 259,
@@ -3216,7 +3564,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.419,
+      "margin": -2.6
+     }
     },
     {
      "code": 258,
@@ -3227,7 +3579,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.805,
+      "margin": 10.7
+     }
     },
     {
      "code": 260,
@@ -3238,7 +3594,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.733,
+      "margin": 7.8
+     }
     }
    ]
   },
@@ -3264,7 +3624,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.693,
+      "margin": 6.3
+     }
     },
     {
      "code": 263,
@@ -3275,7 +3639,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.658,
+      "margin": 5.1
+     }
     },
     {
      "code": 262,
@@ -3286,7 +3654,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.735,
+      "margin": 7.8
+     }
     },
     {
      "code": 264,
@@ -3297,7 +3669,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.724,
+      "margin": 7.4
+     }
     },
     {
      "code": 270,
@@ -3308,7 +3684,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.875,
+      "margin": 14.4
+     }
     },
     {
      "code": 265,
@@ -3319,7 +3699,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.222,
+      "margin": -9.6
+     }
     },
     {
      "code": 267,
@@ -3330,7 +3714,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.477,
+      "margin": -0.7
+     }
     },
     {
      "code": 266,
@@ -3341,7 +3729,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.409,
+      "margin": -2.9
+     }
     },
     {
      "code": 269,
@@ -3352,7 +3744,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.492,
+      "margin": -0.3
+     }
     },
     {
      "code": 268,
@@ -3363,7 +3759,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.745,
+      "margin": 8.2
+     }
     }
    ]
   },
@@ -3388,7 +3788,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.748,
+      "margin": 8.3
+     }
     },
     {
      "code": 272,
@@ -3399,7 +3803,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.419,
+      "margin": -2.6
+     }
     },
     {
      "code": 273,
@@ -3410,7 +3818,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.424,
+      "margin": -2.4
+     }
     },
     {
      "code": 274,
@@ -3421,7 +3833,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.706,
+      "margin": 6.8
+     }
     },
     {
      "code": 275,
@@ -3432,7 +3848,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.459,
+      "margin": -1.3
+     }
     },
     {
      "code": 277,
@@ -3443,7 +3863,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.645,
+      "margin": 4.7
+     }
     },
     {
      "code": 276,
@@ -3454,7 +3878,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.716,
+      "margin": 7.1
+     }
     },
     {
      "code": 279,
@@ -3465,7 +3893,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.723,
+      "margin": 7.4
+     }
     },
     {
      "code": 278,
@@ -3476,7 +3908,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.464,
+      "margin": -1.1
+     }
     },
     {
      "code": 280,
@@ -3487,7 +3923,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.717,
+      "margin": 7.2
+     }
     }
    ]
   },
@@ -3512,7 +3952,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.802,
+      "margin": 10.6
+     }
     },
     {
      "code": 283,
@@ -3523,7 +3967,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.488,
+      "margin": -0.4
+     }
     },
     {
      "code": 282,
@@ -3534,7 +3982,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.708,
+      "margin": 6.8
+     }
     },
     {
      "code": 284,
@@ -3545,7 +3997,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.748,
+      "margin": 8.4
+     }
     },
     {
      "code": 281,
@@ -3556,7 +4012,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.529,
+      "margin": 0.9
+     }
     },
     {
      "code": 287,
@@ -3567,7 +4027,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.393,
+      "margin": -3.4
+     }
     },
     {
      "code": 290,
@@ -3578,7 +4042,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.731,
+      "margin": 7.7
+     }
     },
     {
      "code": 286,
@@ -3589,7 +4057,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.522,
+      "margin": 0.7
+     }
     },
     {
      "code": 289,
@@ -3600,7 +4072,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.421,
+      "margin": -2.5
+     }
     },
     {
      "code": 288,
@@ -3611,7 +4087,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.674,
+      "margin": 5.6
+     }
     }
    ]
   },
@@ -3637,7 +4117,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.72,
+      "margin": 7.3
+     }
     },
     {
      "code": 292,
@@ -3648,7 +4132,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.637,
+      "margin": 4.4
+     }
     },
     {
      "code": 295,
@@ -3659,7 +4147,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.568,
+      "margin": 2.1
+     }
     },
     {
      "code": 293,
@@ -3670,7 +4162,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.381,
+      "margin": -3.8
+     }
     },
     {
      "code": 296,
@@ -3681,7 +4177,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.398,
+      "margin": -3.2
+     }
     },
     {
      "code": 294,
@@ -3692,7 +4192,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.359,
+      "margin": -4.5
+     }
     },
     {
      "code": 298,
@@ -3703,7 +4207,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.699,
+      "margin": 6.5
+     }
     },
     {
      "code": 297,
@@ -3714,7 +4222,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.521,
+      "margin": 0.7
+     }
     },
     {
      "code": 299,
@@ -3725,7 +4237,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.491,
+      "margin": -0.3
+     }
     },
     {
      "code": 300,
@@ -3736,7 +4252,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.348,
+      "margin": -4.9
+     }
     }
    ]
   },
@@ -3762,7 +4282,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.435,
+      "margin": -2.0
+     }
     },
     {
      "code": 301,
@@ -3773,7 +4297,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.698,
+      "margin": 6.5
+     }
     },
     {
      "code": 305,
@@ -3784,7 +4312,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.786,
+      "margin": 9.9
+     }
     },
     {
      "code": 304,
@@ -3795,7 +4327,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.498,
+      "margin": -0.1
+     }
     },
     {
      "code": 302,
@@ -3806,7 +4342,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.623,
+      "margin": 3.9
+     }
     },
     {
      "code": 309,
@@ -3817,7 +4357,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.583,
+      "margin": 2.6
+     }
     },
     {
      "code": 307,
@@ -3828,7 +4372,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.624,
+      "margin": 3.9
+     }
     },
     {
      "code": 306,
@@ -3839,7 +4387,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.613,
+      "margin": 3.6
+     }
     },
     {
      "code": 310,
@@ -3850,7 +4402,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.882,
+      "margin": 14.8
+     }
     },
     {
      "code": 308,
@@ -3861,7 +4417,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.694,
+      "margin": 6.4
+     }
     }
    ]
   },
@@ -3886,7 +4446,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.706,
+      "margin": 6.8
+     }
     },
     {
      "code": 311,
@@ -3897,7 +4461,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.302,
+      "margin": -6.5
+     }
     },
     {
      "code": 315,
@@ -3908,7 +4476,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.678,
+      "margin": 5.8
+     }
     },
     {
      "code": 314,
@@ -3919,7 +4491,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.829,
+      "margin": 11.9
+     }
     },
     {
      "code": 312,
@@ -3930,7 +4506,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.649,
+      "margin": 4.8
+     }
     },
     {
      "code": 318,
@@ -3941,7 +4521,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.64,
+      "margin": 4.5
+     }
     },
     {
      "code": 316,
@@ -3952,7 +4536,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.555,
+      "margin": 1.7
+     }
     },
     {
      "code": 319,
@@ -3963,7 +4551,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.394,
+      "margin": -3.4
+     }
     },
     {
      "code": 317,
@@ -3974,7 +4566,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.411,
+      "margin": -2.8
+     }
     },
     {
      "code": 320,
@@ -3985,7 +4581,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.532,
+      "margin": 1.0
+     }
     }
    ]
   },
@@ -4011,7 +4611,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.746,
+      "margin": 8.3
+     }
     },
     {
      "code": 324,
@@ -4022,7 +4626,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.446,
+      "margin": -1.7
+     }
     },
     {
      "code": 322,
@@ -4033,7 +4641,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.505,
+      "margin": 0.2
+     }
     },
     {
      "code": 323,
@@ -4044,7 +4656,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.238,
+      "margin": -8.9
+     }
     },
     {
      "code": 326,
@@ -4055,7 +4671,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.599,
+      "margin": 3.1
+     }
     },
     {
      "code": 325,
@@ -4066,7 +4686,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.615,
+      "margin": 3.6
+     }
     },
     {
      "code": 327,
@@ -4077,7 +4701,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.756,
+      "margin": 8.6
+     }
     },
     {
      "code": 328,
@@ -4088,7 +4716,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.329,
+      "margin": -5.5
+     }
     },
     {
      "code": 330,
@@ -4099,7 +4731,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.818,
+      "margin": 11.3
+     }
     },
     {
      "code": 329,
@@ -4110,7 +4746,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.825,
+      "margin": 11.7
+     }
     }
    ]
   },
@@ -4136,7 +4776,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.631,
+      "margin": 4.2
+     }
     },
     {
      "code": 331,
@@ -4147,7 +4791,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.597,
+      "margin": 3.1
+     }
     },
     {
      "code": 332,
@@ -4158,7 +4806,11 @@
      "away_name": "Paris Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.321,
+      "margin": -5.8
+     }
     },
     {
      "code": 334,
@@ -4169,7 +4821,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.749,
+      "margin": 8.4
+     }
     },
     {
      "code": 338,
@@ -4180,7 +4836,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.735,
+      "margin": 7.8
+     }
     },
     {
      "code": 337,
@@ -4191,7 +4851,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.455,
+      "margin": -1.4
+     }
     },
     {
      "code": 335,
@@ -4202,7 +4866,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.51,
+      "margin": 0.3
+     }
     },
     {
      "code": 340,
@@ -4213,7 +4881,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.845,
+      "margin": 12.7
+     }
     },
     {
      "code": 336,
@@ -4224,7 +4896,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.731,
+      "margin": 7.7
+     }
     },
     {
      "code": 339,
@@ -4235,7 +4911,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.831,
+      "margin": 12.0
+     }
     }
    ]
   },
@@ -4260,7 +4940,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.274,
+      "margin": -7.5
+     }
     },
     {
      "code": 341,
@@ -4271,7 +4955,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.575,
+      "margin": 2.4
+     }
     },
     {
      "code": 342,
@@ -4282,7 +4970,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.471,
+      "margin": -0.9
+     }
     },
     {
      "code": 344,
@@ -4293,7 +4985,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.312,
+      "margin": -6.1
+     }
     },
     {
      "code": 346,
@@ -4304,7 +5000,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.586,
+      "margin": 2.7
+     }
     },
     {
      "code": 345,
@@ -4315,7 +5015,11 @@
      "away_name": "Besiktas Fuzul Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.71,
+      "margin": 6.9
+     }
     },
     {
      "code": 347,
@@ -4326,7 +5030,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.568,
+      "margin": 2.2
+     }
     },
     {
      "code": 349,
@@ -4337,7 +5045,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.463,
+      "margin": -1.2
+     }
     },
     {
      "code": 348,
@@ -4348,7 +5060,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.585,
+      "margin": 2.7
+     }
     },
     {
      "code": 350,
@@ -4359,7 +5075,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.776,
+      "margin": 9.5
+     }
     }
    ]
   },
@@ -4385,7 +5105,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.422,
+      "margin": -2.5
+     }
     },
     {
      "code": 356,
@@ -4396,7 +5120,11 @@
      "away_name": "Olympiacos Piraeus",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.484,
+      "margin": -0.5
+     }
     },
     {
      "code": 355,
@@ -4407,7 +5135,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.387,
+      "margin": -3.6
+     }
     },
     {
      "code": 353,
@@ -4418,7 +5150,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.723,
+      "margin": 7.4
+     }
     },
     {
      "code": 352,
@@ -4429,7 +5165,11 @@
      "away_name": "Panathinaikos AKTOR Athens",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.544,
+      "margin": 1.4
+     }
     },
     {
      "code": 358,
@@ -4440,7 +5180,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.741,
+      "margin": 8.1
+     }
     },
     {
      "code": 354,
@@ -4451,7 +5195,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.685,
+      "margin": 6.0
+     }
     },
     {
      "code": 357,
@@ -4462,7 +5210,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.692,
+      "margin": 6.3
+     }
     },
     {
      "code": 360,
@@ -4473,7 +5225,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.499,
+      "margin": -0.0
+     }
     },
     {
      "code": 359,
@@ -4484,7 +5240,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.612,
+      "margin": 3.6
+     }
     }
    ]
   },
@@ -4510,7 +5270,11 @@
      "away_name": "Crvena Zvezda Meridianbet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.578,
+      "margin": 2.5
+     }
     },
     {
      "code": 364,
@@ -4521,7 +5285,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.348,
+      "margin": -4.9
+     }
     },
     {
      "code": 362,
@@ -4532,7 +5300,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.206,
+      "margin": -10.2
+     }
     },
     {
      "code": 367,
@@ -4543,7 +5315,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.753,
+      "margin": 8.5
+     }
     },
     {
      "code": 365,
@@ -4554,7 +5330,11 @@
      "away_name": "Anadolu Efes Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.797,
+      "margin": 10.4
+     }
     },
     {
      "code": 363,
@@ -4565,7 +5345,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.706,
+      "margin": 6.8
+     }
     },
     {
      "code": 366,
@@ -4576,7 +5360,11 @@
      "away_name": "FC Barcelona",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.628,
+      "margin": 4.1
+     }
     },
     {
      "code": 368,
@@ -4587,7 +5375,11 @@
      "away_name": "Maccabi Rapyd Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.62,
+      "margin": 3.8
+     }
     },
     {
      "code": 370,
@@ -4598,7 +5390,11 @@
      "away_name": "Zalgiris Kaunas",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.787,
+      "margin": 10.0
+     }
     },
     {
      "code": 369,
@@ -4609,7 +5405,11 @@
      "away_name": "Dubai Basketball",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.494,
+      "margin": -0.2
+     }
     }
    ]
   },
@@ -4634,7 +5434,11 @@
      "away_name": "Fenerbahce Tarfin Istanbul",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.485,
+      "margin": -0.5
+     }
     },
     {
      "code": 374,
@@ -4645,7 +5449,11 @@
      "away_name": "Hapoel IBI Tel Aviv",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.462,
+      "margin": -1.2
+     }
     },
     {
      "code": 372,
@@ -4656,7 +5464,11 @@
      "away_name": "Armani Olimpia Milan",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.658,
+      "margin": 5.1
+     }
     },
     {
      "code": 373,
@@ -4667,7 +5479,11 @@
      "away_name": "Kosner Baskonia Vitoria-Gasteiz",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.566,
+      "margin": 2.1
+     }
     },
     {
      "code": 376,
@@ -4678,7 +5494,11 @@
      "away_name": "Real Madrid",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.552,
+      "margin": 1.6
+     }
     },
     {
      "code": 375,
@@ -4689,7 +5509,11 @@
      "away_name": "FC Bayern Munich",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.716,
+      "margin": 7.1
+     }
     },
     {
      "code": 378,
@@ -4700,7 +5524,11 @@
      "away_name": "LDLC ASVEL Villeurbanne",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.845,
+      "margin": 12.7
+     }
     },
     {
      "code": 377,
@@ -4711,7 +5539,11 @@
      "away_name": "Virtus Bologna",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.529,
+      "margin": 0.9
+     }
     },
     {
      "code": 380,
@@ -4722,7 +5554,11 @@
      "away_name": "Valencia Basket",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.687,
+      "margin": 6.1
+     }
     },
     {
      "code": 379,
@@ -4733,7 +5569,11 @@
      "away_name": "Partizan Mozzart Bet Belgrade",
      "played": false,
      "home_score": 0,
-     "away_score": 0
+     "away_score": 0,
+     "pred": {
+      "p_home": 0.633,
+      "margin": 4.3
+     }
     }
    ]
   }
