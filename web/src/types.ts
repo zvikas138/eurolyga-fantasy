@@ -117,3 +117,13 @@ export interface UserState {
   history?: Record<string, MyRoundRecord>;
   updatedAt: string;
 }
+
+export interface StandingRow {
+  pos: number; team: string; name: string; short: string; gp: number; w: number; l: number;
+  pf: number; pa: number; diff: number; home: string; away: string; last5: ("W" | "L")[]; streak: string;
+  rating: number; proj_w?: number; p_top4?: number; p_top6?: number; p_top10?: number; p_first?: number;
+}
+export interface Standings {
+  updated: string; games_played: number; games_left: number; sims: number;
+  zones: { playoffs: number; playin: number }; teams: StandingRow[];
+}

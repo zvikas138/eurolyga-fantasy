@@ -169,7 +169,13 @@ Backtest'as (kiekvienas turas prognozuojamas tik iš ankstesnių duomenų):
 Programėlėje „Tvarkaraštis“ prie kiekvienų būsimų rungtynių paryškintas favoritas, jo pergalės
 tikimybė ir tikėtinas skirtumas. Prieš turo terminą prognozės užšaldomos, o po rungtynių prie
 rezultato rodoma ✓ arba ✗ ir turo „atspėta X/10“.
-Didžiausią naudą duoda praeito sezono jėga sezono pradžioje. Traumų korekcija backtest'e beveik
+Didžiausią naudą duoda praeito sezono jėga sezono pradžioje.
+
+**Turnyrinė lentelė** („Tvarkaraštis“ → „Lentelė“, `data/standings.json`): pergalės, pralaimėjimai,
+taškų skirtumas ir paskutinių 5 rungtynių forma. Lygiosios sprendžiamos kaip Eurolygoje
+(tarpusavio pergalės, tarpusavio skirtumas, bendras skirtumas). Skiltyje „Prognozė“ likusios
+reguliaraus sezono rungtynės sumodeliuojamos 5000 kartų pagal tą pačią komandų jėgą. Rodomas
+tikėtinas pergalių skaičius ir tikimybės baigti top-4, top-6 (atkrintamosios) bei top-10 (play-in). Traumų korekcija backtest'e beveik
 nieko nekeitė, todėl palikta maža.
 
 **Backtest** (`data/backtest.json`, programėlėje „Tvarkaraštis“): kiekvienas praėjęs turas

@@ -182,3 +182,18 @@ h3 { font-size: 0.95rem; margin: 18px 0 6px; color: var(--muted); font-weight: 6
 .tbl th:first-child, .tbl td:first-child { text-align: left; }
 .csv { white-space: pre-wrap; font-size: 0.72rem; background: var(--bg); padding: 8px; border-radius: 8px; user-select: all; }
 details summary { cursor: pointer; padding: 8px 0; color: var(--accent); }
+
+.standings tr { cursor: pointer; }
+.standings td.team { text-align: left; white-space: nowrap; font-weight: 600; }
+.standings th:nth-child(2) { text-align: left; }
+.standings tr.z-po td:first-child { box-shadow: inset 3px 0 0 var(--good); padding-left: 8px; }
+.standings tr.z-pi td:first-child { box-shadow: inset 3px 0 0 var(--warn); padding-left: 8px; }
+.standings tr.mine td { background: rgba(255, 122, 26, 0.08); }
+.standings tr.detail td { text-align: left; font-size: 0.8rem; color: var(--muted); line-height: 1.5; background: var(--panel2); }
+.form { display: inline-flex; gap: 3px; }
+.form i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.form i.w { background: var(--good); }
+.form i.l { background: var(--bad); }
+.zone-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; vertical-align: middle; }
+.zone-dot.z-po { background: var(--good); }
+.zone-dot.z-pi { background: var(--warn); }

@@ -298,6 +298,13 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as e:  # noqa: BLE001 – sekimas neturi sustabdyti atnaujinimo
         log.warning("Tikslumo sekimas nepavyko: %s", e)
     write_json(DATA / "schedule.json", schedule)
+    try:
+        from .model import season_ratings, team_ratings
+        from .standings import build_standings
+        ratings = team_ratings(d["games"], prior=season_ratings(d.get("prev_games") or []), now_utc=now_iso())
+        write_json(DATA / "standings.json", {"updated": now_iso(), **build_standings(d["games"], ratings)})
+    except Exception as e:  # noqa: BLE001 – lentelė neturi sustabdyti atnaujinimo
+        log.warning("Lentelės sudaryti nepavyko: %s", e)
     if args.backtest:
         write_json(DATA / "backtest.json", run_backtests(d, players))
     write_json(DATA / "players.json", {"updated": now_iso(), "season": SEASON, "players": players},

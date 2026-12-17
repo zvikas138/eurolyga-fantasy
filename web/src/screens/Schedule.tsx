@@ -1,4 +1,6 @@
-import { Card } from "../components/ui";
+import { useState } from "react";
+import { Card, Segmented } from "../components/ui";
+import { StandingsView } from "../components/StandingsView";
 import type { Round } from "../types";
 import type { AppData } from "../data";
 import { fmtDay, fmtTime, ago, shortName } from "../lib/fmt";
@@ -11,9 +13,13 @@ export function Schedule({ data }: { data: AppData }) {
   const nxt = data.schedule.next_round ?? 0;
   const rounds = data.schedule.rounds.filter((r) => r.round >= nxt - 1).slice(0, 5);
   const bt = data.backtest;
+  const [tab, setTab] = useState<"rounds" | "table">(() => (localStorage.getItem("elf-sched-tab") as "rounds" | "table") || "rounds");
+  const pick = (v: "rounds" | "table") => { setTab(v); localStorage.setItem("elf-sched-tab", v); };
   return (
     <div className="screen">
-      {rounds.map((r) => {
+      <Segmented value={tab} onChange={pick} options={[{ v: "rounds", label: "Turai" }, { v: "table", label: "Lentelė" }]} />
+      {tab === "table" && <StandingsView data={data} myTeams={myTeams} />}
+      {tab === "rounds" && rounds.map((r) => {
         const days = new Map<string, typeof r.games>();
         r.games.forEach((g) => {
           const d = fmtDay(g.utc);
@@ -50,8 +56,8 @@ export function Schedule({ data }: { data: AppData }) {
           </Card>
         );
       })}
-      <div className="muted small legend">Paryškinta – favoritas; po pavadinimais – jo pergalės tikimybė ir tikėtinas taškų skirtumas.
-        ✓/✗ – ar pasitvirtino prieš terminą užšaldyta prognozė.</div>
+      {tab === "rounds" && <div className="muted small legend">Paryškinta – favoritas; po pavadinimais – jo pergalės tikimybė ir tikėtinas taškų skirtumas.
+        ✓/✗ – ar pasitvirtino prieš terminą užšaldyta prognozė.</div>}
       <MyResults data={data} />
       <Card title="Tikras tikslumas (užšaldytos prognozės)">
         {!data.tracking?.rounds.length ? (

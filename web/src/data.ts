@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Backtest, Meta, ModelInfo, OptimizerData, Player, Rules, Schedule, Tracking } from "./types";
+import type { Backtest, Meta, ModelInfo, OptimizerData, Player, Rules, Schedule, Standings, Tracking } from "./types";
 
 export interface AppData {
   players: Player[];
@@ -10,6 +10,7 @@ export interface AppData {
   optimizer: OptimizerData | null;
   model: ModelInfo | null;
   backtest: Backtest | null;
+  standings: Standings | null;
   tracking: Tracking | null;
   injuries: { updated: string; items: { name: string; team: string | null; team_name: string; label: string;
               status: string; note: string; until: string; player_id: string | null }[] } | null;
@@ -30,7 +31,7 @@ async function get<T>(name: string, optional = false): Promise<T | null> {
 }
 
 export async function loadAll(): Promise<AppData> {
-  const [p, rules, schedule, meta, optimizer, model, backtest, injuries, tracking] = await Promise.all([
+  const [p, rules, schedule, meta, optimizer, model, backtest, injuries, tracking, standings] = await Promise.all([
     get<{ updated: string; players: Player[] }>("players"),
     get<Rules>("rules"),
     get<Schedule>("schedule"),
@@ -40,11 +41,12 @@ export async function loadAll(): Promise<AppData> {
     get<Backtest>("backtest", true),
     get<AppData["injuries"]>("injuries", true),
     get<Tracking>("tracking", true),
+    get<Standings>("standings", true),
   ]);
   const players = p!.players;
   return {
     players, byId: new Map(players.map((x) => [x.id, x])), rules: rules!, schedule: schedule!, meta: meta!,
-    optimizer, model, backtest, injuries, tracking, updated: p!.updated,
+    optimizer, model, backtest, injuries, tracking, standings, updated: p!.updated,
   };
 }
 
