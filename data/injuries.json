@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:28:40+00:00",
+ "updated": "2026-12-17T17:12:57+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -533,8 +533,8 @@
   {
    "name": "Vasilije Micic",
    "team_name": "Hapoel IBI Tel Aviv",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "Returned to Israel after DNP in Rounds 16-17 due to conflict with Itoudis, per Israeli media .",
    "team": "HTA",
@@ -817,23 +817,34 @@
    "source": "basketnews"
   },
   {
-   "name": "Aleksandr Vezenkov",
-   "team_name": "Olympiacos",
-   "label": "Uncertain",
+   "name": "Sylvain Francisco",
+   "team_name": "Panathinaikos",
+   "label": "Doubtful",
    "status": "doubtful",
    "until": "Round 18",
-   "note": "DNP in Rounds 16-17 (biceps muscle spasms)",
-   "team": "OLY",
-   "player_id": "003469",
+   "note": "Did not travel to Munich with the team due to a personal matter, though there is still a chance he could fly in on game day",
+   "team": "PAN",
+   "player_id": "007975",
+   "source": "basketnews"
+  },
+  {
+   "name": "Nigel Hayes-Davis",
+   "team_name": "Panathinaikos",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Lower back muscle spasm",
+   "team": "PAN",
+   "player_id": "008962",
    "source": "basketnews"
   },
   {
    "name": "Panagiotis Kalaitzakis",
    "team_name": "Panathinaikos",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 13-17 (coach's decision). Played in the domestic league (12.13)",
+   "note": "DNP in Rounds 13-17 (coach's decision). Played in the domestic league (12.13). Currently has a groin issue",
    "team": "PAN",
    "player_id": "011209",
    "source": "basketnews"
@@ -885,10 +896,10 @@
   {
    "name": "Iason Varvaritis",
    "team_name": "Panathinaikos",
-   "label": "Out",
-   "status": "out",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 18",
-   "note": "DNP in Rounds 1-17 (coach's decision)",
+   "note": "DNP in Rounds 1-17 (coach's decision), travels with the team",
    "team": "PAN",
    "player_id": "015159",
    "source": "basketnews"
@@ -1037,6 +1048,17 @@
    "source": "basketnews"
   },
   {
+   "name": "Timothe Luwawu-Cabarrot",
+   "team_name": "Real Madrid",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Sprained right ankle",
+   "team": "MAD",
+   "player_id": "012080",
+   "source": "basketnews"
+  },
+  {
    "name": "Gabriele Procida",
    "team_name": "Real Madrid",
    "label": "Uncertain",
@@ -1158,36 +1180,14 @@
    "source": "basketnews"
   },
   {
-   "name": "Saben Lee",
-   "team_name": "Zalgiris Kaunas",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Round 17 (coach's decision)",
-   "team": "ZAL",
-   "player_id": "013389",
-   "source": "basketnews"
-  },
-  {
    "name": "Maodo Lo",
    "team_name": "Zalgiris Kaunas",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "Played in Round 17 after DNP in Round 16 (coach's decision)",
+   "note": "Played in Round 17 after DNP in Round 16 (coach's decision). Will not play in Round 18 (coach's decision)",
    "team": "ZAL",
    "player_id": "007032",
-   "source": "basketnews"
-  },
-  {
-   "name": "Deividas Sirvydis",
-   "team_name": "Zalgiris Kaunas",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "Played in Round 17 after DNP in Rounds 8-16 (coach's decision)",
-   "team": "ZAL",
-   "player_id": "007029",
    "source": "basketnews"
   }
  ]
