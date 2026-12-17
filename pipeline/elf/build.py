@@ -1,0 +1,251 @@
+"""Pagrindinis įėjimo taškas: python -m elf.build
+
+Surenka duomenis -> (prognozė) -> (optimizavimas) -> rašo data/*.json, kuriuos skaito PWA.
+"""
+from __future__ import annotations
+
+import argparse
+import logging
+from collections import defaultdict
+from datetime import datetime, timezone
+
+from . import collect
+from .collect import now_iso, write_json
+from .model import PARAMS, Context, fixtures_by_team, reasons
+from .optimizer import candidate_lists, optimize_squad
+from .settings import DATA, SEASON
+
+log = logging.getLogger("elf")
+
+
+def iso_week(utc: str | None) -> str:
+    if not utc:
+        return ""
+    d = datetime.fromisoformat(utc.replace("Z", "+00:00"))
+    y, w, _ = d.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def build_schedule(games: list[dict]) -> dict:
+    """Turai, artimiausias turas, terminas, dvigubos savaitės."""
+    rounds: dict[int, list[dict]] = defaultdict(list)
+    for g in games:
+        rounds[g["round"]].append(g)
+    week_rounds: dict[str, set] = defaultdict(set)
+    for r, gs in rounds.items():
+        week_rounds[iso_week(min(g["utc"] for g in gs if g["utc"]))].add(r)
+
+    out_rounds = []
+    for r in sorted(rounds):
+        gs = sorted(rounds[r], key=lambda g: g["utc"] or "")
+        start = gs[0]["utc"]
+        wk = iso_week(start)
+        out_rounds.append({
+            "round": r,
+            "start": start,
+            "end": gs[-1]["utc"],
+            "played": all(g["played"] for g in gs),
+            "started": any(g["played"] for g in gs),
+            "week": wk,
+            "double_week": len(week_rounds[wk]) > 1,
+            "week_rounds": sorted(week_rounds[wk]),
+            "games": [{k: g[k] for k in ("code", "utc", "home", "away", "home_name", "away_name",
+                                         "played", "home_score", "away_score")} for g in gs],
+        })
+    now = datetime.now(timezone.utc).isoformat()
+    upcoming = [r for r in out_rounds if not r["played"]]
+    # "Kitas turas" – pirmas, kurio pirmos rungtynės dar neprasidėjo (terminas ateityje).
+    nxt = next((r for r in upcoming if (r["start"] or "") > now), upcoming[0] if upcoming else None)
+    current = next((r for r in upcoming if r["started"] or (r["start"] or "") <= now), None)
+    return {
+        "season": SEASON,
+        "updated": now_iso(),
+        "next_round": nxt["round"] if nxt else None,
+        "deadline": nxt["start"] if nxt else None,
+        "live_round": current["round"] if current and current is not nxt else None,
+        "rounds": out_rounds,
+    }
+
+
+def player_summary(rows: list[dict]) -> dict[str, dict]:
+    """Sezono suvestinė ir paskutinės rungtynės kiekvienam žaidėjui."""
+    by: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        by[r["id"]].append(r)
+    out = {}
+    for pid, rs in by.items():
+        played = [r for r in rs if r["min"] > 0]
+        n = len(played) or 1
+        out[pid] = {
+            "gp": len(played),
+            "min": round(sum(r["min"] for r in played) / n, 1),
+            "pts": round(sum(r["pts"] for r in played) / n, 1),
+            "reb": round(sum(r["reb"] for r in played) / n, 1),
+            "ast": round(sum(r["ast"] for r in played) / n, 1),
+            "pir": round(sum(r["pir"] for r in played) / n, 1),
+            "fp": round(sum(r["fp"] for r in played) / n, 1),
+            "log": [{"r": r["round"], "opp": r["opp"], "h": r["home"], "w": r["won"],
+                     "min": r["min"], "pir": r["pir"], "fp": r["fp"]} for r in rs[-15:]],
+        }
+    return out
+
+
+def build_players(d: dict) -> list[dict]:
+    summ = player_summary(d["rows"])
+    inj_by = {i["player_id"]: i for i in d["injuries"] if i.get("player_id")}
+    out = []
+    for p in d["players"]:
+        pr = d["prices"].get(p["id"], {})
+        s = summ.get(p["id"], {"gp": 0, "min": 0, "pts": 0, "reb": 0, "ast": 0, "pir": 0, "fp": 0, "log": []})
+        inj = inj_by.get(p["id"])
+        out.append({
+            "id": p["id"], "name": p["name"], "team": p["team"],
+            "pos": pr.get("positions") or p.get("pos") or [],
+            "price": pr.get("price"), "price_change": pr.get("price_change"),
+            "price_src": pr.get("source"),
+            "injury": {"status": inj["status"], "label": inj["label"], "note": inj["note"],
+                       "until": inj["until"]} if inj else None,
+            "img": p.get("img"), "inactive": p.get("inactive", False),
+            **{k: s[k] for k in ("gp", "min", "pts", "reb", "ast", "pir", "fp")},
+            "log": s["log"],
+        })
+    for c in d["coaches"]:
+        pr = d["prices"].get(c["id"], {})
+        crs = [r for r in d["coach_rows"] if r["id"] == c["id"]]
+        out.append({
+            "id": c["id"], "name": c["name"], "team": c["team"], "pos": ["HC"],
+            "price": pr.get("price"), "price_change": None, "price_src": pr.get("source"),
+            "injury": None, "img": None, "inactive": False,
+            "gp": len(crs), "min": 0, "pts": 0, "reb": 0, "ast": 0, "pir": 0,
+            "fp": round(sum(r["fp"] for r in crs) / max(1, len(crs)), 1),
+            "log": [{"r": r["round"], "opp": r["opp"], "h": r["home"], "w": r["won"], "min": 0,
+                     "pir": r["margin"], "fp": r["fp"]} for r in crs[-15:]],
+        })
+    estimate_coach_prices(out)
+    return out
+
+
+# Trenerių kainų intervalas 2026-27 (BasketballSphere, po 11 turo). Naudojamas tik įvertinimui,
+# kai trenerio kainos nėra data/prices.csv.
+COACH_PRICE_RANGE = (4.0, 10.6)
+
+
+def estimate_coach_prices(players: list[dict]) -> None:
+    """Treneriams be kainos – įvertinimas pagal sezono taškų vidurkį (pažymima price_src='įvertinta')."""
+    coaches = [p for p in players if p["pos"] == ["HC"]]
+    if not coaches:
+        return
+    lo, hi = COACH_PRICE_RANGE
+    fmin = min(c["fp"] for c in coaches)
+    fmax = max(c["fp"] for c in coaches)
+    for c in coaches:
+        if c["price"] is None:
+            t = (c["fp"] - fmin) / (fmax - fmin) if fmax > fmin else 0.5
+            c["price"] = round(lo + t * (hi - lo), 1)
+            c["price_src"] = "įvertinta"
+
+
+def build_optimizer(players: list[dict], schedule: dict, rules: dict) -> dict:
+    """Ideali komanda kitam turui (ir visai dvigubai savaitei, jei tokia)."""
+    nxt = schedule["next_round"]
+    out = {"updated": now_iso(), "round": nxt, "ideal": None, "ideal_week": None,
+           "candidates": candidate_lists(players)}
+    pool = [p for p in players if p.get("price") is not None]
+    if nxt is None or not pool:
+        return out
+    out["ideal"] = optimize_squad(pool, rules, points_key="proj")
+    rnd = next(r for r in schedule["rounds"] if r["round"] == nxt)
+    if rnd["double_week"]:
+        week = [str(r) for r in rnd["week_rounds"] if r >= nxt]
+        if len(week) > 1:
+            for p in pool:
+                f = PARAMS["injury_factor"].get((p.get("injury") or {}).get("status", "healthy"), 1.0)
+                p["_week"] = sum(p.get("proj_fit", {}).get(r, 0) for r in week) * f
+            out["ideal_week"] = {"rounds": [int(r) for r in week],
+                                 **(optimize_squad(pool, rules, points_key="_week") or {})}
+            for p in pool:
+                p.pop("_week", None)
+    return out
+
+
+def run_backtests(d: dict, players: list[dict]) -> dict:
+    from . import backtest
+    pos_of = {p["id"]: p["pos"][0] for p in players if p["pos"] and p["pos"][0] != "HC"}
+    res = {"updated": now_iso(), "note": "Vertinami tik žaidę žaidėjai (min>0); istorinių traumų duomenų nėra."}
+    if d["prev_rows"]:
+        res["prev_season"] = backtest.run_season(d["prev_rows"], d["prev_games"], [], pos_of,
+                                                 params_grid=backtest.default_grid())
+    res["season"] = backtest.run_season(d["rows"], d["games"], d["prev_rows"], pos_of)
+    return res
+
+
+HORIZON = 3  # kiek turų į priekį prognozuojama (mainų planavimui)
+
+
+def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
+    """Prideda kiekvienam žaidėjui prognozę kitam turui (ir HORIZON turų į priekį)."""
+    nxt = schedule["next_round"]
+    if nxt is None:
+        return {}
+    rounds = [r["round"] for r in schedule["rounds"] if r["round"] >= nxt][:HORIZON]
+    dbl = {r["round"]: r["double_week"] for r in schedule["rounds"]}
+    pos_of = {p["id"]: (p["pos"] or ["F"])[0] for p in players if p["pos"] and p["pos"][0] != "HC"}
+    ctx = Context(d["rows"], d["games"], d["prev_rows"], pos_of)
+    fx = {r: fixtures_by_team(d["games"], r) for r in rounds}
+    for p in players:
+        inj = (p.get("injury") or {}).get("status", "healthy")
+        per_round = {}
+        detail = None
+        for r in rounds:
+            if p["pos"] == ["HC"]:
+                pr = ctx.project_coach(p["team"], r, fx[r], d["rules"])
+            else:
+                pr = ctx.project(p["id"], p["team"], r, "healthy", fx[r])
+            per_round[str(r)] = pr["proj"]
+            if r == nxt:
+                detail = pr
+        f = PARAMS["injury_factor"].get(inj, 1.0)
+        p["proj_fit"] = per_round            # jei sveikas (programėlė pritaiko traumos koeficientą)
+        p["proj"] = round(per_round.get(str(nxt), 0) * f, 1)
+        p["std"] = round(detail.get("std", 6.0), 1) if detail else 6.0
+        p["next"] = detail["games"] if detail else []
+        if detail and p["pos"] != ["HC"]:
+            p["form"] = detail.get("form")
+            p["min_recent"] = detail.get("min_recent")
+        p["value"] = round(p["proj"] / p["price"], 2) if p.get("price") else None
+        p["why"] = reasons(detail or {"games": [], "pos": None, "proj": 0}, p.get("injury"), p.get("price"),
+                           dbl.get(nxt, False))
+    return {"next_round": nxt, "rounds": rounds,
+            "injury_factor": PARAMS["injury_factor"], "params": {k: v for k, v in PARAMS.items()
+                                                                 if not isinstance(v, (dict, tuple))}}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-prev", action="store_true", help="nesiųsti praeito sezono duomenų")
+    ap.add_argument("--backtest", action="store_true", help="perskaičiuoti backtest.json")
+    args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
+    d = collect.run(fetch_prev_season=not args.no_prev)
+    if not d["games"]:
+        log.error("Nėra tvarkaraščio duomenų nei iš API, nei iš podėlio – nieko nerašoma.")
+        return 0  # nelaužiam workflow; meta.json jau pažymėtas kaip pasenęs
+    schedule = build_schedule(d["games"])
+    players = build_players(d)
+    model_info = add_projections(players, d, schedule)
+    write_json(DATA / "schedule.json", schedule)
+    write_json(DATA / "model.json", {"updated": now_iso(), **model_info})
+    write_json(DATA / "optimizer.json", build_optimizer(players, schedule, d["rules"]))
+    if args.backtest:
+        write_json(DATA / "backtest.json", run_backtests(d, players))
+    write_json(DATA / "players.json", {"updated": now_iso(), "season": SEASON, "players": players},
+               compact=True)
+    log.info("Žaidėjų: %d, su kaina: %d, traumų: %d, kitas turas: %s (terminas %s)",
+             len(players), sum(1 for p in players if p["price"]), len(d["injuries"]),
+             schedule["next_round"], schedule["deadline"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

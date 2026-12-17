@@ -1,0 +1,175 @@
+# EL Fantasy – Eurolygos Fantasy Challenge padėjėjas
+
+Asmeninė programėlė telefonui (PWA), kuri prieš kiekvieną turą:
+
+- rodo naujausią informaciją apie visus Eurolygos žaidėjus (statistika, forma, kaina, traumos, kitas varžovas);
+- prognozuoja, kiek fantasy taškų kiekvienas surinks kitame ture, ir trumpai paaiškina **kodėl**;
+- siūlo geriausią **starto penketą, 6-ąjį žaidėją ir kapitoną** (+ saugesnį kapitono variantą) iš jūsų sudėties;
+- siūlo geriausius **mainus** (iki 4) pagal jūsų banką, o dvigubą savaitę – ir abiem turams iš karto;
+- parodo **idealią komandą** iš 100 kreditų palyginimui.
+
+Viskas nemokama: duomenis surenka GitHub Actions, programėlė talpinama GitHub Pages, o jūsų komanda saugoma tik telefone.
+
+```
+pipeline/   Python: duomenų surinkimas, prognozė, backtest, optimizatorius (PuLP)
+web/        PWA: React + Vite + TypeScript
+data/       JSON failai, kuriuos skaito programėlė (+ rules.json, prices.csv)
+.github/workflows/   automatinis atnaujinimas, publikavimas, testai
+```
+
+---
+
+## 1. Įjungimas (vieną kartą, ~5 min.)
+
+1. **Repozitorija turi būti vieša** (nemokamas GitHub Pages veikia tik su viešomis).
+   Jūsų komanda ten nepatenka – ji saugoma tik telefone.
+2. **GitHub Pages**: repozitorijoje *Settings → Pages → Build and deployment → Source* pasirinkite
+   **GitHub Actions**.
+3. **Actions**: *Settings → Actions → General*:
+   - *Actions permissions* – „Allow all actions and reusable workflows“;
+   - *Workflow permissions* – **Read and write permissions** (kad robotas galėtų įrašyti naujus duomenis).
+4. Skirtuke **Actions** atidarykite „Atnaujinti duomenis“ → **Run workflow** (pirmą kartą rankiniu būdu).
+   Po kelių minučių programėlė bus adresu `https://<jūsų-vartotojas>.github.io/<repozitorijos-pavadinimas>/`.
+
+### Kada atnaujinami duomenys
+
+| Kada | Grafikas (UTC) |
+|---|---|
+| Kasdien 3 kartus | 05:17, 11:17, 17:17 |
+| Rungtynių dienomis (antr.–penkt.) | kas valandą 15:47–22:47 |
+| Rankiniu būdu | Actions → „Atnaujinti duomenis“ → Run workflow |
+
+Backtest perskaičiuojamas kartą per dieną (ryte). Jei šaltinis nepasiekiamas, skriptas nelūžta:
+palieka ankstesnius duomenis, o programėlėje rodoma „⚠ dalis šaltinių nepasiekiami“.
+
+> GitHub automatiškai išjungia suplanuotus paleidimus, jei repozitorijoje 60 dienų nebuvo jokios veiklos.
+> Kol robotas įrašo duomenis, to nenutiks. Jei vis dėlto nutiko – Actions skirtuke paspauskite „Enable workflow“.
+
+---
+
+## 2. Įdiegimas į telefoną
+
+### iPhone (Safari)
+1. Atidarykite programėlės adresą **Safari** naršyklėje (ne Chrome – iOS leidžia diegti tik per Safari).
+2. Paspauskite **Bendrinti** (kvadratas su rodykle aukštyn).
+3. Pasirinkite **„Į pradžios ekraną“** (*Add to Home Screen*) → **Pridėti**.
+4. Paleiskite iš pradžios ekrano – atsidarys per visą ekraną, be naršyklės juostų.
+
+### Android (Chrome)
+1. Atidarykite adresą **Chrome** naršyklėje.
+2. Paspauskite **⋮** (viršuje dešinėje) → **„Įdiegti programą“** arba **„Pridėti prie pradžios ekrano“**.
+3. Patvirtinkite **Įdiegti**.
+
+Programėlė veikia ir **be interneto** – rodomi paskutiniai atsisiųsti duomenys, o viršuje matosi,
+kada jie atnaujinti. Atnaujinti galima mygtuku ↻.
+
+---
+
+## 3. Kaip naudotis
+
+1. **Komanda** – įveskite savo 10 žaidėjų ir trenerį (paieška pagal poziciją), **banką** (kiek kreditų
+   rodo žaidimas) ir **likusių mainų** skaičių. Arba „Šis turas“ → „Ideali komanda“ → „Kopijuoti į mano komandą“.
+2. **Šis turas** – penketas aikštelėje, 6-asis, treneris, suolelis, kapitonas (K) ir saugesnis variantas,
+   siūlomi mainai su paaiškinimais. Mygtukas „Pritaikyti“ atnaujina jūsų sudėtį programėlėje
+   (žaidime mainus atlikite patys).
+3. **Žaidėjai** – filtrai (pozicija, komanda, kaina, rūšiavimas pagal prognozę / vertę / formą).
+   Paspaudus žaidėją – kortelė: paskutinių rungtynių grafikas, kitas varžovas, priežastys, traumos statusas.
+4. **Traumos** – vienu paspaudimu pažymėkite „Nežais / Abejotinas / Sveikas“. Rankinis įrašas
+   turi pirmenybę ir **iškart** perskaičiuoja rekomendacijas. „Auto“ grąžina šaltinio statusą.
+5. **Tvarkaraštis** – artimiausi turai, dvigubos savaitės, jūsų žaidėjų rungtynės paryškintos,
+   modelio tikslumas ir šaltinių būsena.
+
+**Atsarginė kopija**: „Komanda“ → „Eksportuoti“ (JSON failas) / „Importuoti“. Duomenys laikomi
+naršyklės `localStorage` – jei išvalysite Safari duomenis, jie dings, todėl eksportuokite.
+
+---
+
+## 4. Kainos
+
+Kainos imamos dviem būdais (prioriteto tvarka):
+
+1. **Rankinis taisymas programėlėje** (žaidėjo kortelė → „Pataisyti kainą“) – galioja tik jūsų telefone.
+2. **`data/prices.csv`** repozitorijoje – galioja visiems skaičiavimams (ir idealiai komandai).
+3. **Automatinis viešas sąrašas** (givemestats.com) – atnaujinamas kas paleidimą.
+
+Oficialaus žaidimo kainų API reikalauja prisijungimo, todėl jis nenaudojamas.
+**Trenerių kainų automatinis šaltinis neturi** – jas reikia įrašyti į `prices.csv`.
+
+### Kaip atnaujinti `prices.csv`
+
+GitHub svetainėje atidarykite `data/prices.csv` → pieštuko ikona → redaguokite → *Commit changes*.
+
+```csv
+id,name,team,position,price,note
+HC_ZAL,,ZAL,HC,6.5,Zalgirio treneris
+,Sylvain Francisco,ZAL,G,15.2,
+011987,,,G/F,12.0,dvi pozicijos
+```
+
+- `id` – Eurolygos žaidėjo kodas (matomas programėlėje per eksportą) arba `HC_<KOMANDA>` treneriui;
+  jei nežinote – palikite tuščią ir įrašykite `name` + `team`.
+- `team` – Eurolygos komandos kodas (ZAL, MAD, ULK, OLY, PAN, BAR, …).
+- `position` – `G`, `F`, `C`, `HC` arba kelios: `G/F`, `F/C`.
+- `price` – kreditai (taškas arba kablelis).
+
+Programėlėje „Komanda“ → „Rankiniai kainų pataisymai“ parodo jūsų pataisymus jau CSV formatu –
+galite juos nukopijuoti į failą.
+
+Po pakeitimo paleiskite „Atnaujinti duomenis“ (arba palaukite kito automatinio paleidimo).
+
+---
+
+## 5. Taisyklės (`data/rules.json`)
+
+Visos žaidimo taisyklės – viename faile, kurį skaito ir Python, ir programėlė:
+biudžetas, sudėtis (4G/4F/2C + treneris), ≤6 iš vieno klubo, leistinos formacijos (2-2-1, 1-2-2,
+2-1-2, 1-3-1, 3-1-1), daugikliai (penketas/6-asis/treneris 100 %, suolas 50 %, kapitonas ×2),
+mainai per turą, taškų formulė (PIR + 10 % už pergalę) ir trenerio taškų lentelė.
+
+Patvirtinta iš oficialaus žaidimo konfigūracijos: sudėtis, ≤6 iš klubo, kapitonas ×2.
+**Nepatvirtinta oficialiai** (iš PIRScout / FantaSheet): formacijos, ar +10 % taikomas neigiamam PIR,
+trenerio taškų lentelė (+10/+20/+25, −5/−10/−20). Jei žaidime matote kitaip – pakeiskite `rules.json`.
+
+---
+
+## 6. Prognozės modelis
+
+Tikėtini taškai = bazė × minutės × varžovas × namai/išvyka × pergalės bonusas × trauma:
+
+- **bazė** – forma (paskutinės 5 rungtynės, naujesnės svarbesnės) ir sezono vidurkis, kai rungtynių mažai –
+  sutraukiama link praeito sezono vidurkio;
+- **minutės** – paskutinių 3 rungtynių minučių tendencija;
+- **varžovas** – kiek fantasy taškų varžovas leidžia tos pozicijos žaidėjams, palyginti su lygos vidurkiu;
+- **namai / išvyka** – koeficientas iš duomenų;
+- **pergalės bonusas** – +10 % × pergalės tikimybė (iš komandų taškų skirtumo);
+- **trauma** – nežais 0, abejotinas 0.5, tikėtinai žais 0.9;
+- **dviguba savaitė** – kiekvienas Eurolygos turas yra atskiras fantasy turas, todėl dvigubą savaitę
+  mainai gali būti vertinami abiem turams kartu (perjungiklis „Savaitė“).
+
+**Backtest** (`data/backtest.json`, programėlėje „Tvarkaraštis“): kiekvienas praėjęs turas
+prognozuojamas tik iš ankstesnių duomenų ir lyginamas su tikrais taškais bei paprastu sezono vidurkiu
+(vid. absoliuti paklaida, koreliacija, kiek top-20 atspėta).
+
+---
+
+## 7. Kūrėjui
+
+```bash
+# Python
+cd pipeline
+pip install -r requirements.txt
+python -m elf.build              # surinkti + prognozė + optimizavimas
+python -m elf.build --backtest   # + backtest
+python -m pytest -q tests
+
+# PWA
+cd web
+npm install
+npm run dev      # http://localhost:5173 (nukopijuoja ../data į public/data)
+npm test
+npm run build
+```
+
+Duomenų šaltiniai: oficialus Eurolygos API (`api-live.euroleague.net`, `live.euroleague.net` – tie patys,
+kuriuos naudoja paketas `euroleague-api`), traumos – basketnews.com, kainos – givemestats.com.
+Užklausos ribojamos (pauzės, podėlis `data/cache/`, naujų boxscore'ų tik po keliolika per turą).

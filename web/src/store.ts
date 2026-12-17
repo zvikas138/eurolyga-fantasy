@@ -1,0 +1,61 @@
+import { useSyncExternalStore } from "react";
+import type { InjuryStatus, UserState } from "./types";
+
+const KEY = "elf-user-v1";
+
+const empty = (): UserState => ({
+  version: 1, squad: [], bank: null, transfersLeft: 4, injuryOverrides: {}, priceOverrides: {},
+  updatedAt: new Date().toISOString(),
+});
+
+function load(): UserState {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return { ...empty(), ...JSON.parse(raw) };
+  } catch { /* sugadinti duomenys – pradedame iš naujo */ }
+  return empty();
+}
+
+let state: UserState = load();
+const listeners = new Set<() => void>();
+
+function set(next: Partial<UserState>) {
+  state = { ...state, ...next, updatedAt: new Date().toISOString() };
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* pilna atmintis */ }
+  listeners.forEach((l) => l());
+}
+
+export function useUser(): UserState {
+  return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => state);
+}
+
+export const actions = {
+  addToSquad(id: string) { if (!state.squad.includes(id)) set({ squad: [...state.squad, id] }); },
+  removeFromSquad(id: string) { set({ squad: state.squad.filter((x) => x !== id) }); },
+  setSquad(ids: string[]) { set({ squad: ids }); },
+  setBank(bank: number | null) { set({ bank }); },
+  setTransfersLeft(n: number) { set({ transfersLeft: Math.max(0, Math.min(99, n)) }); },
+  /** Atlikti mainus: pakeičia sudėtį, koreguoja banką ir likusius mainus. */
+  applyMoves(moves: { out: string; in: string }[], bankAfter: number) {
+    let squad = [...state.squad];
+    for (const m of moves) squad = squad.map((id) => (id === m.out ? m.in : id));
+    set({ squad, bank: bankAfter, transfersLeft: Math.max(0, state.transfersLeft - moves.length) });
+  },
+  setInjury(id: string, status: InjuryStatus | null) {
+    const o = { ...state.injuryOverrides };
+    if (status === null) delete o[id]; else o[id] = status;
+    set({ injuryOverrides: o });
+  },
+  setPrice(id: string, price: number | null) {
+    const o = { ...state.priceOverrides };
+    if (price === null || Number.isNaN(price)) delete o[id]; else o[id] = price;
+    set({ priceOverrides: o });
+  },
+  exportJson(): string { return JSON.stringify(state, null, 1); },
+  importJson(text: string) {
+    const obj = JSON.parse(text);
+    if (!obj || obj.version !== 1 || !Array.isArray(obj.squad)) throw new Error("Netinkamas failas");
+    set({ ...empty(), ...obj });
+  },
+  reset() { set(empty()); },
+};

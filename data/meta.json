@@ -1,0 +1,86 @@
+{
+ "sources": {
+  "schedule": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:39:55+00:00",
+   "error": null,
+   "games": 380,
+   "played": 170
+  },
+  "boxscores": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:39:55+00:00",
+   "error": null,
+   "games": 170,
+   "new": 0,
+   "missing": 0
+  },
+  "schedule_prev": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:39:56+00:00",
+   "error": null,
+   "games": 402,
+   "played": 402
+  },
+  "boxscores_prev": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:39:56+00:00",
+   "error": null,
+   "games": 402,
+   "new": 0,
+   "missing": 0
+  },
+  "rosters": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:40:04+00:00",
+   "error": null,
+   "players": 344
+  },
+  "injuries": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:40:05+00:00",
+   "error": null,
+   "items": 106,
+   "unmatched": 10
+  },
+  "prices_auto": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:40:09+00:00",
+   "error": null,
+   "rows": 343,
+   "unmatched": [
+    "Amath MBaye",
+    "Brice Dessert",
+    "Burak Yildizli",
+    "George Papas",
+    "Gur Lavy",
+    "Guy Palatin",
+    "Ioannis Kouzeloglou",
+    "Itay Segev",
+    "Max Heidegger",
+    "Mouhammadou Jaiteh",
+    "Oz Blayzer",
+    "Tyler Ennis",
+    "Uros Mijailovic",
+    "Yankuba Sima"
+   ]
+  },
+  "prices_csv": {
+   "ok": true,
+   "stale": false,
+   "last_success": "2026-12-17T08:40:10+00:00",
+   "error": null,
+   "rows": 0
+  }
+ },
+ "generated_at": "2026-12-17T08:40:10+00:00",
+ "season": "E2026",
+ "any_stale": false
+}

@@ -1,0 +1,33 @@
+{
+ "updated": "2026-12-17T08:40:10+00:00",
+ "next_round": 18,
+ "rounds": [
+  18,
+  19,
+  20
+ ],
+ "injury_factor": {
+  "out": 0.0,
+  "doubtful": 0.5,
+  "probable": 0.9,
+  "healthy": 1.0
+ },
+ "params": {
+  "form_n": 5,
+  "form_weights": [
+   1.0,
+   0.85,
+   0.7,
+   0.55,
+   0.4
+  ],
+  "form_share": 0.3,
+  "prior_games": 2.0,
+  "default_prior": 4.0,
+  "minutes_n": 3,
+  "minutes_exp": 0.0,
+  "opp_shrink_games": 8.0,
+  "home_adv_pts": 3.0,
+  "margin_sd": 12.0
+ }
+}

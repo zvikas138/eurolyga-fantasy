@@ -1,0 +1,886 @@
+{
+ "updated": "2026-12-17T08:40:10+00:00",
+ "note": "Vertinami tik žaidę žaidėjai (min>0); istorinių traumų duomenų nėra.",
+ "prev_season": {
+  "model": {
+   "n": 7848,
+   "mae": 5.96,
+   "rmse": 7.76,
+   "bias": -0.79,
+   "corr": 0.484,
+   "top20_hit": 0.384
+  },
+  "baseline_season_avg": {
+   "n": 7848,
+   "mae": 6.04,
+   "rmse": 7.83,
+   "bias": -0.09,
+   "corr": 0.474,
+   "top20_hit": 0.381
+  },
+  "per_round": [
+   {
+    "round": 5,
+    "n": 222,
+    "mae": 6.36,
+    "rmse": 8.22,
+    "bias": -1.99,
+    "corr": 0.405,
+    "base_mae": 6.5
+   },
+   {
+    "round": 6,
+    "n": 220,
+    "mae": 5.88,
+    "rmse": 7.8,
+    "bias": -1.78,
+    "corr": 0.474,
+    "base_mae": 5.89
+   },
+   {
+    "round": 7,
+    "n": 216,
+    "mae": 6.11,
+    "rmse": 7.95,
+    "bias": -1.36,
+    "corr": 0.49,
+    "base_mae": 6.29
+   },
+   {
+    "round": 8,
+    "n": 219,
+    "mae": 5.89,
+    "rmse": 7.62,
+    "bias": -0.68,
+    "corr": 0.464,
+    "base_mae": 6.18
+   },
+   {
+    "round": 9,
+    "n": 214,
+    "mae": 5.85,
+    "rmse": 7.84,
+    "bias": -1.83,
+    "corr": 0.525,
+    "base_mae": 5.8
+   },
+   {
+    "round": 10,
+    "n": 221,
+    "mae": 6.1,
+    "rmse": 8.05,
+    "bias": -1.6,
+    "corr": 0.476,
+    "base_mae": 6.15
+   },
+   {
+    "round": 11,
+    "n": 208,
+    "mae": 5.79,
+    "rmse": 7.63,
+    "bias": -1.3,
+    "corr": 0.449,
+    "base_mae": 5.84
+   },
+   {
+    "round": 12,
+    "n": 225,
+    "mae": 5.95,
+    "rmse": 7.65,
+    "bias": -1.35,
+    "corr": 0.497,
+    "base_mae": 6.05
+   },
+   {
+    "round": 13,
+    "n": 217,
+    "mae": 5.33,
+    "rmse": 7.43,
+    "bias": -0.56,
+    "corr": 0.513,
+    "base_mae": 5.58
+   },
+   {
+    "round": 14,
+    "n": 216,
+    "mae": 6.36,
+    "rmse": 8.43,
+    "bias": -0.86,
+    "corr": 0.385,
+    "base_mae": 6.42
+   },
+   {
+    "round": 15,
+    "n": 211,
+    "mae": 6.15,
+    "rmse": 7.99,
+    "bias": -1.32,
+    "corr": 0.565,
+    "base_mae": 6.18
+   },
+   {
+    "round": 16,
+    "n": 213,
+    "mae": 5.83,
+    "rmse": 7.56,
+    "bias": -0.48,
+    "corr": 0.507,
+    "base_mae": 5.86
+   },
+   {
+    "round": 17,
+    "n": 219,
+    "mae": 6.33,
+    "rmse": 8.06,
+    "bias": -1.2,
+    "corr": 0.488,
+    "base_mae": 6.54
+   },
+   {
+    "round": 18,
+    "n": 214,
+    "mae": 6.24,
+    "rmse": 8.12,
+    "bias": -1.2,
+    "corr": 0.462,
+    "base_mae": 6.21
+   },
+   {
+    "round": 19,
+    "n": 212,
+    "mae": 6.22,
+    "rmse": 7.81,
+    "bias": -0.75,
+    "corr": 0.474,
+    "base_mae": 6.25
+   },
+   {
+    "round": 20,
+    "n": 216,
+    "mae": 6.35,
+    "rmse": 8.22,
+    "bias": -0.68,
+    "corr": 0.438,
+    "base_mae": 6.15
+   },
+   {
+    "round": 21,
+    "n": 217,
+    "mae": 5.54,
+    "rmse": 7.13,
+    "bias": -0.44,
+    "corr": 0.532,
+    "base_mae": 5.7
+   },
+   {
+    "round": 22,
+    "n": 217,
+    "mae": 5.44,
+    "rmse": 7.15,
+    "bias": -0.28,
+    "corr": 0.512,
+    "base_mae": 5.45
+   },
+   {
+    "round": 23,
+    "n": 214,
+    "mae": 5.92,
+    "rmse": 7.71,
+    "bias": -0.85,
+    "corr": 0.456,
+    "base_mae": 5.98
+   },
+   {
+    "round": 24,
+    "n": 218,
+    "mae": 5.57,
+    "rmse": 7.32,
+    "bias": -0.67,
+    "corr": 0.523,
+    "base_mae": 5.63
+   },
+   {
+    "round": 25,
+    "n": 217,
+    "mae": 6.03,
+    "rmse": 7.76,
+    "bias": -0.25,
+    "corr": 0.485,
+    "base_mae": 6.09
+   },
+   {
+    "round": 26,
+    "n": 214,
+    "mae": 6.45,
+    "rmse": 8.25,
+    "bias": -1.08,
+    "corr": 0.433,
+    "base_mae": 6.53
+   },
+   {
+    "round": 27,
+    "n": 221,
+    "mae": 5.79,
+    "rmse": 7.56,
+    "bias": -0.66,
+    "corr": 0.484,
+    "base_mae": 5.8
+   },
+   {
+    "round": 28,
+    "n": 214,
+    "mae": 5.97,
+    "rmse": 7.65,
+    "bias": -0.47,
+    "corr": 0.455,
+    "base_mae": 5.9
+   },
+   {
+    "round": 29,
+    "n": 215,
+    "mae": 6.06,
+    "rmse": 7.8,
+    "bias": -0.98,
+    "corr": 0.522,
+    "base_mae": 6.02
+   },
+   {
+    "round": 30,
+    "n": 218,
+    "mae": 5.44,
+    "rmse": 7.0,
+    "bias": -0.11,
+    "corr": 0.458,
+    "base_mae": 5.55
+   },
+   {
+    "round": 31,
+    "n": 223,
+    "mae": 5.63,
+    "rmse": 7.32,
+    "bias": -0.08,
+    "corr": 0.515,
+    "base_mae": 5.79
+   },
+   {
+    "round": 32,
+    "n": 213,
+    "mae": 5.81,
+    "rmse": 7.39,
+    "bias": -0.45,
+    "corr": 0.453,
+    "base_mae": 5.83
+   },
+   {
+    "round": 33,
+    "n": 220,
+    "mae": 5.31,
+    "rmse": 6.74,
+    "bias": -0.44,
+    "corr": 0.578,
+    "base_mae": 5.27
+   },
+   {
+    "round": 34,
+    "n": 215,
+    "mae": 6.3,
+    "rmse": 8.18,
+    "bias": -1.84,
+    "corr": 0.485,
+    "base_mae": 6.4
+   },
+   {
+    "round": 35,
+    "n": 215,
+    "mae": 5.96,
+    "rmse": 7.83,
+    "bias": -0.79,
+    "corr": 0.572,
+    "base_mae": 5.94
+   },
+   {
+    "round": 36,
+    "n": 217,
+    "mae": 6.48,
+    "rmse": 8.35,
+    "bias": -0.28,
+    "corr": 0.566,
+    "base_mae": 6.57
+   },
+   {
+    "round": 37,
+    "n": 212,
+    "mae": 6.12,
+    "rmse": 7.81,
+    "bias": -0.42,
+    "corr": 0.44,
+    "base_mae": 6.16
+   },
+   {
+    "round": 38,
+    "n": 226,
+    "mae": 5.89,
+    "rmse": 7.77,
+    "bias": -0.33,
+    "corr": 0.489,
+    "base_mae": 5.99
+   },
+   {
+    "round": 39,
+    "n": 39,
+    "mae": 6.51,
+    "rmse": 7.75,
+    "bias": 1.52,
+    "corr": 0.437,
+    "base_mae": 6.79
+   },
+   {
+    "round": 40,
+    "n": 21,
+    "mae": 5.5,
+    "rmse": 6.89,
+    "bias": 1.02,
+    "corr": 0.547,
+    "base_mae": 5.31
+   },
+   {
+    "round": 41,
+    "n": 88,
+    "mae": 6.01,
+    "rmse": 7.59,
+    "bias": 1.17,
+    "corr": 0.538,
+    "base_mae": 6.25
+   },
+   {
+    "round": 42,
+    "n": 89,
+    "mae": 5.96,
+    "rmse": 7.93,
+    "bias": -0.25,
+    "corr": 0.437,
+    "base_mae": 6.07
+   },
+   {
+    "round": 43,
+    "n": 85,
+    "mae": 5.45,
+    "rmse": 7.05,
+    "bias": -0.12,
+    "corr": 0.488,
+    "base_mae": 5.8
+   },
+   {
+    "round": 44,
+    "n": 67,
+    "mae": 6.88,
+    "rmse": 9.3,
+    "bias": -0.54,
+    "corr": 0.525,
+    "base_mae": 6.81
+   },
+   {
+    "round": 45,
+    "n": 23,
+    "mae": 6.57,
+    "rmse": 7.82,
+    "bias": 2.01,
+    "corr": 0.455,
+    "base_mae": 7.74
+   },
+   {
+    "round": 46,
+    "n": 46,
+    "mae": 6.15,
+    "rmse": 8.03,
+    "bias": 0.38,
+    "corr": 0.508,
+    "base_mae": 6.45
+   },
+   {
+    "round": 47,
+    "n": 21,
+    "mae": 7.37,
+    "rmse": 9.19,
+    "bias": 0.06,
+    "corr": 0.353,
+    "base_mae": 8.35
+   }
+  ],
+  "grid": [
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 0.0,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 5.96,
+    "rmse": 7.76,
+    "bias": -0.79,
+    "corr": 0.484
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 0.0,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 5.96,
+    "rmse": 7.76,
+    "bias": -0.79,
+    "corr": 0.484
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 0.0,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 5.97,
+    "rmse": 7.79,
+    "bias": -1.05,
+    "corr": 0.483
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 0.0,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.0,
+    "rmse": 7.87,
+    "bias": -1.46,
+    "corr": 0.479
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 0.5,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 5.97,
+    "rmse": 7.77,
+    "bias": -0.72,
+    "corr": 0.483
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 0.5,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 5.98,
+    "rmse": 7.79,
+    "bias": -0.99,
+    "corr": 0.482
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 0.5,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.0,
+    "rmse": 7.86,
+    "bias": -1.41,
+    "corr": 0.478
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 1.0,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 5.99,
+    "rmse": 7.79,
+    "bias": -0.68,
+    "corr": 0.479
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 1.0,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 5.99,
+    "rmse": 7.81,
+    "bias": -0.94,
+    "corr": 0.478
+   },
+   {
+    "params": {
+     "form_share": 0.3,
+     "minutes_exp": 1.0,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.01,
+    "rmse": 7.88,
+    "bias": -1.36,
+    "corr": 0.474
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 0.0,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 5.99,
+    "rmse": 7.79,
+    "bias": -0.77,
+    "corr": 0.48
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 0.0,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 5.99,
+    "rmse": 7.81,
+    "bias": -1.03,
+    "corr": 0.478
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 0.0,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.02,
+    "rmse": 7.89,
+    "bias": -1.45,
+    "corr": 0.474
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 0.5,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 6.02,
+    "rmse": 7.83,
+    "bias": -0.68,
+    "corr": 0.475
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 0.5,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 6.02,
+    "rmse": 7.84,
+    "bias": -0.95,
+    "corr": 0.474
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 0.5,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.03,
+    "rmse": 7.9,
+    "bias": -1.37,
+    "corr": 0.47
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 1.0,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 6.05,
+    "rmse": 7.86,
+    "bias": -0.63,
+    "corr": 0.47
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 1.0,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 6.04,
+    "rmse": 7.87,
+    "bias": -0.9,
+    "corr": 0.469
+   },
+   {
+    "params": {
+     "form_share": 0.5,
+     "minutes_exp": 1.0,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.05,
+    "rmse": 7.92,
+    "bias": -1.32,
+    "corr": 0.465
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 0.0,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 6.04,
+    "rmse": 7.86,
+    "bias": -0.75,
+    "corr": 0.47
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 0.0,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 6.04,
+    "rmse": 7.87,
+    "bias": -1.01,
+    "corr": 0.469
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 0.0,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.05,
+    "rmse": 7.93,
+    "bias": -1.43,
+    "corr": 0.465
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 0.5,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 6.09,
+    "rmse": 7.92,
+    "bias": -0.64,
+    "corr": 0.463
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 0.5,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 6.08,
+    "rmse": 7.93,
+    "bias": -0.91,
+    "corr": 0.461
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 0.5,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.08,
+    "rmse": 7.97,
+    "bias": -1.34,
+    "corr": 0.457
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 1.0,
+     "prior_games": 2.0
+    },
+    "n": 7848,
+    "mae": 6.12,
+    "rmse": 7.97,
+    "bias": -0.58,
+    "corr": 0.458
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 1.0,
+     "prior_games": 3.0
+    },
+    "n": 7848,
+    "mae": 6.11,
+    "rmse": 7.96,
+    "bias": -0.85,
+    "corr": 0.456
+   },
+   {
+    "params": {
+     "form_share": 0.7,
+     "minutes_exp": 1.0,
+     "prior_games": 5.0
+    },
+    "n": 7848,
+    "mae": 6.11,
+    "rmse": 8.0,
+    "bias": -1.28,
+    "corr": 0.452
+   }
+  ]
+ },
+ "season": {
+  "model": {
+   "n": 2913,
+   "mae": 6.02,
+   "rmse": 7.68,
+   "bias": -0.25,
+   "corr": 0.439,
+   "top20_hit": 0.3
+  },
+  "baseline_season_avg": {
+   "n": 2913,
+   "mae": 6.2,
+   "rmse": 7.9,
+   "bias": -0.08,
+   "corr": 0.405,
+   "top20_hit": 0.285
+  },
+  "per_round": [
+   {
+    "round": 5,
+    "n": 232,
+    "mae": 5.66,
+    "rmse": 7.3,
+    "bias": -0.18,
+    "corr": 0.429,
+    "base_mae": 6.28
+   },
+   {
+    "round": 6,
+    "n": 228,
+    "mae": 6.22,
+    "rmse": 8.05,
+    "bias": -0.38,
+    "corr": 0.382,
+    "base_mae": 6.44
+   },
+   {
+    "round": 7,
+    "n": 220,
+    "mae": 6.17,
+    "rmse": 7.69,
+    "bias": -0.33,
+    "corr": 0.421,
+    "base_mae": 6.49
+   },
+   {
+    "round": 8,
+    "n": 229,
+    "mae": 6.05,
+    "rmse": 7.63,
+    "bias": -0.26,
+    "corr": 0.444,
+    "base_mae": 6.18
+   },
+   {
+    "round": 9,
+    "n": 219,
+    "mae": 6.24,
+    "rmse": 8.12,
+    "bias": -0.72,
+    "corr": 0.371,
+    "base_mae": 6.25
+   },
+   {
+    "round": 10,
+    "n": 224,
+    "mae": 6.49,
+    "rmse": 8.15,
+    "bias": 0.21,
+    "corr": 0.438,
+    "base_mae": 6.57
+   },
+   {
+    "round": 11,
+    "n": 219,
+    "mae": 6.11,
+    "rmse": 7.84,
+    "bias": -0.49,
+    "corr": 0.382,
+    "base_mae": 6.22
+   },
+   {
+    "round": 12,
+    "n": 224,
+    "mae": 5.85,
+    "rmse": 7.56,
+    "bias": -0.45,
+    "corr": 0.483,
+    "base_mae": 5.92
+   },
+   {
+    "round": 13,
+    "n": 223,
+    "mae": 6.28,
+    "rmse": 8.11,
+    "bias": -0.26,
+    "corr": 0.409,
+    "base_mae": 6.48
+   },
+   {
+    "round": 14,
+    "n": 219,
+    "mae": 6.02,
+    "rmse": 7.76,
+    "bias": -0.35,
+    "corr": 0.358,
+    "base_mae": 6.17
+   },
+   {
+    "round": 15,
+    "n": 226,
+    "mae": 5.54,
+    "rmse": 7.09,
+    "bias": 0.13,
+    "corr": 0.516,
+    "base_mae": 5.74
+   },
+   {
+    "round": 16,
+    "n": 225,
+    "mae": 5.79,
+    "rmse": 7.23,
+    "bias": -0.34,
+    "corr": 0.533,
+    "base_mae": 5.86
+   },
+   {
+    "round": 17,
+    "n": 225,
+    "mae": 5.85,
+    "rmse": 7.28,
+    "bias": 0.13,
+    "corr": 0.541,
+    "base_mae": 5.97
+   }
+  ]
+ }
+}

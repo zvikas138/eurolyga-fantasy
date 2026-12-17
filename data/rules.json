@@ -1,0 +1,40 @@
+{
+  "_info": "EuroLeague Fantasy Challenge taisyklės. Keiskite čia – ir Python skriptas, ir programėlė skaito šį failą.",
+  "season": "E2026",
+  "budget": 100.0,
+  "squad": { "G": 4, "F": 4, "C": 2, "HC": 1 },
+  "max_per_club": 6,
+  "starters": 5,
+  "formations": [
+    { "G": 2, "F": 2, "C": 1 },
+    { "G": 1, "F": 2, "C": 2 },
+    { "G": 2, "F": 1, "C": 2 },
+    { "G": 1, "F": 3, "C": 1 },
+    { "G": 3, "F": 1, "C": 1 }
+  ],
+  "_formations_source": "PIRScout / FantaSheet / Werling888 (2026-27). Oficialiai nepatvirtinta – patikrinkite žaidime.",
+  "multipliers": { "starter": 1.0, "sixth_man": 1.0, "coach": 1.0, "bench": 0.5, "captain": 2.0 },
+  "captain_from_starters_only": true,
+  "transfers_per_round": 4,
+  "player_scoring": {
+    "base": "PIR",
+    "win_bonus_pct": 10,
+    "win_bonus_on_negative": false,
+    "round_to": 1
+  },
+  "coach_scoring": {
+    "_source": "FantaSheet ir PIRScout lentelė (2026-27). Oficialus EL puslapis nurodo +20 už pergalę / 0 už pralaimėjimą – jei taip, pakeiskite reikšmes.",
+    "win": [
+      { "max_margin": 10, "points": 10 },
+      { "max_margin": 20, "points": 20 },
+      { "max_margin": 999, "points": 25 }
+    ],
+    "loss": [
+      { "max_margin": 10, "points": -5 },
+      { "max_margin": 20, "points": -10 },
+      { "max_margin": 999, "points": -20 }
+    ],
+    "overtime_win": 10,
+    "overtime_loss": -5
+  }
+}
