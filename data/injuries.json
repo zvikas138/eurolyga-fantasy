@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:12:57+00:00",
+ "updated": "2026-12-17T21:12:50+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -390,8 +390,8 @@
   {
    "name": "Klemen Prepelic",
    "team_name": "Dubai Basketball",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Round 17 (coach's decision). Played in the domestic league (12.13)",
    "team": "DUB",
@@ -443,14 +443,14 @@
    "source": "basketnews"
   },
   {
-   "name": "Onuralp Bitim",
+   "name": "Wade Baldwin IV",
    "team_name": "Fenerbahce Beko Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 1-17 (coach's decision). Played in the domestic league (12.12)",
+   "note": "Undisclosed",
    "team": "ULK",
-   "player_id": "007929",
+   "player_id": "009863",
    "source": "basketnews"
   },
   {
@@ -462,17 +462,6 @@
    "note": "Expected to be out for 6-8 weeks after undergoing surgery because of a dislocated finger and a tear. Estimated return is Round 19-21",
    "team": "ULK",
    "player_id": "014168",
-   "source": "basketnews"
-  },
-  {
-   "name": "Melih Mahmutoglu",
-   "team_name": "Fenerbahce Beko Istanbul",
-   "label": "Doubtful",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Rounds 14-17 (coach's decision).Played in the domestic league (12.12)",
-   "team": "ULK",
-   "player_id": "002969",
    "source": "basketnews"
   },
   {
@@ -511,8 +500,8 @@
   {
    "name": "Bruno Caboclo",
    "team_name": "Hapoel IBI Tel Aviv",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Rounds 11-17 (calf tear). DNP in the domestic league (12.12)",
    "team": "HTA",
@@ -555,8 +544,8 @@
   {
    "name": "Bar Timor",
    "team_name": "Hapoel IBI Tel Aviv",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Rounds 7-17 (coach's decision). Played in the domestic league (12.12)",
    "team": "HTA",
@@ -632,10 +621,10 @@
   {
    "name": "Juhann Begarin",
    "team_name": "LDLC ASVEL Villeurbanne",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Round 17 (hamstring injury)",
+   "note": "DNP in Round 17 (calf injury)",
    "team": "ASV",
    "player_id": "008161",
    "source": "basketnews"
@@ -643,21 +632,32 @@
   {
    "name": "Jae Crowder",
    "team_name": "LDLC ASVEL Villeurbanne",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 15-17 (undisclosed)",
+   "note": "DNP in Rounds 15-17 (knee)",
    "team": "ASV",
    "player_id": "015166",
    "source": "basketnews"
   },
   {
+   "name": "Mathis Dossou-Yovo",
+   "team_name": "LDLC ASVEL Villeurbanne",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Injured in Round 17 (calf injury). Out for a month (as of Dec. 17)",
+   "team": "ASV",
+   "player_id": "007483",
+   "source": "basketnews"
+  },
+  {
    "name": "Patrick Mills",
    "team_name": "LDLC ASVEL Villeurbanne",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 15-17 (traveled to US)",
+   "note": "DNP in Rounds 15-17 (traveled to US), ruled out for Round 18 (administrative issue)",
    "team": "ASV",
    "player_id": "015163",
    "source": "basketnews"
@@ -674,21 +674,21 @@
    "source": "basketnews"
   },
   {
-   "name": "Lorenz Sanz",
-   "team_name": "LDLC ASVEL Villeurbanne",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "name": "Kamar Baldwin",
+   "team_name": "Maccabi Rapyd Tel Aviv",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 10-17 (coach's decision). DNP in the domestic league (12.13)",
-   "team": "ASV",
-   "player_id": "014597",
+   "note": "Undisclosed",
+   "team": "TEL",
+   "player_id": "012597",
    "source": "basketnews"
   },
   {
    "name": "Amit Ebo",
    "team_name": "Maccabi Rapyd Tel Aviv",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Rounds 10-17 (coach's decision)",
    "team": "TEL",
@@ -704,17 +704,6 @@
    "note": "Out indefinitely, as he's not included in official Euroleague roster",
    "team": "TEL",
    "player_id": "015398",
-   "source": "basketnews"
-  },
-  {
-   "name": "Gur Lavi",
-   "team_name": "Maccabi Rapyd Tel Aviv",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Round 17 (coach's decision)",
-   "team": "TEL",
-   "player_id": "014120",
    "source": "basketnews"
   },
   {
@@ -1059,21 +1048,10 @@
    "source": "basketnews"
   },
   {
-   "name": "Gabriele Procida",
-   "team_name": "Real Madrid",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "Not in 12-man roster in Round 17 (undisclosed)",
-   "team": "MAD",
-   "player_id": "008384",
-   "source": "basketnews"
-  },
-  {
    "name": "Olivier Sarr",
    "team_name": "Real Madrid",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Round 17 (foot)",
    "team": "MAD",
@@ -1083,8 +1061,8 @@
   {
    "name": "Mouhamadou Gueye",
    "team_name": "Valencia Basket",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Rounds 16-17 (coach's decision). DNP in the domestic league (12.13)",
    "team": "PAM",
@@ -1094,8 +1072,8 @@
   {
    "name": "Lucas Mari",
    "team_name": "Valencia Basket",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Rounds 11-17 (coach's decision). DNP in the domestic league (12.13)",
    "team": "PAM",
