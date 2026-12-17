@@ -7,7 +7,9 @@ Paprastas, skaidrus modelis (kiekvienas veiksnys matomas ir paaiškinamas):
   × minutės = paskutinių 3 rungtynių minučių tendencija (apribota)
   × varžovas= kiek fantasy taškų varžovas leidžia tos pozicijos žaidėjams (vs lygos vidurkis)
   × namai   = namų / išvykos koeficientas (apskaičiuotas iš duomenų)
-  × pergalė = tikėtinas +10 % bonusas pagal pergalės tikimybę (komandų taškų skirtumas)
+  × pergalė = tikėtinas +10 % bonusas pagal pergalės tikimybę (žr. team_ratings:
+              komandų jėga pagal taškų skirtumą, įvertinant varžovus, naujausioms rungtynėms
+              didesnis svoris, pradžia – praeito sezono jėga; minus nežaidžiančių žaidėjų indėlis)
   × trauma  = nežais 0, abejotinas 0.5, tikėtinai žais 0.9
   × rungtynių skaičius ture (0, jei komanda nežaidžia)
 
@@ -32,8 +34,14 @@ PARAMS = {
     "minutes_clip": (0.85, 1.15),
     "opp_shrink_games": 8.0,
     "opp_clip": (0.88, 1.12),
-    "home_adv_pts": 3.0,        # namų pranašumas taškais pergalės tikimybei
-    "margin_sd": 12.0,
+    # Pergalės modelis (parinkta backtest'u: E2025 – be praeito sezono, E2026 – su juo).
+    # E2026: atspėta 58.6 % → ~63 %, log loss 0.670 → ~0.634; E2025: 61.3 % → ~64 %.
+    "home_adv_pts": 3.0,        # namų pranašumas taškais
+    "margin_sd": 12.5,          # rezultato skirtumo neapibrėžtumas
+    "rating_half_life": 30.0,   # dienos: po tiek dienų rungtynės sveria perpus mažiau
+    "rating_ridge": 10.0,       # kiek "rungtynių" verta pradinė (praeito sezono) jėga
+    "rating_carry": 1.0,        # kokia praeito sezono jėgos dalis perkeliama
+    "team_absence_k": 0.1,     # taškų skirtumo pokytis už 1 nežaidžiančio žaidėjo PIR
     "injury_factor": {"out": 0.0, "doubtful": 0.5, "probable": 0.9, "healthy": 1.0},
     # Traumų poveikis komandos draugams (žr. absence_boosts). alpha – kokia dalis
     # nežaidžiančio žaidėjo produkcijos atitenka likusiems; parenkama backtest'u.
@@ -81,19 +89,51 @@ def phi(x: float) -> float:
 
 # ------------------------------------------------------------ pagalbinės lentelės
 
-def team_ratings(games: list[dict], before_utc: str | None = None) -> dict[str, float]:
-    """Vidutinis taškų skirtumas per rungtynes (be namų pranašumo korekcijos)."""
-    acc: dict[str, list[int]] = defaultdict(list)
-    for g in games:
-        if not g["played"] or g["home_score"] is None:
-            continue
-        if before_utc and (g["utc"] or "") >= before_utc:
-            continue
-        d = g["home_score"] - g["away_score"]
-        acc[g["home"]].append(d)
-        acc[g["away"]].append(-d)
-    # Sutraukiame link 0, kai rungtynių mažai.
-    return {t: sum(v) / (len(v) + 3) for t, v in acc.items()}
+def _days(utc: str) -> float:
+    from datetime import datetime
+    return datetime.fromisoformat(utc.replace("Z", "+00:00")).timestamp() / 86400
+
+
+def team_ratings(games: list[dict], before_utc: str | None = None, prior: dict | None = None,
+                 now_utc: str | None = None, p=PARAMS, half_life: float | None = -1,
+                 ridge: float | None = None, iters: int = 60) -> dict[str, float]:
+    """Komandų jėga taškais (vs vidutinę komandą), įvertinant varžovus ir namų pranašumą.
+
+    Svertinė „ridge“ regresija: skirtumas = jėga_namų − jėga_svečių + namų pranašumas.
+    Rungtynių svoris mažėja perpus kas `rating_half_life` dienų; jėga traukiama link
+    `prior` (praeito sezono jėgos) tiek, kiek verta `rating_ridge` rungtynių.
+    """
+    half = p["rating_half_life"] if half_life == -1 else half_life
+    lam = p["rating_ridge"] if ridge is None else ridge
+    prior = prior or {}
+    played = [g for g in games if g["played"] and g["home_score"] is not None and g.get("utc")
+              and (not before_utc or g["utc"] < before_utc)]
+    if not played:
+        return dict(prior)
+    now = _days(now_utc or before_utc or max(g["utc"] for g in played))
+    h = p["home_adv_pts"]
+    per_team: dict[str, list[tuple[str, float, float]]] = defaultdict(list)   # (varžovas, skirtumas be namų, svoris)
+    for g in played:
+        w = 0.5 ** (max(now - _days(g["utc"]), 0) / half) if half else 1.0
+        d = g["home_score"] - g["away_score"] - h
+        per_team[g["home"]].append((g["away"], d, w))
+        per_team[g["away"]].append((g["home"], -d, w))
+    teams = set(per_team) | set(prior)
+    r = {t: prior.get(t, 0.0) for t in teams}
+    for _ in range(iters):
+        for t, lst in per_team.items():
+            num = lam * prior.get(t, 0.0) + sum(w * (d + r[o]) for o, d, w in lst)
+            den = lam + sum(w for _, _, w in lst)
+            r[t] = num / den if den else 0.0
+    return r
+
+
+def season_ratings(prev_games: list[dict], p=PARAMS) -> dict[str, float]:
+    """Praeito sezono galutinė jėga (be laiko svorių) × rating_carry – pradžia šiam sezonui."""
+    if not prev_games or p["rating_carry"] <= 0:
+        return {}
+    r = team_ratings(prev_games, p=p, half_life=None, ridge=0.5)
+    return {t: p["rating_carry"] * v for t, v in r.items()}
 
 
 def win_prob(team: str, opp: str, home: bool, ratings: dict, p=PARAMS) -> float:
@@ -185,11 +225,15 @@ def fixtures_by_team(games: list[dict], rnd: int) -> dict[str, list[dict]]:
 class Context:
     """Viskas, ko reikia prognozei „nuo tam tikro momento“ (be ateities duomenų)."""
 
-    def __init__(self, rows, games, prev_rows, pos_of, cutoff_utc=None, p=PARAMS):
+    def __init__(self, rows, games, prev_rows, pos_of, cutoff_utc=None, p=PARAMS,
+                 prev_games=None, now_utc=None):
         self.p = p
         self.rows = [r for r in rows if not cutoff_utc or (r["utc"] or "") < cutoff_utc]
         self.games = games
-        self.ratings = team_ratings(games, cutoff_utc)
+        self.base_ratings = team_ratings(games, cutoff_utc, prior=season_ratings(prev_games or [], p),
+                                         now_utc=now_utc, p=p)
+        self.ratings = dict(self.base_ratings)
+        self.team_absent: dict[str, float] = {}
         self.opp = opponent_factors(self.rows, pos_of, p)
         self.home_f, self.away_f = home_factor(self.rows + [r for r in prev_rows])
         self.prior = prior_map(prev_rows)
@@ -221,6 +265,32 @@ class Context:
         for pid, team in self.team_of_last.items():
             codes = self.last_codes.get(team, [])
             self.rot[pid] = sum(1 for c in codes if c in played_in[pid]) / len(codes) if codes else 0.0
+
+    def recent_pir(self, pid: str) -> float:
+        """Vidutinis PIR paskutinėse komandos rungtynėse (tik jei žaidėjas – rotacijoje)."""
+        team = self.team_of_last.get(pid)
+        codes = set(self.last_codes.get(team, []))
+        v = [r["pir"] for r in self.hist.get(pid, []) if r["code"] in codes]
+        return sum(v) / len(v) if v else 0.0
+
+    def apply_absences(self, status_of: dict[str, str]) -> dict[str, float]:
+        """Sumažina komandų jėgą pagal nežaidžiančius rotacijos žaidėjus.
+
+        status_of: žaidėjo id -> traumos statusas. Grąžina komanda -> prarastas PIR."""
+        lost: dict[str, float] = defaultdict(float)
+        for pid, st in status_of.items():
+            pr = self.p["absence_prob"].get(st, 0.0)
+            team = self.team_of_last.get(pid)
+            if pr <= 0 or not team or self.rot.get(pid, 0) < 0.6:
+                continue
+            recent = self.hist.get(pid, [])[-self.p["rotation_n"]:]
+            if not recent or sum(r["min"] for r in recent) / len(recent) < 12:
+                continue
+            lost[team] += pr * max(self.recent_pir(pid), 0.0)
+        self.team_absent = {t: round(v, 1) for t, v in lost.items()}
+        k = self.p["team_absence_k"]
+        self.ratings = {t: v - k * lost.get(t, 0.0) for t, v in self.base_ratings.items()}
+        return self.team_absent
 
     def project(self, pid: str, team: str, rnd: int, injury: str = "healthy",
                 fixtures: dict | None = None) -> dict:

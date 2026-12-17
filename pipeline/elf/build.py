@@ -175,7 +175,13 @@ def run_backtests(d: dict, players: list[dict]) -> dict:
     if d["prev_rows"]:
         res["prev_season"] = backtest.run_season(d["prev_rows"], d["prev_games"], [], pos_of,
                                                  params_grid=backtest.default_grid())
-    res["season"] = backtest.run_season(d["rows"], d["games"], d["prev_rows"], pos_of)
+    res["season"] = backtest.run_season(d["rows"], d["games"], d["prev_rows"], pos_of,
+                                        prev_games=d.get("prev_games"))
+    # Rungtynių laimėtojų prognozė (naudojama +10 % bonusui ir trenerio taškams).
+    res["win"] = {"season": backtest.run_win_season(d["rows"], d["games"], d["prev_rows"], pos_of,
+                                                    prev_games=d.get("prev_games"))}
+    if d["prev_rows"]:
+        res["win"]["prev_season"] = backtest.run_win_season(d["prev_rows"], d["prev_games"], [], pos_of)
     return res
 
 
@@ -190,7 +196,11 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
     rounds = [r["round"] for r in schedule["rounds"] if r["round"] >= nxt][:HORIZON]
     dbl = {r["round"]: r["double_week"] for r in schedule["rounds"]}
     pos_of = {p["id"]: (p["pos"] or ["F"])[0] for p in players if p["pos"] and p["pos"][0] != "HC"}
-    ctx = Context(d["rows"], d["games"], d["prev_rows"], pos_of)
+    ctx = Context(d["rows"], d["games"], d["prev_rows"], pos_of, prev_games=d.get("prev_games"),
+                  now_utc=now_iso())
+    # Komandų jėga sumažinama pagal traumų sąraše esančius rotacijos žaidėjus.
+    ctx.apply_absences({p["id"]: (p.get("injury") or {}).get("status", "healthy")
+                        for p in players if p["pos"] != ["HC"]})
     fx = {r: fixtures_by_team(d["games"], r) for r in rounds}
     for p in players:
         inj = (p.get("injury") or {}).get("status", "healthy")

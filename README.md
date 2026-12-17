@@ -141,7 +141,7 @@ Tikėtini taškai = bazė × minutės × varžovas × namai/išvyka × pergalės
 - **minutės** – paskutinių 3 rungtynių minučių tendencija;
 - **varžovas** – kiek fantasy taškų varžovas leidžia tos pozicijos žaidėjams, palyginti su lygos vidurkiu;
 - **namai / išvyka** – koeficientas iš duomenų;
-- **pergalės bonusas** – +10 % × pergalės tikimybė (iš komandų taškų skirtumo);
+- **pergalės bonusas** – +10 % × pergalės tikimybė (žr. „Pergalių prognozė“ žemiau);
 - **trauma** – nežais 0, abejotinas 0.5, tikėtinai žais 0.9;
 - **komandos draugų traumos** – kai nežais reguliariai žaidžiantis žaidėjas, pusė jo produkcijos
   (alpha 0.5) perskirstoma likusiems, tos pačios pozicijos žaidėjams – 3 kartus daugiau. Jei žaidėjas
@@ -152,6 +152,22 @@ Tikėtini taškai = bazė × minutės × varžovas × namai/išvyka × pergalės
 - **keli turai į priekį** – mainai ir ideali komanda gali būti vertinami 1, 2 ar 3 turams
   (svoriai 1 / 0.85 / 0.7: tolimesni turai mažiau patikimi, be to, dar bus mainų). Taip renkami
   žaidėjai, kurių kelios artimiausios rungtynės palankios, ir mažiau švaistoma mainų.
+
+**Pergalių prognozė** (naudojama pergalės bonusui ir trenerių taškams). Kiekvienos komandos jėga
+taškais skaičiuojama iš rezultatų skirtumų, įvertinant, prieš ką žaista (pergalė prieš stiprią
+komandą verta daugiau) ir namų pranašumą (3 tšk.). Naujesnės rungtynės svarbesnės: rungtynių svoris
+mažėja perpus kas 30 dienų. Sezono pradžioje jėga remiasi praeito sezono jėga (verta ~10 rungtynių).
+Jei traumų sąraše yra rotacijos žaidėjas, komandos jėga šiek tiek sumažinama
+(0.1 tšk. už kiekvieną jo vidutinį PIR tašką). Rezultato skirtumo neapibrėžtumas – 12.5 tšk.
+Backtest'as (kiekvienas turas prognozuojamas tik iš ankstesnių duomenų):
+
+| Sezonas | Atspėta | Log loss | Skirtumo paklaida | Senas modelis | Visada šeimininkai |
+|---|---|---|---|---|---|
+| 2026–27 | **63.1 %** | 0.637 | 9.7 tšk. | 60.0 % (0.668) | 52.3 % |
+| 2025–26 | **63.0 %** | 0.635 | 9.2 tšk. | 62.2 % (0.638) | 64.1 % |
+
+Didžiausią naudą duoda praeito sezono jėga sezono pradžioje. Traumų korekcija backtest'e beveik
+nieko nekeitė, todėl palikta maža.
 
 **Backtest** (`data/backtest.json`, programėlėje „Tvarkaraštis“): kiekvienas praėjęs turas
 prognozuojamas tik iš ankstesnių duomenų ir lyginamas su tikrais taškais bei paprastu sezono vidurkiu

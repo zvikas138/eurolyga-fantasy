@@ -40,7 +40,7 @@ def round_starts(games: list[dict]) -> dict[int, str]:
     return st
 
 
-def run_season(rows, games, prev_rows, pos_of, first_round=5, params_grid=None, top_n=20):
+def run_season(rows, games, prev_rows, pos_of, first_round=5, params_grid=None, top_n=20, prev_games=None):
     """Grąžina metrikas modeliui ir baziniam sezono vidurkiui (+ kiekvieno parametrų rinkinio)."""
     starts = round_starts(games)
     played_rounds = sorted({r["round"] for r in rows})
@@ -52,7 +52,7 @@ def run_season(rows, games, prev_rows, pos_of, first_round=5, params_grid=None, 
     for rnd in played_rounds:
         if rnd < first_round or rnd not in starts:
             continue
-        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd])
+        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd], prev_games=prev_games)
         fx = fixtures_by_team(games, rnd)
         actual_rows = [r for r in rows if r["round"] == rnd and r["min"] > 0]
         if not actual_rows:
@@ -85,6 +85,73 @@ def run_season(rows, games, prev_rows, pos_of, first_round=5, params_grid=None, 
         res["grid"] = [{"params": {k: variants[i][k] for k in ("form_share", "minutes_exp", "prior_games")},
                         **_metrics(preds[i], actual)} for i in range(len(variants))]
     return res
+
+
+def _simple_ratings(games, before_utc):
+    """Senasis modelis (palyginimui): vidutinis taškų skirtumas, sutrauktas link 0."""
+    acc = defaultdict(list)
+    for g in games:
+        if g["played"] and g["home_score"] is not None and (g["utc"] or "") < before_utc:
+            d = g["home_score"] - g["away_score"]
+            acc[g["home"]].append(d)
+            acc[g["away"]].append(-d)
+    return {t: sum(v) / (len(v) + 3) for t, v in acc.items()}
+
+
+def run_win_season(rows, games, prev_rows, pos_of, prev_games=None, first_round=5):
+    """Pergalių prognozės tikslumas: kiekvienas turas prognozuojamas tik iš ankstesnių duomenų.
+
+    Nežaidę rotacijos žaidėjai laikomi žinomais iš anksto (kaip traumų sąraše)."""
+    from .model import win_prob, expected_margin
+    import math
+    starts = round_starts(games)
+    played_by_game: dict[int, set] = defaultdict(set)
+    for r in rows:
+        if r["min"] > 0:
+            played_by_game[r["code"]].add(r["id"])
+    res = {"model": [], "old": [], "home": []}
+    per_round = []
+    for rnd in sorted({g["round"] for g in games if g["played"]}):
+        if rnd < first_round or rnd not in starts:
+            continue
+        gs = [g for g in games if g["round"] == rnd and g["played"] and g["home_score"] is not None]
+        if not gs:
+            continue
+        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd], prev_games=prev_games)
+        old = _simple_ratings(games, starts[rnd])
+        hits = 0
+        for g in gs:
+            teams = (g["home"], g["away"])
+            out = {pid: "out" for pid, t in ctx.team_of_last.items()
+                   if t in teams and pid not in played_by_game.get(g["code"], {pid})}
+            ctx.apply_absences(out)
+            y = g["home_score"] > g["away_score"]
+            m = g["home_score"] - g["away_score"]
+            p = win_prob(g["home"], g["away"], True, ctx.ratings, ctx.p)
+            mu = expected_margin(g["home"], g["away"], True, ctx.ratings, ctx.p)
+            po = win_prob(g["home"], g["away"], True, old, {**ctx.p, "margin_sd": 12.0})
+            muo = expected_margin(g["home"], g["away"], True, old, ctx.p)
+            res["model"].append((p, y, mu, m))
+            res["old"].append((po, y, muo, m))
+            res["home"].append((1.0, y, ctx.p["home_adv_pts"], m))
+            hits += (p >= 0.5) == y
+        per_round.append({"round": rnd, "games": len(gs), "correct": hits})
+
+    def met(lst):
+        if not lst:
+            return None
+        n = len(lst)
+        clip = lambda p: min(max(p, 0.01), 0.99)
+        return {"n": n,
+                "accuracy": round(sum((p >= 0.5) == y for p, y, _, _ in lst) / n, 3),
+                "brier": round(sum((p - y) ** 2 for p, y, _, _ in lst) / n, 4),
+                "log_loss": round(sum(-math.log(clip(p) if y else 1 - clip(p)) for p, y, _, _ in lst) / n, 4),
+                "margin_mae": round(sum(abs(mu - m) for _, _, mu, m in lst) / n, 2)}
+    return {"model": met(res["model"]), "old_model": met(res["old"]),
+            "home_always": {"n": len(res["home"]),
+                            "accuracy": round(sum(y for _, y, _, _ in res["home"]) / len(res["home"]), 3)}
+            if res["home"] else None,
+            "per_round": per_round}
 
 
 def default_grid() -> list[dict]:
