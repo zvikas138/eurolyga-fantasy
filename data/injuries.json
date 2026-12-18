@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:18:07+00:00",
+ "updated": "2026-12-18T20:10:15+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -33,17 +33,6 @@
    "note": "Suffered an Achilles tendon injury in Round 3, underwent surgery",
    "team": "IST",
    "player_id": "005985",
-   "source": "basketnews"
-  },
-  {
-   "name": "D. Karutasu",
-   "team_name": "Anadolu Efes Istanbul",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 18",
-   "note": "Played 1 minute in Round 17 after DNP in Rounds 1-16 (coach's decision)",
-   "team": "IST",
-   "player_id": "013431",
    "source": "basketnews"
   },
   {
@@ -82,10 +71,10 @@
   {
    "name": "Nicola Akele",
    "team_name": "Armani Olimpia Milan",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 12-17 (coach's decision)",
+   "note": "Not included in 12-man roster after DNP in Rounds 12-17 (coach's decision)",
    "team": "MIL",
    "player_id": "011816",
    "source": "basketnews"
@@ -104,10 +93,10 @@
   {
    "name": "Diego Flaccadori",
    "team_name": "Armani Olimpia Milan",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 2-17 (coach's decision). Played in the domestic league (12.13)",
+   "note": "Not included in 12-man roster after DNP in Rounds 2-17 (coach's decision). Played in the domestic league (12.13)",
    "team": "MIL",
    "player_id": "005670",
    "source": "basketnews"
@@ -124,25 +113,14 @@
    "source": "basketnews"
   },
   {
-   "name": "Ze'rik Onyema",
-   "team_name": "Armani Olimpia Milan",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "Was included in 12-man roster in Rounds 15-17 but DNP (coach's decision)",
-   "team": "MIL",
-   "player_id": "015557",
-   "source": "basketnews"
-  },
-  {
-   "name": "Dain Dainja",
+   "name": "Abdu Kone",
    "team_name": "Barça",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "New signing (12.15)",
+   "note": "Not included in 12-man roster (coach's decision)",
    "team": null,
-   "player_id": "015573",
+   "player_id": "012879",
    "source": "basketnews"
   },
   {
@@ -181,34 +159,23 @@
   {
    "name": "Juan Nunez",
    "team_name": "Barça",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "Not included in 12-man roster in Round 17 (coach's decision)",
+   "note": "Not included in 12-man roster after DNP in Round 17 (coach's decision)",
    "team": null,
    "player_id": "010106",
    "source": "basketnews"
   },
   {
-   "name": "Kevin Punter",
+   "name": "Agustin Ubal",
    "team_name": "Barça",
-   "label": "Questionable",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "Will remain sidelined in Round 17 after suffering an ankle sprain in a domestic league game (11.08); Could return in Round 18",
+   "note": "Not included in 12-man roster (coach's decision)",
    "team": null,
-   "player_id": "009862",
-   "source": "basketnews"
-  },
-  {
-   "name": "Yagiz Aksu",
-   "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Rounds 1-17 (coach's decision)",
-   "team": "BES",
-   "player_id": "012233",
+   "player_id": "010062",
    "source": "basketnews"
   },
   {
@@ -267,17 +234,6 @@
    "source": "basketnews"
   },
   {
-   "name": "Patrick Baldwin Jr.",
-   "team_name": "Crvena zvezda Meridianbet",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "Included in 12-man roster in Round 17, but DNP, after DNP in Round 16 (coach's decision) following playing 6 minutes in Round 15 and DNP in Round 14.",
-   "team": "RED",
-   "player_id": "014728",
-   "source": "basketnews"
-  },
-  {
    "name": "Jovan Bikic",
    "team_name": "Crvena zvezda Meridianbet",
    "label": "Out",
@@ -291,10 +247,10 @@
   {
    "name": "Jared Butler",
    "team_name": "Crvena zvezda Meridianbet",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "Out for seven days (12.10), confirmed by official team announcement (hamstring strain)",
+   "note": "Not included in 12-man roster after being out due to a hamstring strain and amid departure reports",
    "team": "RED",
    "player_id": "014163",
    "source": "basketnews"
@@ -344,12 +300,23 @@
    "source": "basketnews"
   },
   {
+   "name": "Jordan Nwora",
+   "team_name": "Crvena zvezda Meridianbet",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Not included in 12-man roster (undisclosed), according to Serbian media",
+   "team": "RED",
+   "player_id": "013363",
+   "source": "basketnews"
+  },
+  {
    "name": "Semi Ojeleye",
    "team_name": "Crvena zvezda Meridianbet",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Round 17 (undisclosed issue)",
+   "note": "Not included in 12-man roster after DNP in Round 17 (undisclosed issue)",
    "team": "RED",
    "player_id": "011982",
    "source": "basketnews"
@@ -434,23 +401,12 @@
   {
    "name": "Kilian Fischer",
    "team_name": "FC Bayern Munich",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "DNP in Rounds 2-17 (coach's decision). DNP in the domestic cup (12.12)",
    "team": "MUN",
    "player_id": "013579",
-   "source": "basketnews"
-  },
-  {
-   "name": "Vladimir Lucic",
-   "team_name": "FC Bayern Munich",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Round 17 (shoulder bruise)",
-   "team": "MUN",
-   "player_id": "001288",
    "source": "basketnews"
   },
   {
@@ -577,8 +533,8 @@
   {
    "name": "Damion Baugh",
    "team_name": "Kosner Baskonia",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "Not included in 12-man roster in Round 17 (illness) after a DNP in Round 16 (coach's decision). DNP in the domestic league (12.13)",
    "team": "BAS",
@@ -597,21 +553,10 @@
    "source": "basketnews"
   },
   {
-   "name": "Kenneth Faried",
-   "team_name": "Kosner Baskonia",
-   "label": "Doubtful",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Rounds 15-17 as he continues to recover from a left thigh injury. DNP in the domestic league (12.13)",
-   "team": "BAS",
-   "player_id": "011284",
-   "source": "basketnews"
-  },
-  {
    "name": "Clement Frisch",
    "team_name": "Kosner Baskonia",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "Not included in 12-man roster in Round 17 (coach's decision)",
    "team": "BAS",
@@ -621,10 +566,10 @@
   {
    "name": "Zacharie Perrin",
    "team_name": "Kosner Baskonia",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "Suffered a left thigh injury in Round 17",
+   "note": "Suffered a left hamstring injury in Round 17, will miss several weeks as of Dec. 18",
    "team": "BAS",
    "player_id": "011579",
    "source": "basketnews"
@@ -775,10 +720,10 @@
   {
    "name": "Georgios Bourneles",
    "team_name": "Olympiacos",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 1-16 (coach's decision)",
+   "note": "Not included in 12-man roster after DNP in Rounds 1-17 (coach's decision)",
    "team": "OLY",
    "player_id": "013141",
    "source": "basketnews"
@@ -797,23 +742,12 @@
   {
    "name": "Antonios Karagiannidis",
    "team_name": "Olympiacos",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 1-17 (coach's decision)",
+   "note": "Not included in 12-man roster after DNP in Rounds 1-17 (coach's decision)",
    "team": "OLY",
    "player_id": "015126",
-   "source": "basketnews"
-  },
-  {
-   "name": "Shaquielle McKissic",
-   "team_name": "Olympiacos",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 18",
-   "note": "New signing (12.15)",
-   "team": "OLY",
-   "player_id": "007853",
    "source": "basketnews"
   },
   {
@@ -847,17 +781,6 @@
    "note": "DNP in Rounds 1-17 (coach's decision)",
    "team": "OLY",
    "player_id": null,
-   "source": "basketnews"
-  },
-  {
-   "name": "Aleksandr Vezenkov",
-   "team_name": "Olympiacos",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 18",
-   "note": "Expected to return after DNP in Rounds 16-17 (biceps muscle spasms)",
-   "team": "OLY",
-   "player_id": "003469",
    "source": "basketnews"
   },
   {
@@ -916,36 +839,14 @@
    "source": "basketnews"
   },
   {
-   "name": "Dimitris Moraitis",
-   "team_name": "Panathinaikos",
-   "label": "Doubtful",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Rounds 8-17 (coach's decision). Played in the domestic league (12.13)",
-   "team": "PAN",
-   "player_id": "006544",
-   "source": "basketnews"
-  },
-  {
    "name": "Iason Varvaritis",
    "team_name": "Panathinaikos",
-   "label": "Expected",
-   "status": "probable",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 1-17 (coach's decision), travels with the team",
+   "note": "Not included in 12-man roster after DNP in Rounds 1-17 (coach's decision) and traveling with the team",
    "team": "PAN",
    "player_id": "015159",
-   "source": "basketnews"
-  },
-  {
-   "name": "Rodrigue Beaubois",
-   "team_name": "Paris Basketball",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Round 16-17 (new signing).Played in the domestic league (12.13)",
-   "team": "PRS",
-   "player_id": "006590",
    "source": "basketnews"
   },
   {
@@ -962,8 +863,8 @@
   {
    "name": "Tyson Etienne",
    "team_name": "Paris Basketball",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
    "note": "Suffered a fracture to the fifth finger of his right hand. DNP in the domestic league (12.13)",
    "team": "PRS",
@@ -973,10 +874,10 @@
   {
    "name": "Maozinha Pereira",
    "team_name": "Paris Basketball",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 15-17 (undisclosed). DNP in the domestic league (12.13)",
+   "note": "Not included in 12-man roster after DNP in Rounds 15-17 (undisclosed). DNP in the domestic league (12.13)",
    "team": "PRS",
    "player_id": "014801",
    "source": "basketnews"
@@ -984,12 +885,23 @@
   {
    "name": "Jared Rhoden",
    "team_name": "Paris Basketball",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Round 17 (undisclosed)",
+   "note": "Not included in 12-man roster after DNP in Round 17 (undisclosed)",
    "team": "PRS",
    "player_id": "014178",
+   "source": "basketnews"
+  },
+  {
+   "name": "T.J. Warren",
+   "team_name": "Paris Basketball",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Not included in 12-man roster (coach's decision)",
+   "team": "PRS",
+   "player_id": "015168",
    "source": "basketnews"
   },
   {
@@ -1006,23 +918,12 @@
   {
    "name": "Uros Danilovic",
    "team_name": "Partizan Mozzart Bet",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 2-17 (coach's decision)",
+   "note": "Not included in 12-man roster after DNP in Rounds 2-17 (coach's decision)",
    "team": "PAR",
    "player_id": "012453",
-   "source": "basketnews"
-  },
-  {
-   "name": "Robert Franks",
-   "team_name": "Partizan Mozzart Bet",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 18",
-   "note": "DNP in Round 17 (coach's decision)",
-   "team": "PAR",
-   "player_id": "015400",
    "source": "basketnews"
   },
   {
@@ -1039,12 +940,34 @@
   {
    "name": "Mario Nakic",
    "team_name": "Partizan Mozzart Bet",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Round 17 (coach's decision)",
+   "note": "Not included in 12-man roster after DNP in Round 17 (coach's decision)",
    "team": "PAR",
    "player_id": "007632",
+   "source": "basketnews"
+  },
+  {
+   "name": "Antonio Reeves",
+   "team_name": "Partizan Mozzart Bet",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Not included in 12-man roster (coach's decision)",
+   "team": "PAR",
+   "player_id": "015397",
+   "source": "basketnews"
+  },
+  {
+   "name": "Nikola Tanaskovic",
+   "team_name": "Partizan Mozzart Bet",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Not included in 12-man roster (coach's decision)",
+   "team": "PAR",
+   "player_id": "005637",
    "source": "basketnews"
   },
   {
@@ -1138,10 +1061,10 @@
   {
    "name": "Matteo Baiocchi",
    "team_name": "Virtus Bologna",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Rounds 1-17 (coach's decision). Played in the domestic league (12.13)",
+   "note": "Not included in 12-man roster after DNP in Rounds 1-17 (coach's decision). Played in the domestic league (12.13)",
    "team": "VIR",
    "player_id": "013028",
    "source": "basketnews"
@@ -1160,12 +1083,23 @@
   {
    "name": "Francesco Ferrari",
    "team_name": "Virtus Bologna",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 18",
-   "note": "DNP in Round 13-17 (coach's decision). Played in the domestic league (12.13)",
+   "note": "Not included in 12-man roster after DNP in Round 13-17 (coach's decision). Played in the domestic league (12.13)",
    "team": "VIR",
    "player_id": "014219",
+   "source": "basketnews"
+  },
+  {
+   "name": "Daniel Hackett",
+   "team_name": "Virtus Bologna",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 18",
+   "note": "Not included in 12-man roster (coach's decision)",
+   "team": "VIR",
+   "player_id": "001844",
    "source": "basketnews"
   },
   {
