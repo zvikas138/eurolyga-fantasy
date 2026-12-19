@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:32:13+00:00",
+ "updated": "2026-12-19T09:01:59+00:00",
  "note": "Vertinami tik žaidę žaidėjai (min>0); istorinių traumų duomenų nėra.",
  "prev_season": {
   "model": {
@@ -8,7 +8,7 @@
    "rmse": 7.76,
    "bias": -0.79,
    "corr": 0.484,
-   "top20_hit": 0.386
+   "top20_hit": 0.385
   },
   "baseline_season_avg": {
    "n": 7848,
@@ -76,7 +76,7 @@
    {
     "round": 11,
     "n": 208,
-    "mae": 5.79,
+    "mae": 5.8,
     "rmse": 7.62,
     "bias": -1.29,
     "corr": 0.45,
@@ -86,9 +86,9 @@
     "round": 12,
     "n": 225,
     "mae": 5.96,
-    "rmse": 7.65,
+    "rmse": 7.66,
     "bias": -1.35,
-    "corr": 0.497,
+    "corr": 0.496,
     "base_mae": 6.05
    },
    {
@@ -103,10 +103,10 @@
    {
     "round": 14,
     "n": 216,
-    "mae": 6.35,
+    "mae": 6.34,
     "rmse": 8.41,
     "bias": -0.86,
-    "corr": 0.387,
+    "corr": 0.388,
     "base_mae": 6.42
    },
    {
@@ -115,7 +115,7 @@
     "mae": 6.14,
     "rmse": 7.98,
     "bias": -1.33,
-    "corr": 0.566,
+    "corr": 0.567,
     "base_mae": 6.18
    },
    {
@@ -130,19 +130,19 @@
    {
     "round": 17,
     "n": 219,
-    "mae": 6.34,
+    "mae": 6.35,
     "rmse": 8.08,
     "bias": -1.21,
-    "corr": 0.485,
+    "corr": 0.484,
     "base_mae": 6.54
    },
    {
     "round": 18,
     "n": 214,
-    "mae": 6.24,
+    "mae": 6.25,
     "rmse": 8.12,
     "bias": -1.2,
-    "corr": 0.462,
+    "corr": 0.461,
     "base_mae": 6.21
    },
    {
@@ -158,9 +158,9 @@
     "round": 20,
     "n": 216,
     "mae": 6.35,
-    "rmse": 8.23,
+    "rmse": 8.22,
     "bias": -0.68,
-    "corr": 0.436,
+    "corr": 0.437,
     "base_mae": 6.15
    },
    {
@@ -178,7 +178,7 @@
     "mae": 5.44,
     "rmse": 7.16,
     "bias": -0.28,
-    "corr": 0.511,
+    "corr": 0.51,
     "base_mae": 5.45
    },
    {
@@ -187,7 +187,7 @@
     "mae": 5.92,
     "rmse": 7.72,
     "bias": -0.86,
-    "corr": 0.454,
+    "corr": 0.453,
     "base_mae": 5.98
    },
    {
@@ -232,7 +232,7 @@
     "mae": 5.97,
     "rmse": 7.65,
     "bias": -0.48,
-    "corr": 0.456,
+    "corr": 0.455,
     "base_mae": 5.9
    },
    {
@@ -241,14 +241,14 @@
     "mae": 6.06,
     "rmse": 7.8,
     "bias": -0.99,
-    "corr": 0.522,
+    "corr": 0.523,
     "base_mae": 6.02
    },
    {
     "round": 30,
     "n": 218,
     "mae": 5.43,
-    "rmse": 6.99,
+    "rmse": 7.0,
     "bias": -0.12,
     "corr": 0.459,
     "base_mae": 5.55
@@ -320,7 +320,7 @@
     "round": 38,
     "n": 226,
     "mae": 5.89,
-    "rmse": 7.78,
+    "rmse": 7.77,
     "bias": -0.33,
     "corr": 0.487,
     "base_mae": 5.99
@@ -330,17 +330,17 @@
     "n": 39,
     "mae": 6.52,
     "rmse": 7.75,
-    "bias": 1.54,
+    "bias": 1.53,
     "corr": 0.436,
     "base_mae": 6.79
    },
    {
     "round": 40,
     "n": 21,
-    "mae": 5.52,
+    "mae": 5.51,
     "rmse": 6.9,
     "bias": 1.02,
-    "corr": 0.544,
+    "corr": 0.545,
     "base_mae": 5.31
    },
    {
@@ -748,20 +748,20 @@
  },
  "season": {
   "model": {
-   "n": 2913,
-   "mae": 6.02,
-   "rmse": 7.68,
-   "bias": -0.25,
-   "corr": 0.44,
-   "top20_hit": 0.296
+   "n": 3135,
+   "mae": 5.99,
+   "rmse": 7.65,
+   "bias": -0.31,
+   "corr": 0.445,
+   "top20_hit": 0.304
   },
   "baseline_season_avg": {
-   "n": 2913,
-   "mae": 6.2,
-   "rmse": 7.9,
-   "bias": -0.08,
-   "corr": 0.405,
-   "top20_hit": 0.285
+   "n": 3135,
+   "mae": 6.17,
+   "rmse": 7.86,
+   "bias": -0.15,
+   "corr": 0.411,
+   "top20_hit": 0.289
   },
   "per_round": [
    {
@@ -813,7 +813,7 @@
     "round": 10,
     "n": 224,
     "mae": 6.5,
-    "rmse": 8.15,
+    "rmse": 8.14,
     "bias": 0.21,
     "corr": 0.438,
     "base_mae": 6.57
@@ -850,7 +850,7 @@
     "n": 219,
     "mae": 6.02,
     "rmse": 7.75,
-    "bias": -0.36,
+    "bias": -0.35,
     "corr": 0.359,
     "base_mae": 6.17
    },
@@ -867,7 +867,7 @@
     "round": 16,
     "n": 225,
     "mae": 5.79,
-    "rmse": 7.23,
+    "rmse": 7.22,
     "bias": -0.34,
     "corr": 0.533,
     "base_mae": 5.86
@@ -877,31 +877,40 @@
     "n": 225,
     "mae": 5.84,
     "rmse": 7.27,
-    "bias": 0.12,
-    "corr": 0.541,
+    "bias": 0.13,
+    "corr": 0.542,
     "base_mae": 5.97
+   },
+   {
+    "round": 18,
+    "n": 222,
+    "mae": 5.71,
+    "rmse": 7.22,
+    "bias": -1.04,
+    "corr": 0.512,
+    "base_mae": 5.77
    }
   ]
  },
  "win": {
   "season": {
    "model": {
-    "n": 130,
-    "accuracy": 0.631,
-    "brier": 0.2234,
-    "log_loss": 0.6365,
-    "margin_mae": 9.7
+    "n": 140,
+    "accuracy": 0.643,
+    "brier": 0.2183,
+    "log_loss": 0.6248,
+    "margin_mae": 9.67
    },
    "old_model": {
-    "n": 130,
+    "n": 140,
     "accuracy": 0.6,
-    "brier": 0.2364,
-    "log_loss": 0.6675,
-    "margin_mae": 10.13
+    "brier": 0.2333,
+    "log_loss": 0.6597,
+    "margin_mae": 10.11
    },
    "home_always": {
-    "n": 130,
-    "accuracy": 0.523
+    "n": 140,
+    "accuracy": 0.521
    },
    "per_round": [
     {
@@ -967,6 +976,11 @@
     {
      "round": 17,
      "games": 10,
+     "correct": 8
+    },
+    {
+     "round": 18,
+     "games": 10,
      "correct": 7
     }
    ]
@@ -974,10 +988,10 @@
   "prev_season": {
    "model": {
     "n": 362,
-    "accuracy": 0.63,
-    "brier": 0.2224,
-    "log_loss": 0.6353,
-    "margin_mae": 9.2
+    "accuracy": 0.622,
+    "brier": 0.2227,
+    "log_loss": 0.6361,
+    "margin_mae": 9.22
    },
    "old_model": {
     "n": 362,
@@ -1024,7 +1038,7 @@
     {
      "round": 11,
      "games": 10,
-     "correct": 5
+     "correct": 6
     },
     {
      "round": 12,
@@ -1039,7 +1053,7 @@
     {
      "round": 14,
      "games": 10,
-     "correct": 6
+     "correct": 5
     },
     {
      "round": 15,
@@ -1059,12 +1073,12 @@
     {
      "round": 18,
      "games": 10,
-     "correct": 7
+     "correct": 5
     },
     {
      "round": 19,
      "games": 10,
-     "correct": 5
+     "correct": 4
     },
     {
      "round": 20,
@@ -1079,7 +1093,7 @@
     {
      "round": 22,
      "games": 10,
-     "correct": 6
+     "correct": 7
     },
     {
      "round": 23,
@@ -1144,7 +1158,7 @@
     {
      "round": 35,
      "games": 10,
-     "correct": 8
+     "correct": 7
     },
     {
      "round": 36,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:57:03+00:00",
+ "updated": "2026-12-19T09:01:57+00:00",
  "next_round": 19,
  "rounds": [
   19,
@@ -43,6 +43,9 @@
   "rating_ridge": 10.0,
   "rating_carry": 1.0,
   "team_absence_k": 0.1,
+  "coach_old_w": 0.3,
+  "coach_prior_w": 0.5,
+  "coach_form_share": null,
   "absence_alpha": 0.5,
   "absence_same_pos_w": 3.0,
   "rotation_n": 5
