@@ -1,3 +1,4 @@
+import { LastRoundCard } from "../components/LastRoundCard";
 import { useRef, useState } from "react";
 import { Card, InjuryBadge, Sheet } from "../components/ui";
 import type { AppData } from "../data";
@@ -54,6 +55,7 @@ export function MyTeam({ data, openPlayer }: { data: AppData; openPlayer: (id: s
 
   return (
     <div className="screen">
+      <LastRoundCard data={data} openPlayer={openPlayer} />
       <Card title="Biudžetas">
         <div className="stats4">
           <div><b>{cost.toFixed(1)}</b><span>Sudėties vertė</span></div>

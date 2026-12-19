@@ -1,0 +1,246 @@
+{
+ "ASV": [
+  {
+   "name": "POUPET, PIERRIC",
+   "start": "2025-09-15T13:22:01.973",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "BAR": [
+  {
+   "name": "PASCUAL, XAVI",
+   "start": "2025-11-19T12:06:21.245",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "ORELLANA, OSCAR",
+   "start": "2025-11-10T16:58:22.344",
+   "end": "2025-11-19T07:48:57.125",
+   "active": false
+  },
+  {
+   "name": "PENARROYA, JOAN",
+   "start": "2025-09-09T13:47:07.486",
+   "end": "2025-11-10T16:15:30.078",
+   "active": false
+  }
+ ],
+ "BAS": [
+  {
+   "name": "GALBIATI, PAOLO",
+   "start": "2025-09-15T14:54:17.057",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "DUB": [
+  {
+   "name": "SEKULIC, ALEKSANDER",
+   "start": "2026-04-16T07:51:43.143",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "GOLEMAC, JURICA",
+   "start": "2025-09-15T14:53:14.565",
+   "end": "2026-04-16T07:51:33.1",
+   "active": false
+  }
+ ],
+ "HTA": [
+  {
+   "name": "ITOUDIS, DIMITRIS",
+   "start": "2025-09-15T13:36:44.829",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "IST": [
+  {
+   "name": "TRIFUNOVIC, RADOVAN",
+   "start": "2025-12-03T10:11:31.076",
+   "end": "2025-12-15T07:23:14.123",
+   "active": false
+  },
+  {
+   "name": "LASO, PABLO",
+   "start": "2025-12-15T14:10:39.609",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "KOKOSKOV, IGOR",
+   "start": "2025-09-15T14:55:07.116",
+   "end": "2025-12-02T14:58:58.924",
+   "active": false
+  }
+ ],
+ "MAD": [
+  {
+   "name": "SCARIOLO, SERGIO",
+   "start": "2025-09-15T10:45:09.717",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "MCO": [
+  {
+   "name": "MARKOISHVILI, MANUCHAR",
+   "start": "2026-03-12T09:23:03.122",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "SPANOULIS, VASSILIS",
+   "start": "2025-09-17T07:24:18.955",
+   "end": "2026-03-12T03:53:34.704",
+   "active": false
+  }
+ ],
+ "MIL": [
+  {
+   "name": "POETA, GIUSEPPE",
+   "start": "2025-11-25T14:57:58.444",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "MESSINA, ETTORE",
+   "start": "2025-09-15T14:27:20.946",
+   "end": "2025-11-25T12:36:48.93",
+   "active": false
+  }
+ ],
+ "MUN": [
+  {
+   "name": "PESIC, SVETISLAV",
+   "start": "2025-12-23T09:42:59.966",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "HERBERT, GORDON",
+   "start": "2025-09-15T14:16:05.845",
+   "end": "2025-12-22T06:48:06.037",
+   "active": false
+  }
+ ],
+ "OLY": [
+  {
+   "name": "BARTZOKAS, GEORGIOS",
+   "start": "2025-09-15T12:56:48.363",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "PAM": [
+  {
+   "name": "MARTINEZ, PEDRO",
+   "start": "2025-09-15T10:43:43.842",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "PAN": [
+  {
+   "name": "ATAMAN, ERGIN",
+   "start": "2025-09-18T07:07:13.686",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "PAR": [
+  {
+   "name": "PENARROYA, JOAN",
+   "start": "2025-12-23T17:48:38.551",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "OCOKOLJIC, MIRKO",
+   "start": "2025-12-03T16:44:39.216",
+   "end": "2025-12-23T16:42:00.756",
+   "active": false
+  },
+  {
+   "name": "OBRADOVIC, ZELJKO",
+   "start": "2025-09-15T11:56:11.167",
+   "end": "2025-12-02T15:01:15.25",
+   "active": false
+  }
+ ],
+ "PRS": [
+  {
+   "name": "THOMAS, JULIUS",
+   "start": "2026-03-30T14:17:22.236",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "TABELLINI, FRANCESCO",
+   "start": "2025-09-18T07:20:08.481",
+   "end": "2026-03-27T14:05:27.921",
+   "active": false
+  }
+ ],
+ "RED": [
+  {
+   "name": "OBRADOVIC, SASA",
+   "start": "2025-10-13T15:27:08.071",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "TOMOVIC, TOMISLAV",
+   "start": "2025-10-09T14:12:32.747",
+   "end": "2025-10-13T15:00:21.016",
+   "active": false
+  },
+  {
+   "name": "SFAIROPOULOS, IOANNIS",
+   "start": "2025-09-16T07:01:35.585",
+   "end": "2025-10-09T11:38:28.326",
+   "active": false
+  }
+ ],
+ "TEL": [
+  {
+   "name": "KATTASH, ODED",
+   "start": "2025-09-28T11:19:43.604",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "ULK": [
+  {
+   "name": "JASIKEVICIUS, SARAS",
+   "start": "2025-09-29T11:23:37.119",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ],
+ "VIR": [
+  {
+   "name": "JAKOVLJEVIC, NENAD",
+   "start": "2026-03-30T14:25:24.091",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  },
+  {
+   "name": "IVANOVIC, DUSKO",
+   "start": "2025-09-15T10:23:50.277",
+   "end": "2026-03-30T07:43:54.286",
+   "active": false
+  }
+ ],
+ "ZAL": [
+  {
+   "name": "MASIULIS, TOMAS",
+   "start": "2025-09-15T10:10:05.019",
+   "end": "2026-06-30T00:00:00",
+   "active": true
+  }
+ ]
+}

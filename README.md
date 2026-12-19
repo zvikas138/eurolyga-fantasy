@@ -169,6 +169,14 @@ Backtest'as (kiekvienas turas prognozuojamas tik iš ankstesnių duomenų):
 Programėlėje „Tvarkaraštis“ prie kiekvienų būsimų rungtynių paryškintas favoritas, jo pergalės
 tikimybė ir tikėtinas skirtumas. Prieš turo terminą prognozės užšaldomos, o po rungtynių prie
 rezultato rodoma ✓ arba ✗ ir turo „atspėta X/10“.
+**Trenerio pakeitimas.** Trenerių darbo laikotarpiai imami iš Eurolygos API
+(`clubs/{club}/people`). Jei komanda šį sezoną pakeitė trenerį, jos rungtynės iki pakeitimo
+komandos jėgai sveria 0.3 karto, o praeito sezono jėga – perpus mažiau. Taip greičiau
+atsižvelgiama į formą su nauju treneriu. Backtest'e: šiame sezone log loss pagerėjo
+0.633 → 0.625, praeitame sezone (10 keitimų) – beveik neutralu. Bandyta ir žaidėjų formai su nauju
+treneriu suteikti daugiau svorio, bet žaidėjų prognozės nuo to pablogėjo, todėl tai išjungta.
+Lentelėje paspaudus komandą rodomas treneris, nuo kada jis dirba ir rezultatas su juo.
+
 Didžiausią naudą duoda praeito sezono jėga sezono pradžioje.
 
 **Turnyrinė lentelė** („Tvarkaraštis“ → „Lentelė“, `data/standings.json`): pergalės, pralaimėjimai,
@@ -185,7 +193,10 @@ prognozuojamas tik iš ankstesnių duomenų ir lyginamas su tikrais taškais bei
 **Tikras tikslumas** (`data/history/`, `data/tracking.json`): prieš kiekvieno turo terminą prognozės
 „užšaldomos“, o po turo palyginamos su realiais taškais. Rodoma ir kiek surinko siūlyta ideali komanda
 bei geriausia įmanoma komanda (žinant rezultatus). Programėlė taip pat įsimena jūsų rekomenduotą
-penketą ir kapitoną prieš terminą ir po turo parodo, kiek jie realiai surinko („Tvarkaraštis“ → „Mano rezultatai“).
+penketą ir kapitoną prieš terminą ir po turo parodo, kiek jie realiai surinko. Praeito turo rezultatas
+rodomas „Mano komanda“ viršuje (kiekvieno žaidėjo taškai, vaidmuo ir kiek būtų surinkęs geriausias
+įmanomas penketas). Jei žaidime pasirinkote kitą kapitoną, jį galima pataisyti. Visų turų suvestinė –
+„Tvarkaraštis“ → „Mano rezultatai“.
 
 ---
 

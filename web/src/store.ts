@@ -63,6 +63,18 @@ export const actions = {
     set({ ...empty(), ...obj });
   },
   reset() { set(empty()); },
+  /** Pataiso išsaugoto turo kapitoną (jei žaidime buvo pasirinktas kitas). */
+  setRecordCaptain(round: number, id: string) {
+    const rec = state.history?.[String(round)];
+    if (!rec) return;
+    // Jei naujas kapitonas buvo ne penkete – sukeičiame jį su buvusiu kapitonu.
+    let starters = rec.starters, sixth = rec.sixth;
+    if (!starters.includes(id) && rec.captain) {
+      starters = starters.map((x) => (x === rec.captain ? id : x));
+      if (sixth === id) sixth = rec.captain;
+    }
+    set({ history: { ...state.history, [String(round)]: { ...rec, starters, sixth, captain: id } } });
+  },
 };
 
 /** Išsaugo (perrašo) mano komandos įrašą turui, jei jis pasikeitė. Kviečiama tik iki termino. */

@@ -66,7 +66,7 @@ def rank(teams: list[str], results: list[tuple[str, str, int, int]]) -> list[str
 
 
 def build_standings(games: list[dict], ratings: dict[str, float], p=PARAMS, sims: int = 5000,
-                    seed: int = 1, top=(4, 6, 10)) -> dict:
+                    seed: int = 1, top=(4, 6, 10), coach: dict[str, dict] | None = None) -> dict:
     rs = _rs(games)
     names = {}
     for g in rs:
@@ -127,6 +127,14 @@ def build_standings(games: list[dict], ratings: dict[str, float], p=PARAMS, sims
             "diff": s["pf"] - s["pa"], "home": f"{s['hw']}-{s['hl']}", "away": f"{s['aw']}-{s['al']}",
             "last5": s["last"][-5:], "streak": streak, "rating": round(ratings.get(t, 0.0), 1),
         }
+        c = (coach or {}).get(t)
+        if c:
+            row["coach"] = c["name"]
+            if c.get("since"):
+                row["coach_since"] = c["since"]
+                since_res = [x for x in done if t in (x["home"], x["away"]) and (x["utc"] or "") >= c["since"]]
+                row["coach_record"] = [sum(1 for x in since_res if (x["home_score"] > x["away_score"]) == (x["home"] == t)),
+                                       sum(1 for x in since_res if (x["home_score"] > x["away_score"]) != (x["home"] == t))]
         if left:
             row["proj_w"] = round(s["w"] + wins_sum[t] / sims, 1)
             for k in top:

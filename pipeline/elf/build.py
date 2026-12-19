@@ -174,14 +174,17 @@ def run_backtests(d: dict, players: list[dict]) -> dict:
     res = {"updated": now_iso(), "note": "Vertinami tik žaidę žaidėjai (min>0); istorinių traumų duomenų nėra."}
     if d["prev_rows"]:
         res["prev_season"] = backtest.run_season(d["prev_rows"], d["prev_games"], [], pos_of,
+                                                 coach_stints=d.get("prev_coach_stints"),
                                                  params_grid=backtest.default_grid())
     res["season"] = backtest.run_season(d["rows"], d["games"], d["prev_rows"], pos_of,
-                                        prev_games=d.get("prev_games"))
+                                        prev_games=d.get("prev_games"), coach_stints=d.get("coach_stints"))
     # Rungtynių laimėtojų prognozė (naudojama +10 % bonusui ir trenerio taškams).
     res["win"] = {"season": backtest.run_win_season(d["rows"], d["games"], d["prev_rows"], pos_of,
-                                                    prev_games=d.get("prev_games"))}
+                                                    prev_games=d.get("prev_games"),
+                                                    coach_stints=d.get("coach_stints"))}
     if d["prev_rows"]:
-        res["win"]["prev_season"] = backtest.run_win_season(d["prev_rows"], d["prev_games"], [], pos_of)
+        res["win"]["prev_season"] = backtest.run_win_season(d["prev_rows"], d["prev_games"], [], pos_of,
+                                                            coach_stints=d.get("prev_coach_stints"))
     return res
 
 
@@ -197,7 +200,7 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
     dbl = {r["round"]: r["double_week"] for r in schedule["rounds"]}
     pos_of = {p["id"]: (p["pos"] or ["F"])[0] for p in players if p["pos"] and p["pos"][0] != "HC"}
     ctx = Context(d["rows"], d["games"], d["prev_rows"], pos_of, prev_games=d.get("prev_games"),
-                  now_utc=now_iso())
+                  now_utc=now_iso(), coach_stints=d.get("coach_stints"))
     # Komandų jėga sumažinama pagal traumų sąraše esančius rotacijos žaidėjus.
     ctx.apply_absences({p["id"]: (p.get("injury") or {}).get("status", "healthy")
                         for p in players if p["pos"] != ["HC"]})
@@ -254,6 +257,9 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
         p["value"] = round(p["proj"] / p["price"], 2) if p.get("price") else None
         p["why"] = reasons(detail or {"games": [], "pos": None, "proj": 0}, p.get("injury"), p.get("price"),
                            dbl.get(nxt, False))
+        if p["pos"] == ["HC"] and p["team"] in ctx.coach_since:
+            p["why"].insert(0, f"Komandoje naujas treneris (nuo {ctx.coach_since[p['team']][5:10].replace('-', '.')}): "
+                               "komandos jėga vertinama daugiausia pagal rungtynes su juo.")
         nb = boosts.get(p["id"], {}).get(str(nxt), [])
         big = sorted([x for x in nb if x[1] >= 0.5], key=lambda x: -x[1])[:2]
         for src, v in big:
@@ -263,6 +269,14 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
             "absence": {"alpha": PARAMS["absence_alpha"], "same_pos_w": PARAMS["absence_same_pos_w"],
                         "prob": PARAMS["absence_prob"]},
             "params": {k: v for k, v in PARAMS.items() if not isinstance(v, (dict, tuple))}}
+
+
+def _coach_info(d: dict, since: dict[str, str]) -> dict[str, dict]:
+    """Komanda -> dabartinis treneris ir (jei keistas) nuo kada."""
+    out = {}
+    for c in d.get("coaches", []):
+        out[c["team"]] = {"name": short(c["name"] or ""), "since": since.get(c["team"])}
+    return out
 
 
 def short(name: str) -> str:
@@ -299,10 +313,13 @@ def main(argv: list[str] | None = None) -> int:
         log.warning("Tikslumo sekimas nepavyko: %s", e)
     write_json(DATA / "schedule.json", schedule)
     try:
-        from .model import season_ratings, team_ratings
+        from .model import coach_since, season_ratings, team_ratings
         from .standings import build_standings
-        ratings = team_ratings(d["games"], prior=season_ratings(d.get("prev_games") or []), now_utc=now_iso())
-        write_json(DATA / "standings.json", {"updated": now_iso(), **build_standings(d["games"], ratings)})
+        since = coach_since(d.get("coach_stints"), now_iso())
+        ratings = team_ratings(d["games"], prior=season_ratings(d.get("prev_games") or []), now_utc=now_iso(),
+                               coach=since)
+        write_json(DATA / "standings.json", {"updated": now_iso(),
+                                             **build_standings(d["games"], ratings, coach=_coach_info(d, since))})
     except Exception as e:  # noqa: BLE001 – lentelė neturi sustabdyti atnaujinimo
         log.warning("Lentelės sudaryti nepavyko: %s", e)
     if args.backtest:

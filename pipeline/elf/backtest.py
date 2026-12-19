@@ -40,7 +40,8 @@ def round_starts(games: list[dict]) -> dict[int, str]:
     return st
 
 
-def run_season(rows, games, prev_rows, pos_of, first_round=5, params_grid=None, top_n=20, prev_games=None):
+def run_season(rows, games, prev_rows, pos_of, first_round=5, params_grid=None, top_n=20, prev_games=None,
+               coach_stints=None):
     """Grąžina metrikas modeliui ir baziniam sezono vidurkiui (+ kiekvieno parametrų rinkinio)."""
     starts = round_starts(games)
     played_rounds = sorted({r["round"] for r in rows})
@@ -52,7 +53,8 @@ def run_season(rows, games, prev_rows, pos_of, first_round=5, params_grid=None, 
     for rnd in played_rounds:
         if rnd < first_round or rnd not in starts:
             continue
-        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd], prev_games=prev_games)
+        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd], prev_games=prev_games,
+                      coach_stints=coach_stints)
         fx = fixtures_by_team(games, rnd)
         actual_rows = [r for r in rows if r["round"] == rnd and r["min"] > 0]
         if not actual_rows:
@@ -98,7 +100,7 @@ def _simple_ratings(games, before_utc):
     return {t: sum(v) / (len(v) + 3) for t, v in acc.items()}
 
 
-def run_win_season(rows, games, prev_rows, pos_of, prev_games=None, first_round=5):
+def run_win_season(rows, games, prev_rows, pos_of, prev_games=None, first_round=5, coach_stints=None):
     """Pergalių prognozės tikslumas: kiekvienas turas prognozuojamas tik iš ankstesnių duomenų.
 
     Nežaidę rotacijos žaidėjai laikomi žinomais iš anksto (kaip traumų sąraše)."""
@@ -117,7 +119,8 @@ def run_win_season(rows, games, prev_rows, pos_of, prev_games=None, first_round=
         gs = [g for g in games if g["round"] == rnd and g["played"] and g["home_score"] is not None]
         if not gs:
             continue
-        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd], prev_games=prev_games)
+        ctx = Context(rows, games, prev_rows, pos_of, cutoff_utc=starts[rnd], prev_games=prev_games,
+                      coach_stints=coach_stints)
         old = _simple_ratings(games, starts[rnd])
         hits = 0
         for g in gs:

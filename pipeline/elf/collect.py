@@ -115,14 +115,40 @@ def collect_gamelogs(meta: Meta, games: list[dict], season: str = SEASON,
 
 # ---------------------------------------------------------------- rosters
 
+def coach_stints(people: list[dict]) -> list[dict]:
+    """Vyr. trenerių darbo laikotarpiai sezone (iš clubs/{club}/people)."""
+    return [{"name": (p.get("person") or {}).get("name"), "start": p.get("startDate"),
+             "end": p.get("endDate"), "active": bool(p.get("active"))}
+            for p in people if p.get("typeName") == "Coach"]
+
+
+def collect_prev_coach_stints(games: list[dict]) -> dict[str, list[dict]]:
+    """Praeito sezono trenerių pakeitimai (backtest'ui). Pasibaigęs sezonas nesikeičia – siunčiama kartą."""
+    path = CACHE / f"coach_stints_{PREV_SEASON}.json"
+    old = read_json(path, None)
+    if old:
+        return old
+    out = {}
+    for club in sorted({g["home"] for g in games} | {g["away"] for g in games}):
+        try:
+            out[club] = coach_stints(euroleague.fetch_clubs_people(PREV_SEASON, club))
+        except Exception as e:  # noqa: BLE001
+            log.warning("Praeito sezono treneriai %s: %s", club, e)
+            return out          # nesaugom nepilno – bandysim kitą kartą
+    write_json(path, out)
+    return out
+
 def collect_rosters(meta: Meta, games: list[dict]) -> dict:
     path = CACHE / f"rosters_{SEASON}.json"
     old = read_json(path, {"players": [], "coaches": []})
     clubs = sorted({g["home"] for g in games} | {g["away"] for g in games})
     players, coaches, failed = [], [], []
+    stints: dict[str, list[dict]] = {}
     for club in clubs:
         try:
-            for p in euroleague.fetch_clubs_people(SEASON, club):
+            people = euroleague.fetch_clubs_people(SEASON, club)
+            stints[club] = coach_stints(people)
+            for p in people:
                 person = p.get("person") or {}
                 if not p.get("active"):
                     continue
@@ -138,7 +164,9 @@ def collect_rosters(meta: Meta, games: list[dict]) -> dict:
             log.warning("Sudėtis %s: %s", club, e)
             players += [x for x in old["players"] if x["team"] == club]
             coaches += [x for x in old["coaches"] if x["team"] == club]
-    res = {"players": players, "coaches": coaches}
+            if club in (old.get("coach_stints") or {}):
+                stints[club] = old["coach_stints"][club]
+    res = {"players": players, "coaches": coaches, "coach_stints": stints}
     if players:
         write_json(path, res, compact=True)
     if failed:
@@ -294,10 +322,11 @@ def run(fetch_prev_season: bool = True) -> dict:
     meta = Meta()
     games = collect_schedule(meta)
     logs = collect_gamelogs(meta, games)
-    prev_games, prev_logs = [], {}
+    prev_games, prev_logs, prev_stints = [], {}, {}
     if fetch_prev_season:
         prev_games = collect_schedule(meta, PREV_SEASON, "schedule_prev")
         prev_logs = collect_gamelogs(meta, prev_games, PREV_SEASON, "boxscores_prev")
+        prev_stints = collect_prev_coach_stints(prev_games)
     rosters = collect_rosters(meta, games)
     rosters = {**rosters, "coaches": pick_coaches(rosters["coaches"], logs)}
 
@@ -322,4 +351,5 @@ def run(fetch_prev_season: bool = True) -> dict:
             "prev_games": prev_games, "prev_rows": build_gamelog_rows(prev_logs, prev_games, rules),
             "coach_rows": coach_rows(games, rules), "players": plist,
             "coaches": rosters["coaches"], "injuries": inj, "prices": price_map,
-            "club_names": club_names}
+            "club_names": club_names, "coach_stints": rosters.get("coach_stints") or {},
+            "prev_coach_stints": prev_stints}

@@ -57,7 +57,7 @@ function Row({ t, proj, cls, open, onClick }: { t: StandingRow; proj: boolean; c
     <>
       <tr className={cls} onClick={onClick}>
         <td>{t.pos}</td>
-        <td className="team">{t.short}</td>
+        <td className="team">{t.short}{t.coach_since && <span className="badge" style={{ marginLeft: 6 }} title="naujas treneris">naujas tr.</span>}</td>
         {proj ? (
           <>
             <td>{t.proj_w?.toFixed(1)}</td>
@@ -81,6 +81,10 @@ function Row({ t, proj, cls, open, onClick }: { t: StandingRow; proj: boolean; c
             {t.streak && <> · serija: {t.streak.slice(1)} {t.streak[0] === "W" ? "perg." : "pral."} iš eilės</>}<br />
             Jėga {t.rating > 0 ? "+" : ""}{t.rating} tšk. prieš vidutinę komandą
             {t.p_first != null && <> · 1-os vietos tikimybė {pct(t.p_first)} %</>}
+            {t.coach && <><br />Treneris {t.coach}
+              {t.coach_since && <> – naujas nuo {t.coach_since.slice(5, 10).replace("-", ".")}
+                {t.coach_record && <>, su juo {t.coach_record[0]}–{t.coach_record[1]}</>}
+                {" "}(senesnės rungtynės jėgai sveria mažiau)</>}</>}
           </td>
         </tr>
       )}

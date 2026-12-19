@@ -41,7 +41,14 @@ PARAMS = {
     "rating_half_life": 30.0,   # dienos: po tiek dienų rungtynės sveria perpus mažiau
     "rating_ridge": 10.0,       # kiek "rungtynių" verta pradinė (praeito sezono) jėga
     "rating_carry": 1.0,        # kokia praeito sezono jėgos dalis perkeliama
-    "team_absence_k": 0.1,     # taškų skirtumo pokytis už 1 nežaidžiančio žaidėjo PIR
+    "team_absence_k": 0.1,
+    # Trenerio pakeitimas (žr. coach_since): ankstesnės rungtynės tai komandai sveria mažiau,
+    # praeito sezono jėga – taip pat; žaidėjų formoje – tik rungtynės su nauju treneriu.
+    # Backtest: E2025 (10 komandų keitė trenerį) – beveik neutralu, E2026 – log loss 0.633 → 0.627.
+    # Didesnis svoris žaidėjų formai su nauju treneriu backtest'e prognozes pablogino – išjungta.
+    "coach_old_w": 0.3,
+    "coach_prior_w": 0.5,
+    "coach_form_share": None,   # None – žaidėjų forma skaičiuojama kaip įprastai     # taškų skirtumo pokytis už 1 nežaidžiančio žaidėjo PIR
     "injury_factor": {"out": 0.0, "doubtful": 0.5, "probable": 0.9, "healthy": 1.0},
     # Traumų poveikis komandos draugams (žr. absence_boosts). alpha – kokia dalis
     # nežaidžiančio žaidėjo produkcijos atitenka likusiems; parenkama backtest'u.
@@ -94,9 +101,27 @@ def _days(utc: str) -> float:
     return datetime.fromisoformat(utc.replace("Z", "+00:00")).timestamp() / 86400
 
 
+def coach_since(stints: dict[str, list[dict]] | None, at_utc: str) -> dict[str, str]:
+    """Komanda -> data, nuo kurios dirba dabartinis treneris (tik jei prieš jį sezone dirbo kitas).
+
+    stints: komanda -> [{"name", "start", "end", "active"}] iš Eurolygos API (clubs/{club}/people)."""
+    out = {}
+    at = at_utc[:19]
+    for team, lst in (stints or {}).items():
+        lst = sorted([x for x in lst if x.get("start")], key=lambda x: x["start"])
+        cur = [x for x in lst if x["start"][:19] <= at and (x.get("active") or not x.get("end") or x["end"][:19] > at)]
+        if not cur:
+            continue
+        c = cur[-1]
+        if any(x["start"] < c["start"] and x["name"] != c["name"] for x in lst):
+            out[team] = c["start"][:19] + "Z"
+    return out
+
+
 def team_ratings(games: list[dict], before_utc: str | None = None, prior: dict | None = None,
                  now_utc: str | None = None, p=PARAMS, half_life: float | None = -1,
-                 ridge: float | None = None, iters: int = 60) -> dict[str, float]:
+                 ridge: float | None = None, iters: int = 60,
+                 coach: dict[str, str] | None = None) -> dict[str, float]:
     """Komandų jėga taškais (vs vidutinę komandą), įvertinant varžovus ir namų pranašumą.
 
     Svertinė „ridge“ regresija: skirtumas = jėga_namų − jėga_svečių + namų pranašumas.
@@ -113,17 +138,25 @@ def team_ratings(games: list[dict], before_utc: str | None = None, prior: dict |
     now = _days(now_utc or before_utc or max(g["utc"] for g in played))
     h = p["home_adv_pts"]
     per_team: dict[str, list[tuple[str, float, float]]] = defaultdict(list)   # (varžovas, skirtumas be namų, svoris)
+    coach = coach or {}
+    ow = p.get("coach_old_w", 1.0)
+
+    def tw(team: str, utc: str, w: float) -> float:
+        # Rungtynės iki trenerio pakeitimo tai komandai sveria mažiau.
+        return w * ow if team in coach and utc < coach[team] else w
+
     for g in played:
         w = 0.5 ** (max(now - _days(g["utc"]), 0) / half) if half else 1.0
         d = g["home_score"] - g["away_score"] - h
-        per_team[g["home"]].append((g["away"], d, w))
-        per_team[g["away"]].append((g["home"], -d, w))
+        per_team[g["home"]].append((g["away"], d, tw(g["home"], g["utc"], w)))
+        per_team[g["away"]].append((g["home"], -d, tw(g["away"], g["utc"], w)))
     teams = set(per_team) | set(prior)
     r = {t: prior.get(t, 0.0) for t in teams}
+    lam_t = {t: lam * (p.get("coach_prior_w", 1.0) if t in coach and t in prior else 1.0) for t in teams}
     for _ in range(iters):
         for t, lst in per_team.items():
-            num = lam * prior.get(t, 0.0) + sum(w * (d + r[o]) for o, d, w in lst)
-            den = lam + sum(w for _, _, w in lst)
+            num = lam_t[t] * prior.get(t, 0.0) + sum(w * (d + r[o]) for o, d, w in lst)
+            den = lam_t[t] + sum(w for _, _, w in lst)
             r[t] = num / den if den else 0.0
     return r
 
@@ -185,8 +218,9 @@ def prior_map(prev_rows: list[dict]) -> dict[str, float]:
 
 # ------------------------------------------------------------ žaidėjo prognozė
 
-def player_base(hist: list[dict], prior: float | None, p=PARAMS) -> dict:
-    """hist – žaidėjo šio sezono rungtynės (chronologiškai), tik sužaistos (min>0)."""
+def player_base(hist: list[dict], prior: float | None, p=PARAMS, since: str | None = None) -> dict:
+    """hist – žaidėjo šio sezono rungtynės (chronologiškai), tik sužaistos (min>0).
+    since – jei komandoje naujas treneris: forma skaičiuojama tik iš rungtynių nuo šios datos."""
     n = len(hist)
     if n == 0:
         base = prior if prior is not None else p["default_prior"]
@@ -194,10 +228,16 @@ def player_base(hist: list[dict], prior: float | None, p=PARAMS) -> dict:
                 "min_factor": 1.0, "std": 6.0}
     fps = [r["fp"] for r in hist]
     season = mean(fps)
-    last = fps[-p["form_n"]:][::-1]
+    share = p["form_share"]
+    new = [r["fp"] for r in hist if since and (r.get("utc") or "") >= since]
+    if since and new and p.get("coach_form_share") is not None:
+        last = new[-p["form_n"]:][::-1]
+        share = p["coach_form_share"] * min(1.0, len(new) / 2)
+    else:
+        last = fps[-p["form_n"]:][::-1]
     w = p["form_weights"][:len(last)]
     form = sum(a * b for a, b in zip(last, w)) / sum(w)
-    base = p["form_share"] * form + (1 - p["form_share"]) * season if n >= 3 else season
+    base = share * form + (1 - share) * season if (n >= 3 or share != p["form_share"]) else season
     pr = prior if prior is not None else min(season, p["default_prior"])
     k = p["prior_games"]
     base = (n * base + k * pr) / (n + k)
@@ -226,12 +266,15 @@ class Context:
     """Viskas, ko reikia prognozei „nuo tam tikro momento“ (be ateities duomenų)."""
 
     def __init__(self, rows, games, prev_rows, pos_of, cutoff_utc=None, p=PARAMS,
-                 prev_games=None, now_utc=None):
+                 prev_games=None, now_utc=None, coach_stints=None):
         self.p = p
         self.rows = [r for r in rows if not cutoff_utc or (r["utc"] or "") < cutoff_utc]
         self.games = games
+        from datetime import datetime, timezone
+        at = cutoff_utc or now_utc or datetime.now(timezone.utc).isoformat()
+        self.coach_since = coach_since(coach_stints, at)
         self.base_ratings = team_ratings(games, cutoff_utc, prior=season_ratings(prev_games or [], p),
-                                         now_utc=now_utc, p=p)
+                                         now_utc=now_utc, p=p, coach=self.coach_since)
         self.ratings = dict(self.base_ratings)
         self.team_absent: dict[str, float] = {}
         self.opp = opponent_factors(self.rows, pos_of, p)
@@ -296,7 +339,7 @@ class Context:
                 fixtures: dict | None = None) -> dict:
         p = self.p
         fx = (fixtures or fixtures_by_team(self.games, rnd)).get(team, [])
-        b = player_base(self.hist.get(pid, []), self.prior.get(pid), p)
+        b = player_base(self.hist.get(pid, []), self.prior.get(pid), p, since=self.coach_since.get(team))
         pos = self.pos_of.get(pid, "F")
         inj = p["injury_factor"].get(injury, 1.0)
         bonus = 0.1

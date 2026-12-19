@@ -7,7 +7,7 @@ import { ago, countdown, fmtDateTime, shortName } from "../lib/fmt";
 import { bestLineup, type Lineup } from "../lib/lineup";
 import { recommendPlan, suggestTransfers, type Plan } from "../lib/transfers";
 import { actions, saveRoundRecord, useUser } from "../store";
-import { roundPlayed, scoreRecord } from "../lib/history";
+import { LastRoundCard } from "../components/LastRoundCard";
 import type { Player } from "../types";
 
 export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPlayer: (id: string) => void; goTeam: () => void }) {
@@ -72,9 +72,6 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
       projected: lineup.points });
   }, [lineup, complete, nextR]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const lastRec = Object.values(user.history ?? {}).filter((r) => roundPlayed(data, r.round))
-    .sort((a, b) => b.round - a.round)[0];
-  const lastScore = lastRec ? scoreRecord(lastRec, data) : null;
   const nextGame = round?.games.find((g) => new Date(g.utc).getTime() > now);
   const stale = data.meta.any_stale;
 
@@ -96,12 +93,7 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
         {nextGame && <> · Artimiausios rungtynės: {nextGame.home} – {nextGame.away}, {fmtDateTime(nextGame.utc)}</>}
       </div>
 
-      {lastRec && lastScore && (
-        <div className="note">
-          {lastRec.round} turas: jūsų komanda (su rekomenduotu penketu ir kapitonu) surinko <b>{lastScore.total.toFixed(1)}</b> tšk.,
-          prognozė buvo {lastRec.projected.toFixed(1)}. Daugiau – „Tvarkaraštis“ → Rezultatai.
-        </div>
-      )}
+      <LastRoundCard data={data} compact />
 
       {!complete && (
         <Card title="Įveskite savo komandą">
