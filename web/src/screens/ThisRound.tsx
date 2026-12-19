@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Court } from "../components/Court";
 import { Card, InjuryBadge, Segmented } from "../components/ui";
 import type { AppData } from "../data";
@@ -37,10 +37,14 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
   // Mainų paieška – po atvaizdavimo, kad sąsaja nesustingtų.
   const [plans, setPlans] = useState<Plan[] | null>(null);
   const [busy, setBusy] = useState(false);
-  const maxT = Math.min(user.transfersLeft, data.rules.transfers_per_round);
+  // Kiek mainų galima atlikti – tiek, kiek įvesta (pvz. 11 per specialų turą), bet ne daugiau nei sudėtyje žaidėjų.
+  const maxT = Math.min(user.transfersLeft, 11);
+  const workerRef = useRef<Worker | null>(null);
+  const reqRef = useRef(0);
+  useEffect(() => () => workerRef.current?.terminate(), []);
   useEffect(() => {
     setPlans(null);
-    if (!complete || !hRounds.length || maxT <= 0) return;
+    if (!complete || !hRounds.length || maxT <= 0) { setBusy(false); return; }
     setBusy(true);
     const t = setTimeout(() => {
       const lph = (p: Player) => toLPH(p, hRounds, user, data);
@@ -55,14 +59,42 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
         const byVal = [...ofPos].sort((a, b) => total(b) / b.price - total(a) / a.price).slice(0, 10);
         for (const p of [...byPts, ...byVal]) if (!pool.includes(p)) pool.push(p);
       }
-      setPlans(suggestTransfers({ squad, pool, bank: bankOf(user, data), maxTransfers: maxT, rules: data.rules,
-                                  weights, beam: hRounds.length > 1 ? 8 : 10 }));
-      setBusy(false);
+      // Idealios komandos – kaip galimi dideli perstatymai (kai leidžiama daug mainų).
+      const seeds: string[][] = [];
+      for (const sol of [data.optimizer?.ideal_h, data.optimizer?.ideal]) {
+        if (!sol) continue;
+        const ids = [...sol.players.map((x) => x.id), sol.coach];
+        for (const id of ids) {
+          const p = all.find((x) => x.id === id);
+          if (p && !pool.includes(p)) pool.push(p);
+        }
+        seeds.push(ids);
+      }
+      const opts = { squad, pool, bank: bankOf(user, data), maxTransfers: maxT, rules: data.rules, weights, seeds,
+                     beam: maxT > 4 ? 5 : hRounds.length > 1 ? 8 : 10, evalTop: maxT > 4 ? 20 : 40 };
+      const id = ++reqRef.current;
+      try {
+        if (!workerRef.current) {
+          workerRef.current = new Worker(new URL("../lib/transfers.worker.ts", import.meta.url), { type: "module" });
+        }
+        workerRef.current.onmessage = (e: MessageEvent) => {
+          if (e.data.id !== reqRef.current) return;   // pasenęs atsakymas
+          setPlans(e.data.plans);
+          setBusy(false);
+        };
+        workerRef.current.postMessage({ id, opts });
+      } catch {
+        setPlans(suggestTransfers(opts));          // jei Worker nepalaikomas
+        setBusy(false);
+      }
     }, 30);
     return () => clearTimeout(t);
   }, [user, data, horizon, maxT, complete]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rec = plans ? recommendPlan(plans) : null;
+  const [picked, setPicked] = useState<number | null>(null);   // kiek mainų plano žiūrima
+  useEffect(() => setPicked(null), [plans]);
+  const shown = plans?.find((p) => p.moves.length === picked) ?? rec ?? plans?.[0] ?? null;
 
   // Iki termino išsaugome rekomenduotą sudėtį – po turo palyginsime su realiais taškais.
   useEffect(() => {
@@ -118,11 +150,38 @@ export function ThisRound({ data, openPlayer, goTeam }: { data: AppData; openPla
               ? `Vertinama ${hRounds.join(", ")} turams (svoriai ${weights.join(" / ")}): renkami žaidėjai, kurie bus naudingi ne tik šį turą.`
               : "Vertinamas tik artimiausias turas."}
           </div>
-          <div className="muted small">Liko mainų: {user.transfersLeft} · Bankas: {bankOf(user, data).toFixed(1)} kr. · Sudėties vertė: {squadCost(user.squad, user, data).toFixed(1)}</div>
+          <div className="row between transfers-row">
+            <span>Galiu keisti žaidėjų:</span>
+            <span className="stepper">
+              <button className="btn small" onClick={() => actions.setTransfersLeft(Math.min(user.transfersLeft, 11) - 1)}>−</button>
+              <b>{maxT}</b>
+              <button className="btn small" onClick={() => actions.setTransfersLeft(Math.min(user.transfersLeft + 1, 11))}>+</button>
+            </span>
+          </div>
+          <div className="muted small">Bankas: {bankOf(user, data).toFixed(1)} kr. · Sudėties vertė: {squadCost(user.squad, user, data).toFixed(1)}.
+            {" "}Pakeitus skaičių, pasiūlymai perskaičiuojami automatiškai.</div>
           {maxT <= 0 && <div className="muted">Mainų neliko.</div>}
-          {busy && <div className="muted">Skaičiuojama…</div>}
+          {busy && <div className="muted">Skaičiuojama{maxT > 4 ? " (daug mainų – gali užtrukti kelias sekundes)" : ""}…</div>}
           {plans && !plans.length && <div className="muted">Naudingų mainų nerasta – sudėtis jau gera.</div>}
-          {plans?.map((pl, i) => (
+          {plans && plans.length > 1 && (
+            <table className="tbl plans-tbl">
+              <thead><tr><th>Mainų</th><th>Prieaugis</th><th></th></tr></thead>
+              <tbody>
+                {plans.map((pl) => (
+                  <tr key={pl.moves.length} className={pl === shown ? "sel" : ""} onClick={() => setPicked(pl.moves.length)}>
+                    <td>{pl.moves.length}</td>
+                    <td className="good">+{pl.gain.toFixed(1)} tšk.</td>
+                    <td>{pl === rec ? <span className="badge good">Rekomenduojama</span> : pl === shown ? "◀" : ""}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {plans && plans.length > 1 && rec && plans[plans.length - 1] !== rec && (
+            <div className="muted small">Daugiau mainų prideda mažiau nei 1.5 tšk. kiekvienas, todėl rekomenduojama {rec.moves.length}.
+              Paspauskite eilutę, kad pamatytumėte kitą planą.</div>
+          )}
+          {shown && [shown].map((pl, i) => (
             <div key={i} className={`plan ${pl === rec ? "rec" : ""}`}>
               <div className="plan-head">
                 <b>{pl.moves.length} {pl.moves.length === 1 ? "mainas" : "mainai"}</b>

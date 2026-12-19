@@ -70,7 +70,10 @@ kada jie atnaujinti. Atnaujinti galima mygtuku ↻.
 1. **Komanda** – įveskite savo 10 žaidėjų ir trenerį (paieška pagal poziciją), **banką** (kiek kreditų
    rodo žaidimas) ir **likusių mainų** skaičių. Arba „Šis turas“ → „Ideali komanda“ → „Kopijuoti į mano komandą“.
 2. **Šis turas** – penketas aikštelėje, 6-asis, treneris, suolelis, kapitonas (K) ir saugesnis variantas,
-   siūlomi mainai su paaiškinimais. Mygtukas „Pritaikyti“ atnaujina jūsų sudėtį programėlėje
+   siūlomi mainai su paaiškinimais. Prie „Galiu keisti žaidėjų“ nurodykite, kiek mainų leidžia žaidimas
+   (įprastai 4, bet gali būti ir iki 11). Pasiūlymai perskaičiuojami automatiškai, lentelėje matyti,
+   kiek taškų prideda 1, 2, … mainai. Paspaudus eilutę rodomas tas planas. Su daug mainų lyginama ir
+   su idealia komanda (visišku perstatymu). Mygtukas „Pritaikyti“ atnaujina jūsų sudėtį programėlėje
    (žaidime mainus atlikite patys).
 3. **Žaidėjai** – filtrai (pozicija, komanda, kaina, rūšiavimas pagal prognozę / vertę / formą).
    Paspaudus žaidėją – kortelė: paskutinių rungtynių grafikas, kitas varžovas, priežastys, traumos statusas.

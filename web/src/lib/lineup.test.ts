@@ -105,3 +105,31 @@ describe("transfers", () => {
     expect(recommendPlan(plans)?.gain).toBe(5);
   });
 });
+
+describe("daug mainų", () => {
+  it("su 11 mainų pasiekia visiškai naują (idealią) sudėtį", () => {
+    const sq = squad();
+    // Nauja sudėtis: visi geresni, tie patys kainos, skirtingi klubai.
+    let k = 0;
+    const Q = (pos: Pos[], proj: number): LPH => ({ id: "n" + ++k, pos, proj, projR: [proj], price: 8, team: "N" + (k % 5), std: 5 });
+    const target = [Q(["G"], 30), Q(["G"], 29), Q(["G"], 28), Q(["G"], 27), Q(["F"], 30), Q(["F"], 29), Q(["F"], 28),
+                    Q(["F"], 27), Q(["C"], 30), Q(["C"], 29), Q(["HC"], 25)];
+    const plans = suggestTransfers({ squad: sq, pool: target, bank: 0, maxTransfers: 11, rules, beam: 3,
+                                     seeds: [target.map((p) => p.id)] });
+    const last = plans[plans.length - 1];
+    expect(last.moves).toHaveLength(11);
+    expect(new Set(last.moves.map((m) => m.in))).toEqual(new Set(target.map((p) => p.id)));
+    // treneris keičiamas į trenerį
+    expect(last.moves.find((m) => m.in === "n11")!.out).toBe("p11");
+    expect(last.bankAfter).toBe(0);
+    // planai didėja: daugiau mainų – daugiau taškų
+    for (let i = 1; i < plans.length; i++) expect(plans[i].points).toBeGreaterThan(plans[i - 1].points);
+  });
+
+  it("su 4 mainais tikslinė sudėtis (11 skirtumų) nenaudojama", () => {
+    const sq = squad();
+    const tgt = squad().map((p) => ({ ...p, id: "t" + p.id }));
+    const plans = suggestTransfers({ squad: sq, pool: tgt, bank: 0, maxTransfers: 4, rules, seeds: [tgt.map((p) => p.id)] });
+    expect(plans.every((p) => p.moves.length <= 4)).toBe(true);
+  });
+});

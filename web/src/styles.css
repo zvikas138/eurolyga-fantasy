@@ -197,3 +197,7 @@ details summary { cursor: pointer; padding: 8px 0; color: var(--accent); }
 .zone-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; vertical-align: middle; }
 .zone-dot.z-po { background: var(--good); }
 .zone-dot.z-pi { background: var(--warn); }
+
+.transfers-row { margin: 8px 0 4px; }
+.plans-tbl tr { cursor: pointer; }
+.plans-tbl tr.sel td { background: var(--panel2); }

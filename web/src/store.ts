@@ -39,7 +39,7 @@ export const actions = {
     if (round == null || state.transfersRound === round) return;
     set({ transfersRound: round, transfersLeft: state.transfersRound == null ? state.transfersLeft : perRound });
   },
-  setTransfersLeft(n: number) { set({ transfersLeft: Math.max(0, Math.min(99, n)) }); },
+  setTransfersLeft(n: number) { set({ transfersLeft: Math.max(0, Math.min(11, n)) }); },
   /** Atlikti mainus: pakeičia sudėtį, koreguoja banką ir likusius mainus. */
   applyMoves(moves: { out: string; in: string }[], bankAfter: number) {
     let squad = [...state.squad];
