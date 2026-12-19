@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:54:08+00:00",
+ "updated": "2026-12-19T20:15:49+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -792,6 +792,17 @@
    "note": "Lower back muscle spasm",
    "team": "PAN",
    "player_id": "008962",
+   "source": "basketnews"
+  },
+  {
+   "name": "Guerschon Yabusele",
+   "team_name": "Panathinaikos",
+   "label": "Uncertain",
+   "status": "doubtful",
+   "until": "Round 19",
+   "note": "Suffering from left knee bone edema after early exit vs. Bayern, no clear timetable for return",
+   "team": "PAN",
+   "player_id": "010357",
    "source": "basketnews"
   },
   {
