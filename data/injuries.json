@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:08:33+00:00",
+ "updated": "2026-12-20T20:34:46+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -547,7 +547,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 19",
-   "note": "DNP in Rounds 11-18 (calf tear)",
+   "note": "DNP in Rounds 11-18 (calf tear). DNP in the domestic league (12.19)",
    "team": "HTA",
    "player_id": "012096",
    "source": "basketnews"
@@ -558,7 +558,7 @@
    "label": "Out",
    "status": "out",
    "until": "Round 19",
-   "note": "Joined team practices on November 19 after suffering a long-term injury in January 2026 (torn Achilles). DNP in the domestic league (12.12)",
+   "note": "Joined team practices on November 19 after suffering a long-term injury in January 2026 (torn Achilles). DNP in the domestic league (12.19)",
    "team": "HTA",
    "player_id": null,
    "source": "basketnews"
@@ -577,10 +577,10 @@
   {
    "name": "Vasilije Micic",
    "team_name": "Hapoel IBI Tel Aviv",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 19",
-   "note": "DNP in Rounds 16-18 due to conflict with Itoudis, per Israeli media .",
+   "note": "DNP in Rounds 16-18 due to conflict with Itoudis, per Israeli media . Played in the domestic league (12.19)",
    "team": "HTA",
    "player_id": "002580",
    "source": "basketnews"
@@ -602,7 +602,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 19",
-   "note": "DNP in Rounds 7-18 (coach's decision). Played in the domestic league (12.12)",
+   "note": "DNP in Rounds 7-18 (coach's decision). Played in the domestic league (12.19)",
    "team": "HTA",
    "player_id": "004846",
    "source": "basketnews"

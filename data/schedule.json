@@ -1,6 +1,6 @@
 {
  "season": "E2026",
- "updated": "2026-12-20T16:08:38+00:00",
+ "updated": "2026-12-20T20:34:50+00:00",
  "next_round": 19,
  "deadline": "2026-12-22T17:00:00Z",
  "live_round": null,
@@ -2320,7 +2320,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.295,
+      "p_home": 0.296,
       "margin": -6.7
      }
     },
@@ -2500,7 +2500,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.785,
-      "margin": 9.9
+      "margin": 9.8
      }
     },
     {
@@ -2514,7 +2514,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.386,
+      "p_home": 0.385,
       "margin": -3.6
      }
     },
@@ -2649,7 +2649,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.716,
-      "margin": 7.2
+      "margin": 7.1
      }
     },
     {
@@ -2768,7 +2768,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.892,
+      "p_home": 0.891,
       "margin": 15.4
      }
     },
@@ -2918,7 +2918,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.492,
+      "p_home": 0.493,
       "margin": -0.2
      }
     },
@@ -2978,7 +2978,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.592,
+      "p_home": 0.593,
       "margin": 2.9
      }
     },
@@ -3068,7 +3068,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.515,
+      "p_home": 0.516,
       "margin": 0.5
      }
     },
@@ -3157,7 +3157,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.846,
+      "p_home": 0.845,
       "margin": 12.7
      }
     },
@@ -3396,7 +3396,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.261,
+      "p_home": 0.262,
       "margin": -8.0
      }
     },
@@ -3487,7 +3487,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.492,
-      "margin": -0.3
+      "margin": -0.2
      }
     },
     {
@@ -3531,7 +3531,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.38,
+      "p_home": 0.379,
       "margin": -3.8
      }
     },
@@ -3651,7 +3651,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.645,
+      "p_home": 0.644,
       "margin": 4.6
      }
     },
@@ -3712,7 +3712,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.206,
-      "margin": -10.3
+      "margin": -10.2
      }
     },
     {
@@ -3741,7 +3741,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.393,
+      "p_home": 0.394,
       "margin": -3.4
      }
     },
@@ -3815,7 +3815,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.412,
+      "p_home": 0.413,
       "margin": -2.8
      }
     },
@@ -3831,7 +3831,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.382,
-      "margin": -3.8
+      "margin": -3.7
      }
     },
     {
@@ -3875,7 +3875,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.658,
+      "p_home": 0.657,
       "margin": 5.1
      }
     },
@@ -3936,7 +3936,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.74,
-      "margin": 8.0
+      "margin": 8.1
      }
     }
    ]
@@ -4160,7 +4160,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.581,
-      "margin": 2.5
+      "margin": 2.6
      }
     },
     {
@@ -4234,7 +4234,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.567,
+      "p_home": 0.566,
       "margin": 2.1
      }
     },
@@ -4264,7 +4264,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.394,
+      "p_home": 0.393,
       "margin": -3.4
      }
     }
@@ -4399,7 +4399,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.66,
+      "p_home": 0.659,
       "margin": 5.1
      }
     },
@@ -4668,7 +4668,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.229,
+      "p_home": 0.23,
       "margin": -9.3
      }
     },
@@ -4699,7 +4699,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.5,
-      "margin": -0.0
+      "margin": 0.0
      }
     },
     {
@@ -4743,7 +4743,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.844,
+      "p_home": 0.843,
       "margin": 12.6
      }
     },
@@ -4758,8 +4758,8 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.835,
-      "margin": 12.2
+      "p_home": 0.834,
+      "margin": 12.1
      }
     }
    ]
@@ -4923,7 +4923,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.857,
+      "p_home": 0.856,
       "margin": 13.3
      }
     }
@@ -5072,7 +5072,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.618,
+      "p_home": 0.617,
       "margin": 3.7
      }
     },
@@ -5087,7 +5087,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.789,
+      "p_home": 0.788,
       "margin": 10.0
      }
     }
@@ -5132,8 +5132,8 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.467,
-      "margin": -1.0
+      "p_home": 0.466,
+      "margin": -1.1
      }
     },
     {
@@ -5162,8 +5162,8 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.766,
-      "margin": 9.1
+      "p_home": 0.765,
+      "margin": 9.0
      }
     },
     {
@@ -5237,7 +5237,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.503,
+      "p_home": 0.504,
       "margin": 0.1
      }
     },
@@ -5282,7 +5282,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.549,
+      "p_home": 0.55,
       "margin": 1.6
      }
     },
@@ -5342,7 +5342,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.786,
+      "p_home": 0.787,
       "margin": 9.9
      }
     },
@@ -5491,7 +5491,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.534,
+      "p_home": 0.535,
       "margin": 1.1
      }
     },
@@ -5552,7 +5552,7 @@
      "away_score": 0,
      "pred": {
       "p_home": 0.473,
-      "margin": -0.9
+      "margin": -0.8
      }
     },
     {
@@ -5581,7 +5581,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.615,
+      "p_home": 0.616,
       "margin": 3.7
      }
     }
