@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:57:39+00:00",
+ "updated": "2026-12-21T14:53:34+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -819,8 +819,8 @@
   {
    "name": "Georgios Bourneles",
    "team_name": "Olympiacos",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "DNP in Rounds 1-18 (coach's decision). DNP in the domestic league (12.20)",
    "team": "OLY",
@@ -841,8 +841,8 @@
   {
    "name": "Antonios Karagiannidis",
    "team_name": "Olympiacos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "DNP in Rounds 1-18 (coach's decision). Played in the domestic league (12.20)",
    "team": "OLY",
@@ -863,8 +863,8 @@
   {
    "name": "Kostas Papanikolaou",
    "team_name": "Olympiacos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "DNP in Round 18 (illness, tested positive for COVID-19), unavailable for domestic league game on Sunday (12.20)",
    "team": "OLY",
@@ -874,8 +874,8 @@
   {
    "name": "George Papas",
    "team_name": "Olympiacos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "DNP in Rounds 1-18 (coach's decision). Played in the domestic league (12.20)",
    "team": "OLY",
@@ -885,10 +885,10 @@
   {
    "name": "Tyson Ward",
    "team_name": "Olympiacos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 19",
-   "note": "Suffered lower back discomfort during domestic league game (12.20)",
+   "note": "Suffered lower back discomfort during domestic league game (12.20). Travels with team to Munich",
    "team": "OLY",
    "player_id": "012610",
    "source": "basketnews"

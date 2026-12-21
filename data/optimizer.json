@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:57:43+00:00",
+ "updated": "2026-12-21T14:53:38+00:00",
  "round": 19,
  "ideal": {
   "players": [
@@ -36,7 +36,7 @@
    {
     "id": "010568",
     "slot": "G",
-    "role": "sixth"
+    "role": "starter"
    },
    {
     "id": "007960",
@@ -51,18 +51,18 @@
    {
     "id": "014108",
     "slot": "C",
-    "role": "starter"
+    "role": "sixth"
    }
   ],
   "coach": "HC_HTA",
   "formation": {
-   "G": 2,
+   "G": 3,
    "F": 1,
-   "C": 2
+   "C": 1
   },
   "captain": "012878",
   "cost": 99.9,
-  "points": 162.0
+  "points": 162.1
  },
  "ideal_h": {
   "rounds": [
@@ -130,7 +130,7 @@
   },
   "captain": "012878",
   "cost": 99.9,
-  "points": 396.4
+  "points": 396.2
  },
  "horizon_weights": [
   1.0,
@@ -239,13 +239,13 @@
    "013278",
    "003048",
    "014029",
-   "007201",
    "011823",
+   "007201",
    "009733"
   ],
   "HC": [
-   "HC_RED",
    "HC_OLY",
+   "HC_RED",
    "HC_HTA",
    "HC_ULK",
    "HC_MIL",
@@ -262,8 +262,8 @@
    "HC_PRS",
    "HC_BES",
    "HC_PAR",
-   "HC_MUN",
-   "HC_BAS"
+   "HC_BAS",
+   "HC_MUN"
   ]
  }
 }
