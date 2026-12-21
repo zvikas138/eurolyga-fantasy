@@ -205,6 +205,7 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
     ctx.apply_absences({p["id"]: (p.get("injury") or {}).get("status", "healthy")
                         for p in players if p["pos"] != ["HC"]})
     fx = {r: fixtures_by_team(d["games"], r) for r in rounds}
+    d["_ctx"] = ctx
     # Rungtynių baigčių prognozė (tvarkaraščiui): šeimininkų pergalės tikimybė ir tikėtinas skirtumas.
     for rd in schedule["rounds"]:
         for g in rd["games"]:
@@ -271,6 +272,53 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
             "params": {k: v for k, v in PARAMS.items() if not isinstance(v, (dict, tuple))}}
 
 
+def build_matchups(ctx: Context, players: list[dict]) -> dict:
+    """Kiekvienai komandai ir pozicijai: kiek fantasy taškų ji leidžia tos pozicijos žaidėjams
+    (ir kelinta lygoje), bei pagrindiniai tos pozicijos žaidėjai, kurie jiems priešinsis."""
+    pos_of = ctx.pos_of
+    per_game: dict[tuple[str, int, str], float] = defaultdict(float)
+    for r in ctx.rows:
+        ps = pos_of.get(r["id"])
+        if ps:
+            per_game[(r["opp"], r["code"], ps)] += r["fp"]
+    allowed: dict[tuple[str, str], list[float]] = defaultdict(list)
+    for (team, _c, ps), v in per_game.items():
+        allowed[(team, ps)].append(v)
+    by_team: dict[str, list[dict]] = defaultdict(list)
+    for p in players:
+        if p["pos"] and p["pos"] != ["HC"] and not p.get("inactive"):
+            by_team[p["team"]].append(p)
+    teams = sorted({t for t, _ in allowed})
+    out: dict[str, dict] = {}
+    for ps in ("G", "F", "C"):
+        league = [v for (t, q), vs in allowed.items() if q == ps for v in vs]
+        lg = sum(league) / len(league) if league else 0.0
+        order = sorted(teams, key=lambda t: -ctx.opp.get((t, ps), 1.0))
+        for rank, t in enumerate(order, 1):
+            vs = allowed.get((t, ps), [])
+            defs = []
+            for p in by_team.get(t, []):
+                if ps not in p["pos"] or ctx.rot.get(p["id"], 0) < 0.4:
+                    continue
+                rec = ctx.hist.get(p["id"], [])[-5:]
+                if not rec:
+                    continue
+                n = len(rec)
+                defs.append({"id": p["id"], "name": short(p["name"]), "min": round(sum(r["min"] for r in rec) / n, 1),
+                             "reb": round(sum(r["reb"] for r in rec) / n, 1),
+                             "stl": round(sum(r["stl"] for r in rec) / n, 1),
+                             "blk": round(sum(r["blk"] for r in rec) / n, 1),
+                             "pir": round(sum(r["pir"] for r in rec) / n, 1),
+                             "inj": (p.get("injury") or {}).get("status")})
+            defs.sort(key=lambda x: -x["min"])
+            out.setdefault(t, {})[ps] = {
+                "factor": round(ctx.opp.get((t, ps), 1.0), 3), "rank": rank, "teams": len(order),
+                "allowed": round(sum(vs) / len(vs), 1) if vs else None, "league": round(lg, 1),
+                "defenders": defs[:3],
+            }
+    return out
+
+
 def _coach_info(d: dict, since: dict[str, str]) -> dict[str, dict]:
     """Komanda -> dabartinis treneris ir (jei keistas) nuo kada."""
     out = {}
@@ -312,6 +360,8 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as e:  # noqa: BLE001 – sekimas neturi sustabdyti atnaujinimo
         log.warning("Tikslumo sekimas nepavyko: %s", e)
     write_json(DATA / "schedule.json", schedule)
+    if d.get("_ctx"):
+        write_json(DATA / "matchups.json", {"updated": now_iso(), "teams": build_matchups(d["_ctx"], players)})
     try:
         from .model import coach_since, season_ratings, team_ratings
         from .standings import build_standings

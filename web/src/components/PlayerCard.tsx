@@ -55,6 +55,7 @@ export function PlayerCard({ p, data }: { p: Player; data: AppData }) {
           <span>Pergalė {Math.round(g.p_win * 100)} %</span>
         </div>
       )) : <div className="muted">Komanda šiame ture nežaidžia</div>}
+      {!isCoach && p.next.map((g, i) => <MatchupBox key={"m" + i} p={p} opp={g.opp} data={data} />)}
 
       <h3>Kodėl?</h3>
       <ul className="why">
@@ -98,6 +99,48 @@ export function PlayerCard({ p, data }: { p: Player; data: AppData }) {
       {inSquad
         ? <button className="btn wide danger" onClick={() => actions.removeFromSquad(p.id)}>Pašalinti iš mano komandos</button>
         : <button className="btn wide primary" onClick={() => actions.addToSquad(p.id)} disabled={price == null}>Pridėti į mano komandą</button>}
+    </div>
+  );
+}
+
+const POS_DAT = { G: "gynėjams", F: "puolėjams", C: "centrams" } as const;
+const POS_PL = { G: "gynėjai", F: "puolėjai", C: "centrai" } as const;
+
+/** Kas priešinsis: kiek varžovas leidžia tos pozicijos žaidėjams ir jo tos pozicijos rotacija. */
+function MatchupBox({ p, opp, data }: { p: Player; opp: string; data: AppData }) {
+  const user = useUser();
+  const pos = (p.pos[0] ?? "F") as "G" | "F" | "C";
+  const m = data.matchups?.teams[opp]?.[pos];
+  if (!m) return null;
+  const pct = Math.round((m.factor - 1) * 100);
+  const cls = m.rank <= 5 ? "good" : m.rank > m.teams - 5 ? "bad" : "";
+  const label = m.rank <= 5 ? "palankus varžovas" : m.rank > m.teams - 5 ? "sunkus varžovas" : "vidutinis varžovas";
+  return (
+    <div className="matchup">
+      <div>
+        <b className={cls}>{label}</b>: {opp} leidžia {POS_DAT[pos]}{" "}
+        {m.allowed != null ? <>{num(m.allowed)} fantasy tšk. per rungtynes (lygos vid. {num(m.league)})</> : "—"},
+        {" "}{m.rank} vieta iš {m.teams}. Prognozėje: {pct > 0 ? "+" : ""}{pct} %.
+      </div>
+      {m.defenders.length > 0 && (
+        <table className="tbl small-tbl">
+          <thead><tr><th>{opp} {POS_PL[pos]}</th><th>Min.</th><th>Atk.</th><th title="perimti + blokai">Per.+bl.</th><th>PIR</th></tr></thead>
+          <tbody>
+            {m.defenders.map((d) => {
+              const dp = data.byId.get(d.id);
+              const st = dp ? injuryStatus(dp, user) : d.inj ?? "healthy";
+              return (
+                <tr key={d.id}>
+                  <td>{d.name} {st !== "healthy" && <InjuryBadge status={st} />}</td>
+                  <td>{num(d.min, 0)}</td><td>{num(d.reb)}</td><td>{num(d.stl + d.blk)}</td><td>{num(d.pir)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+      <div className="muted small">Kas prieš jį žais: varžovo tos pačios pozicijos rotacija (paskutinių 5 rungtynių vidurkiai).
+        Tikslių gynybos porų Eurolyga neskelbia.</div>
     </div>
   );
 }

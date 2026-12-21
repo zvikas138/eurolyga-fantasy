@@ -127,3 +127,7 @@ export interface Standings {
   updated: string; games_played: number; games_left: number; sims: number;
   zones: { playoffs: number; playin: number }; teams: StandingRow[];
 }
+
+export interface Defender { id: string; name: string; min: number; reb: number; stl: number; blk: number; pir: number; inj: InjuryStatus | null }
+export interface PosMatchup { factor: number; rank: number; teams: number; allowed: number | null; league: number; defenders: Defender[] }
+export interface Matchups { updated: string; teams: Record<string, Partial<Record<"G" | "F" | "C", PosMatchup>>> }

@@ -6,8 +6,14 @@ import { fullName, num, shortName } from "../lib/fmt";
 import { useUser } from "../store";
 import type { Player, Pos } from "../types";
 
-type Sort = "proj" | "proj3" | "value" | "form" | "price" | "fp";
-const SORT_LT: Record<Sort, string> = { proj: "Prognozė", proj3: "3 turai", value: "Vertė", form: "Forma", price: "Kaina", fp: "Vidurkis" };
+type Sort = "proj" | "proj3" | "value" | "form" | "price" | "fp" | "matchup";
+const SORT_LT: Record<Sort, string> = { proj: "Prognozė", proj3: "3 turai", value: "Vertė", form: "Forma", price: "Kaina", fp: "Vidurkis", matchup: "Varžovas" };
+
+/** Varžovo gynybos koeficientas kitame ture (>1 – leidžia daugiau tos pozicijos žaidėjams). */
+function oppF(p: Player): number {
+  if (!p.next.length) return 0;
+  return p.next.reduce((a, g) => a + (g.opp_f ?? 1), 0) / p.next.length;
+}
 
 export function PlayerList({ data, onPick, fixedPos, compact = false, excludeIds }: {
   data: AppData; onPick: (id: string) => void; fixedPos?: Pos; compact?: boolean; excludeIds?: Set<string>;
@@ -34,6 +40,8 @@ export function PlayerList({ data, onPick, fixedPos, compact = false, excludeIds
         case "form": return p.form ?? p.fp;
         case "price": return price ?? -1;
         case "fp": return p.fp;
+        // Palankiausi varžovai, bet tarp žaidėjų, kurie realiai renka taškus (lygiaverčiai – pagal prognozę).
+        case "matchup": return p.fp >= 5 ? oppF(p) * 1000 + pr : -1;
       }
     };
     return data.players
@@ -82,7 +90,9 @@ export function PlayerList({ data, onPick, fixedPos, compact = false, excludeIds
           <button key={p.id} className={`plist-row ${mine ? "mine" : ""}`} onClick={() => onPick(p.id)}>
             <span className="grow">
               <span className="pl-name">{shortName(p.name)}</span> <InjuryBadge status={injuryStatus(p, user)} manual={p.id in user.injuryOverrides} />
-              <br /><small className="muted">{p.team} · {p.pos.join("/")} · {p.next.map((g) => (g.home ? "vs " : "@") + g.opp).join(", ") || "nežaidžia"}</small>
+              <br /><small className="muted">{p.team} · {p.pos.join("/")} · {p.next.length ? p.next.map((g, i) => (
+                <span key={i} className={(g.opp_f ?? 1) >= 1.04 ? "good" : (g.opp_f ?? 1) <= 0.96 ? "bad" : ""}>{i ? ", " : ""}{g.home ? "vs " : "@"}{g.opp}</span>
+              )) : "nežaidžia"}</small>
             </span>
             <span>{p.price_src === "įvertinta" && !(p.id in user.priceOverrides) ? "~" : ""}{num(price)}</span>
             <span className="pts">{num(pr)}</span>

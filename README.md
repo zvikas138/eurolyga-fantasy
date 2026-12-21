@@ -144,6 +144,13 @@ Tikėtini taškai = bazė × minutės × varžovas × namai/išvyka × pergalės
 - **minutės** – paskutinių 3 rungtynių minučių tendencija;
 - **varžovas** – kiek fantasy taškų varžovas leidžia tos pozicijos žaidėjams, palyginti su lygos vidurkiu;
 - **namai / išvyka** – koeficientas iš duomenų;
+- **kas prieš jį žais** – žaidėjo kortelėje rodoma, kiek varžovas leidžia tos pozicijos žaidėjams
+  (vieta lygoje) ir varžovo tos pozicijos rotacija (minutės, atkovoti, perimti + blokai, PIR, traumos).
+  „Žaidėjai“ → „Rūšiuoti: Varžovas“ – palankiausi varžovai. Backtest'e bandyta ir daugiau: kokias
+  statistikas varžovas leidžia (taškus, atkovotus, rezultatyvius perdavimus), ar nežais varžovo tos
+  pozicijos gynėjai, žaidėjo rezultatai prieš tą komandą anksčiau, stipresnis ar naujesniais
+  duomenimis paremtas koeficientas. Nė vienas iš šių būdų prognozių nepagerino (tarpusavio istorija
+  net pablogino), todėl modelyje paliktas tik varžovo koeficientas pagal poziciją;
 - **pergalės bonusas** – +10 % × pergalės tikimybė (žr. „Pergalių prognozė“ žemiau);
 - **trauma** – nežais 0, abejotinas 0.5, tikėtinai žais 0.9;
 - **komandos draugų traumos** – kai nežais reguliariai žaidžiantis žaidėjas, pusė jo produkcijos
