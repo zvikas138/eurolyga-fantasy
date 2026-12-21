@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T20:34:51+00:00",
+ "updated": "2026-12-21T12:57:43+00:00",
  "games_played": 180,
  "games_left": 200,
  "sims": 5000,
@@ -29,13 +29,13 @@
     "W"
    ],
    "streak": "W2",
-   "rating": 8.3,
+   "rating": 8.2,
    "coach": "G. Bartzokas",
    "proj_w": 28.5,
-   "p_top4": 0.982,
+   "p_top4": 0.984,
    "p_top6": 0.997,
    "p_top10": 1.0,
-   "p_first": 0.739
+   "p_first": 0.74
   },
   {
    "pos": 2,
@@ -58,13 +58,13 @@
     "W"
    ],
    "streak": "W1",
-   "rating": 4.1,
+   "rating": 4.0,
    "coach": "Z. Obradovic",
-   "proj_w": 24.9,
-   "p_top4": 0.672,
-   "p_top6": 0.873,
-   "p_top10": 0.993,
-   "p_first": 0.089
+   "proj_w": 24.8,
+   "p_top4": 0.666,
+   "p_top6": 0.877,
+   "p_top10": 0.992,
+   "p_first": 0.082
   },
   {
    "pos": 3,
@@ -90,10 +90,10 @@
    "rating": 4.2,
    "coach": "S. Jasikevicius",
    "proj_w": 25.0,
-   "p_top4": 0.668,
-   "p_top6": 0.873,
+   "p_top4": 0.675,
+   "p_top6": 0.876,
    "p_top10": 0.994,
-   "p_first": 0.094
+   "p_first": 0.098
   },
   {
    "pos": 4,
@@ -119,10 +119,10 @@
    "rating": 4.5,
    "coach": "X. Albert",
    "proj_w": 24.0,
-   "p_top4": 0.476,
-   "p_top6": 0.755,
+   "p_top4": 0.488,
+   "p_top6": 0.765,
    "p_top10": 0.987,
-   "p_first": 0.03
+   "p_first": 0.034
   },
   {
    "pos": 5,
@@ -147,11 +147,11 @@
    "streak": "W1",
    "rating": 2.0,
    "coach": "X. Pascual",
-   "proj_w": 22.9,
-   "p_top4": 0.26,
-   "p_top6": 0.548,
-   "p_top10": 0.948,
-   "p_first": 0.008
+   "proj_w": 22.8,
+   "p_top4": 0.262,
+   "p_top6": 0.545,
+   "p_top10": 0.944,
+   "p_first": 0.007
   },
   {
    "pos": 6,
@@ -176,10 +176,10 @@
    "streak": "W3",
    "rating": 4.4,
    "coach": "I. Navarro",
-   "proj_w": 23.6,
-   "p_top4": 0.428,
-   "p_top6": 0.697,
-   "p_top10": 0.966,
+   "proj_w": 23.5,
+   "p_top4": 0.409,
+   "p_top6": 0.677,
+   "p_top10": 0.965,
    "p_first": 0.028
   },
   {
@@ -207,9 +207,9 @@
    "coach": "P. Martinez",
    "proj_w": 22.9,
    "p_top4": 0.314,
-   "p_top6": 0.621,
+   "p_top6": 0.62,
    "p_top10": 0.958,
-   "p_first": 0.009
+   "p_first": 0.008
   },
   {
    "pos": 8,
@@ -235,9 +235,9 @@
    "rating": -0.1,
    "coach": "M. Lefevre",
    "proj_w": 19.4,
-   "p_top4": 0.017,
-   "p_top6": 0.079,
-   "p_top10": 0.505,
+   "p_top4": 0.019,
+   "p_top6": 0.082,
+   "p_top10": 0.509,
    "p_first": 0.0
   },
   {
@@ -265,7 +265,7 @@
    "coach": "J. Penarroya",
    "proj_w": 18.5,
    "p_top4": 0.006,
-   "p_top6": 0.032,
+   "p_top6": 0.034,
    "p_top10": 0.369,
    "p_first": 0.0
   },
@@ -298,9 +298,9 @@
     0
    ],
    "proj_w": 22.0,
-   "p_top4": 0.149,
+   "p_top4": 0.146,
    "p_top6": 0.382,
-   "p_top10": 0.907,
+   "p_top10": 0.9,
    "p_first": 0.003
   },
   {
@@ -326,10 +326,10 @@
    "streak": "W3",
    "rating": -1.4,
    "coach": "A. Mumbru",
-   "proj_w": 17.5,
+   "proj_w": 17.6,
    "p_top4": 0.002,
-   "p_top6": 0.015,
-   "p_top10": 0.194,
+   "p_top6": 0.016,
+   "p_top10": 0.2,
    "p_first": 0.0
   },
   {
@@ -353,12 +353,12 @@
     "L"
    ],
    "streak": "L7",
-   "rating": -0.3,
+   "rating": -0.2,
    "coach": "A. Sekulic",
    "proj_w": 17.6,
    "p_top4": 0.003,
-   "p_top6": 0.011,
-   "p_top10": 0.206,
+   "p_top6": 0.014,
+   "p_top10": 0.21,
    "p_first": 0.0
   },
   {
@@ -390,9 +390,9 @@
     1
    ],
    "proj_w": 19.2,
-   "p_top4": 0.012,
-   "p_top6": 0.059,
-   "p_top10": 0.485,
+   "p_top4": 0.013,
+   "p_top6": 0.063,
+   "p_top10": 0.484,
    "p_first": 0.0
   },
   {
@@ -419,9 +419,9 @@
    "rating": 1.9,
    "coach": "D. Itoudis",
    "proj_w": 18.9,
-   "p_top4": 0.011,
-   "p_top6": 0.054,
-   "p_top10": 0.422,
+   "p_top4": 0.012,
+   "p_top6": 0.052,
+   "p_top10": 0.421,
    "p_first": 0.0
   },
   {
@@ -479,7 +479,7 @@
    "proj_w": 13.0,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.001,
+   "p_top10": 0.0,
    "p_first": 0.0
   },
   {
@@ -513,7 +513,7 @@
    "proj_w": 14.7,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.019,
+   "p_top10": 0.021,
    "p_first": 0.0
   },
   {
@@ -568,7 +568,7 @@
    "streak": "L9",
    "rating": -8.7,
    "coach": "T. Parker",
-   "proj_w": 8.4,
+   "proj_w": 8.5,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
