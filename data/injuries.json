@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:53:34+00:00",
+ "updated": "2026-12-21T23:34:31+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -214,8 +214,8 @@
   {
    "name": "Metecan Birsen",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "Suffered an injury in Round 15, not in 12-man roster in Rounds 16-18. DNP in the domestic league (12.20)",
    "team": "BES",
@@ -225,7 +225,7 @@
   {
    "name": "Devon Dotson",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
+   "label": "Questionable",
    "status": "doubtful",
    "until": "Round 19",
    "note": "Suffered injury in Round 17 and DNP in Round 18. DNP in the domestic league (12.20)",
@@ -252,14 +252,14 @@
    "until": "Round 19",
    "note": "New signing (12.20)",
    "team": "BES",
-   "player_id": null,
+   "player_id": "015181",
    "source": "basketnews"
   },
   {
    "name": "Berk Ugurlu",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "DNP in Rounds 11-18 (coach's decision). DNP in the doemstic league (12.20)",
    "team": "BES",
@@ -269,8 +269,8 @@
   {
    "name": "Lonnie Walker IV",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "DNP in Rounds 17-18 (undisclosed injury). DNP in the domestic league (12.20)",
    "team": "BES",
@@ -280,7 +280,7 @@
   {
    "name": "Ante Zizic",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
+   "label": "Questionable",
    "status": "doubtful",
    "until": "Round 19",
    "note": "DNP in Rounds 17-18 (right ankle injury). DNP in the domestic league (12.20)",
@@ -465,17 +465,6 @@
    "source": "basketnews"
   },
   {
-   "name": "Eugene German",
-   "team_name": "FC Bayern Munich",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 19",
-   "note": "New signing (12.21)",
-   "team": "MUN",
-   "player_id": "015152",
-   "source": "basketnews"
-  },
-  {
    "name": "Niels Giffey",
    "team_name": "FC Bayern Munich",
    "label": "Uncertain",
@@ -561,17 +550,6 @@
    "note": "Suffered a hamstring injury in the domestic league and is expected to be out at least until Round 21 after DNP in Rounds 10-15 (coach's decision)",
    "team": "HTA",
    "player_id": "011193",
-   "source": "basketnews"
-  },
-  {
-   "name": "Jared Butler",
-   "team_name": "Hapoel IBI Tel Aviv",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 19",
-   "note": "New signing (12.21)",
-   "team": "HTA",
-   "player_id": "014163",
    "source": "basketnews"
   },
   {
