@@ -4,8 +4,9 @@ on:
   schedule:
     # 3 kartus per dieną (UTC).
     - cron: "17 5,11,17 * * *"
-    # Rungtynių dienomis (antradienis–penktadienis) – kas valandą vakare (UTC).
-    - cron: "47 15-22 * * 2-5"
+    # Rungtynių dienomis (antradienis–penktadienis) – kas valandą vakare (UTC), kad po kiekvienų rungtynių
+    # būtų perskaičiuota statistika ir patikrinta su basketnews.
+    - cron: "47 15-23 * * 2-5"
   workflow_dispatch:
     inputs:
       backtest:

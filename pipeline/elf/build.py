@@ -295,6 +295,42 @@ def add_live_projections(players: list[dict], d: dict, schedule: dict, ctx: Cont
                      "utc": g["utc"] if g else None, "opp": g["opp"] if g else None, "home": g["home"] if g else None}
 
 
+def build_advanced(d: dict, players: list[dict]) -> dict:
+    """Išplėstinė statistika (mūsų skaičiavimas) + patikra su basketnews po naujų rungtynių."""
+    from . import advanced, verify_stats
+    from .collect import read_json
+    from .sources import basketnews_stats
+    logs = d.get("logs") or {}
+    meta = {p["id"]: p for p in players}
+    teams = advanced.team_stats(logs)
+    last5 = advanced.team_stats(logs, last=5)
+    names_by = {c: v[0] for c, v in (d.get("club_names") or {}).items()}
+    prows = advanced.player_stats(logs, meta)
+    prev = read_json(DATA / "advanced.json", {}).get("verify") or {}
+    n_games = len(logs)
+    ver = prev
+    need = not prev or prev.get("our_games") != n_games or not prev.get("in_sync")
+    if need and n_games:
+        try:
+            bn = basketnews_stats.fetch(int(SEASON[1:]))
+            ver = verify_stats.verify(bn, teams, prows, d.get("club_names") or {}, n_games)
+            ver["checked_at"] = now_iso()
+            log.info("Patikra su basketnews: %s/%s sutampa (%.1f%%), sinchronizuota: %s",
+                     ver["ok"], ver["checks"], ver["agree_pct"] or 0, ver["in_sync"])
+        except Exception as e:  # noqa: BLE001
+            log.warning("Patikra su basketnews nepavyko: %s", e)
+            ver = {**prev, "error": str(e)[:200], "error_at": now_iso()}
+    # žaidėjo ID -> fantasy kaina / pozicija (rodymui)
+    for r in prows:
+        p = meta.get(r["id"])
+        if p:
+            r["price"] = p.get("price")
+            r["fpos"] = p.get("pos")
+    return {"updated": now_iso(), "games": n_games,
+            "teams": {c: {"name": names_by.get(c, c), **v, "last5": last5.get(c, {}).get("all")} for c, v in teams.items()},
+            "players": prows, "verify": ver}
+
+
 def build_matchups(ctx: Context, players: list[dict]) -> dict:
     """Kiekvienai komandai ir pozicijai: kiek fantasy taškų ji leidžia tos pozicijos žaidėjams
     (ir kelinta lygoje), bei pagrindiniai tos pozicijos žaidėjai, kurie jiems priešinsis."""
@@ -395,6 +431,10 @@ def main(argv: list[str] | None = None) -> int:
                                              **build_standings(d["games"], ratings, coach=_coach_info(d, since))})
     except Exception as e:  # noqa: BLE001 – lentelė neturi sustabdyti atnaujinimo
         log.warning("Lentelės sudaryti nepavyko: %s", e)
+    try:
+        write_json(DATA / "advanced.json", build_advanced(d, players), compact=True)
+    except Exception as e:  # noqa: BLE001 – statistika neturi sustabdyti atnaujinimo
+        log.warning("Išplėstinės statistikos sudaryti nepavyko: %s", e)
     if args.backtest:
         write_json(DATA / "backtest.json", run_backtests(d, players))
     write_json(DATA / "players.json", {"updated": now_iso(), "season": SEASON, "players": players},

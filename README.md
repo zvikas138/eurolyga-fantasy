@@ -19,6 +19,30 @@ data/       JSON failai, kuriuos skaito programėlė (+ rules.json, prices.csv)
 
 ---
 
+### Statistika (📊): gyvi rezultatai, išplėstinė statistika, forma, patikra
+
+Naujas meniu punktas **„Statistika“** turi keturias dalis:
+
+- **Gyvai** – turo rungtynės. Vykstančių rungtynių rezultatas, kėlinys ir laikas atnaujinami **kas 30 s** tiesiai iš
+  oficialaus Eurolygos „live“ API (užklausos siunčiamos tik kol ekranas atidarytas ir programėlė matoma; fone – sustoja).
+  Paspaudus rungtynes – žaidėjų statistika (MIN, PTS, REB, AST, metimai, PIR) ir įvertinimas **🔥 užsidegęs / 🧊 atšalęs
+  šiose rungtynėse** – PIR lyginamas su žaidėjo sezono vidurkiu, perskaičiuotu pagal sužaistas minutes (±6 PIR).
+  ● – žaidėjas šiuo metu aikštėje, jūsų žaidėjai paryškinti.
+- **Komandos** – puolimo ir gynybos rodikliai (ORtg, DRtg, NET, valdymai, TS%, eFG%, 3P%, 2P%, FT%, 3PA dalis, AST%, TOV%,
+  ORB%, DRB%, varžovų taiklumas ir kt.) su vieta lygoje; visos / namie / svečiuose / paskutinės 5 rungtynės.
+- **Žaidėjai** – puolimo (USG%, TS%, AST%, TOV%, AST/TO, ORB% …), gynybos (DRB%, STL%, BLK%, +/-) ir **formos** lentelės.
+  Forma: paskutinių 3 rungtynių PIR lyginamas su ankstesniu vidurkiu; 🔥 – ≥ 1,5 standartinės paklaidos ir ≥ 3 PIR virš,
+  🧊 – tiek pat žemiau. Filtrai: komanda (ir „Mano komanda“), paieška, minimalus rungtynių skaičius, forma.
+- **Patikra** – kiek mūsų reikšmių sutampa su basketnews.com.
+
+**Kaip skaičiuojama ir tikrinama.** Visą išplėstinę statistiką pipeline skaičiuoja pats iš oficialių rungtynių protokolų
+(`pipeline/elf/advanced.py`, formulės – faile). Po kiekvienų naujų rungtynių (darbo eiga rungtynių vakarais vyksta kas valandą
+iki 23:47 UTC) rezultatas palyginamas su basketnews.com išplėstine statistika (`pipeline/elf/verify_stats.py`) – dvi užklausos,
+tik kai atsirado naujų rungtynių arba basketnews dar nebuvo atsinaujinęs. basketnews duomenys nepublikuojami – saugoma tik
+suvestinė ir didžiausi neatitikimai. Dabar sutampa ~96 % reikšmių; skirtumai – rodikliuose, kuriuos basketnews skaičiuoja iš
+rungtynių eigos (tikri valdymai aikštėje), o mes – pagal minučių dalį. Rodikliai, kuriems reikia rungtynių eigos (on/off,
+penketų reitingai, „stops“), neskaičiuojami.
+
 ### Traumos pagal komandas
 
 „Traumos“ ekrane sąrašas sugrupuotas pagal komandas ta pačia tvarka kaip basketnews.com traumų puslapyje. Laukelyje **„Komanda“** galima

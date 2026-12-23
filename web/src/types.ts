@@ -133,3 +133,37 @@ export interface Standings {
 export interface Defender { id: string; name: string; min: number; reb: number; stl: number; blk: number; pir: number; inj: InjuryStatus | null }
 export interface PosMatchup { factor: number; rank: number; teams: number; allowed: number | null; league: number; defenders: Defender[] }
 export interface Matchups { updated: string; teams: Record<string, Partial<Record<"G" | "F" | "C", PosMatchup>>> }
+
+/* ---------- Išplėstinė statistika (data/advanced.json) ---------- */
+export type FormState = "hot" | "cold" | "steady";
+export interface PlayerForm { state: FormState; z: number; last: number; season: number; last_pirs: number[]; min_delta: number }
+export interface AdvTeamLine {
+  gp: number; w: number; poss: number | null; ortg: number | null; drtg: number | null; net: number | null;
+  pts: number | null; opp_pts: number | null; fg2_pct: number | null; fg3_pct: number | null; ft_pct: number | null;
+  fga2: number | null; fga3: number | null; fta: number | null; ts_pct: number | null; efg_pct: number | null;
+  fg3_rate: number | null; ft_rate: number | null; ast: number | null; ast_pct: number | null; tov: number | null;
+  tov_pct: number | null; oreb: number | null; dreb: number | null; orb_pct: number | null; drb_pct: number | null;
+  stl: number | null; blk: number | null; pf: number | null; fd: number | null; opp_ts_pct: number | null;
+  opp_fg3_pct: number | null; opp_fg2_pct: number | null; opp_tov_pct: number | null; opp_ast_pct: number | null;
+  opp_fta: number | null; rank?: Record<string, number>;
+}
+export interface AdvTeam { name: string; all: AdvTeamLine; home: AdvTeamLine; away: AdvTeamLine; last5?: AdvTeamLine }
+export interface AdvPlayer {
+  id: string; name: string; team: string; gp: number; min: number | null; pts: number | null; pir: number | null;
+  reb: number | null; oreb: number | null; dreb: number | null; ast: number | null; stl: number | null; blk: number | null;
+  tov: number | null; pf: number | null; fd: number | null; fga2: number | null; fga3: number | null; fta: number | null;
+  fg2_pct: number | null; fg3_pct: number | null; ft_pct: number | null; fg_pct: number | null; ts_pct: number | null;
+  efg_pct: number | null; fg3_rate: number | null; usg_pct: number | null; ast_pct: number | null; tov_pct: number | null;
+  ast_tov: number | null; orb_pct: number | null; drb_pct: number | null; stl_pct: number | null; blk_pct: number | null;
+  pir_per40: number | null; pm: number | null; form: PlayerForm | null; price?: number | null; fpos?: string[];
+  log: { r: number; opp: string; h: boolean; w: boolean; min: number; pts: number; pir: number; reb: number; ast: number }[];
+}
+export interface VerifyMetric { key: string; label: string; n: number; ok: number; mae: number }
+export interface VerifyIssue { kind: "team" | "player"; who: string; id?: string; team?: string; stat: string; ours?: number | null; bn?: number | null; msg?: string }
+export interface StatsVerify {
+  bn_games?: number; our_games?: number; in_sync?: boolean; teams?: VerifyMetric[]; players?: VerifyMetric[];
+  players_compared?: number; players_gp_diff?: number; teams_gp_diff?: string[]; unmatched?: string[];
+  checks?: number; ok?: number; agree_pct?: number | null; issues?: VerifyIssue[]; checked_at?: string;
+  error?: string; error_at?: string;
+}
+export interface Advanced { updated: string; games: number; teams: Record<string, AdvTeam>; players: AdvPlayer[]; verify: StatsVerify }

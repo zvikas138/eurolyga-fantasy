@@ -85,19 +85,23 @@ def collect_schedule(meta: Meta, season: str = SEASON, name: str = "schedule") -
 # ---------------------------------------------------------------- box scores
 
 def collect_gamelogs(meta: Meta, games: list[dict], season: str = SEASON,
-                     name: str = "boxscores", max_new: int = 120) -> dict:
+                     name: str = "boxscores", max_new: int = 120, upgrade: bool = True) -> dict:
     """Atsisiunčia tik naujų sužaistų rungtynių boxscore'us (podėlis data/cache)."""
     path = CACHE / f"gamelogs_{season}.json"
     logs: dict = read_json(path, {})
-    todo = [g for g in games if g["played"] and str(g["code"]) not in logs][:max_new]
+    # v2: išplėstiniai laukai (metimai, atkovoti, pražangos) ir komandų sumos – senus įrašus atnaujiname.
+    todo = [g for g in games if g["played"] and (
+        str(g["code"]) not in logs or (upgrade and logs[str(g["code"])].get("v") != 2))]
+    todo.sort(key=lambda g: str(g["code"]) in logs)  # pirmiausia naujos rungtynės
+    todo = todo[:max_new]
     errors = 0
     for g in todo:
         try:
-            rows, coaches = euroleague.fetch_boxscore(season, g["code"])
+            rows, coaches, totals = euroleague.fetch_boxscore_full(season, g["code"])
             if rows:
                 logs[str(g["code"])] = {"g": {k: g[k] for k in ("code", "round", "utc", "home", "away",
                                                                "home_score", "away_score", "overtime")},
-                                        "p": rows, "c": coaches}
+                                        "p": rows, "c": coaches, "t": totals, "v": 2}
         except Exception as e:  # noqa: BLE001
             errors += 1
             log.warning("Boxscore %s/%s: %s", season, g["code"], e)
@@ -325,7 +329,7 @@ def run(fetch_prev_season: bool = True) -> dict:
     prev_games, prev_logs, prev_stints = [], {}, {}
     if fetch_prev_season:
         prev_games = collect_schedule(meta, PREV_SEASON, "schedule_prev")
-        prev_logs = collect_gamelogs(meta, prev_games, PREV_SEASON, "boxscores_prev")
+        prev_logs = collect_gamelogs(meta, prev_games, PREV_SEASON, "boxscores_prev", upgrade=False)
         prev_stints = collect_prev_coach_stints(prev_games)
     rosters = collect_rosters(meta, games)
     rosters = {**rosters, "coaches": pick_coaches(rosters["coaches"], logs)}
@@ -352,4 +356,4 @@ def run(fetch_prev_season: bool = True) -> dict:
             "coach_rows": coach_rows(games, rules), "players": plist,
             "coaches": rosters["coaches"], "injuries": inj, "prices": price_map,
             "club_names": club_names, "coach_stints": rosters.get("coach_stints") or {},
-            "prev_coach_stints": prev_stints}
+            "prev_coach_stints": prev_stints, "logs": logs}

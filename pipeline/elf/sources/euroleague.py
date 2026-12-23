@@ -47,31 +47,49 @@ def _minutes(v) -> float:
         return 0.0
 
 
-def fetch_boxscore(season: str, gamecode: int) -> tuple[list[dict], dict[str, str]]:
-    """Žaidėjų eilutės iš vienų rungtynių ir trenerių vardai {komanda: vardas}."""
-    # Šis serveris riboja užklausų dažnį, todėl ilgesnė pauzė.
-    raw = net.get(f"{LIVE}/Boxscore", params={"gamecode": gamecode, "seasoncode": season}, pause=1.5)
-    rows, coaches = [], {}
+_EXT = {"fgm2": "FieldGoalsMade2", "fga2": "FieldGoalsAttempted2", "fgm3": "FieldGoalsMade3",
+        "fga3": "FieldGoalsAttempted3", "ftm": "FreeThrowsMade", "fta": "FreeThrowsAttempted",
+        "oreb": "OffensiveRebounds", "dreb": "DefensiveRebounds", "blka": "BlocksAgainst",
+        "pf": "FoulsCommited", "fd": "FoulsReceived", "pm": "Plusminus"}
+_BASIC = {"pts": "Points", "reb": "TotalRebounds", "ast": "Assistances", "stl": "Steals",
+          "blk": "BlocksFavour", "tov": "Turnovers", "pir": "Valuation"}
+
+
+def parse_boxscore(raw: dict) -> tuple[list[dict], dict[str, str], dict[str, dict]]:
+    """Žaidėjų eilutės, trenerių vardai {komanda: vardas} ir komandų sumos {komanda: {...}}."""
+    rows, coaches, totals = [], {}, {}
     for team in raw.get("Stats", []):
-        for p in team.get("PlayersStats", []):
+        plist = team.get("PlayersStats") or []
+        tcode = (plist[0].get("Team") or "").strip() if plist else ""
+        for p in plist:
             code = str(p.get("Player_ID", "")).strip().lstrip("P")
             if not code:
                 continue
-            rows.append({
-                "id": code,
-                "name": p.get("Player"),
-                "team": (p.get("Team") or "").strip(),
-                "min": _minutes(p.get("Minutes")),
-                "st": int(p.get("IsStarter") or 0),
-                "pts": p.get("Points") or 0,
-                "reb": p.get("TotalRebounds") or 0,
-                "ast": p.get("Assistances") or 0,
-                "stl": p.get("Steals") or 0,
-                "blk": p.get("BlocksFavour") or 0,
-                "tov": p.get("Turnovers") or 0,
-                "pir": p.get("Valuation") or 0,
-            })
-        plist = team.get("PlayersStats") or []
-        if plist and team.get("Coach"):
-            coaches[(plist[0].get("Team") or "").strip()] = team["Coach"]
+            row = {"id": code, "name": p.get("Player"), "team": (p.get("Team") or "").strip(),
+                   "min": _minutes(p.get("Minutes")), "st": int(p.get("IsStarter") or 0)}
+            row.update({k: p.get(v) or 0 for k, v in _BASIC.items()})
+            row.update({k: p.get(v) or 0 for k, v in _EXT.items()})
+            rows.append(row)
+        if tcode and team.get("Coach"):
+            coaches[tcode] = team["Coach"]
+        tot = team.get("totr") or {}
+        if tcode and tot:
+            t = {k: tot.get(v) or 0 for k, v in {**_BASIC, **_EXT}.items() if k != "pm"}
+            t["min"] = _minutes(tot.get("Minutes"))
+            tmr = team.get("tmr") or {}
+            t["team_oreb"] = tmr.get("OffensiveRebounds") or 0
+            t["team_dreb"] = tmr.get("DefensiveRebounds") or 0
+            totals[tcode] = t
+    return rows, coaches, totals
+
+
+def fetch_boxscore_full(season: str, gamecode: int) -> tuple[list[dict], dict[str, str], dict[str, dict]]:
+    # Šis serveris riboja užklausų dažnį, todėl ilgesnė pauzė.
+    raw = net.get(f"{LIVE}/Boxscore", params={"gamecode": gamecode, "seasoncode": season}, pause=1.5)
+    return parse_boxscore(raw)
+
+
+def fetch_boxscore(season: str, gamecode: int) -> tuple[list[dict], dict[str, str]]:
+    """Žaidėjų eilutės iš vienų rungtynių ir trenerių vardai {komanda: vardas}."""
+    rows, coaches, _ = fetch_boxscore_full(season, gamecode)
     return rows, coaches

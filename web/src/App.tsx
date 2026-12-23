@@ -8,13 +8,15 @@ import { Injuries } from "./screens/Injuries";
 import { MyTeam } from "./screens/MyTeam";
 import { Players } from "./screens/Players";
 import { Schedule } from "./screens/Schedule";
+import { Stats } from "./screens/Stats";
 import { ThisRound } from "./screens/ThisRound";
 
-type Tab = "round" | "team" | "players" | "injuries" | "schedule";
+type Tab = "round" | "team" | "players" | "stats" | "injuries" | "schedule";
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "round", label: "Šis turas", icon: "🏀" },
   { id: "team", label: "Komanda", icon: "👕" },
   { id: "players", label: "Žaidėjai", icon: "🔎" },
+  { id: "stats", label: "Statistika", icon: "📊" },
   { id: "injuries", label: "Traumos", icon: "🩹" },
   { id: "schedule", label: "Tvarkaraštis", icon: "📅" },
 ];
@@ -52,6 +54,7 @@ export default function App() {
         {tab === "round" && <ThisRound data={data} openPlayer={setPicked} goTeam={() => go("team")} />}
         {tab === "team" && <MyTeam data={data} openPlayer={setPicked} />}
         {tab === "players" && <Players data={data} openPlayer={setPicked} />}
+        {tab === "stats" && <Stats data={data} openPlayer={setPicked} />}
         {tab === "injuries" && <Injuries data={data} openPlayer={setPicked} />}
         {tab === "schedule" && <Schedule data={data} />}
       </main>

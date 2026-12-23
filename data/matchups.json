@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T08:29:33+00:00",
+ "updated": "2026-12-23T08:50:30+00:00",
  "teams": {
   "BES": {
    "G": {
@@ -328,129 +328,10 @@
     ]
    }
   },
-  "IST": {
+  "TEL": {
    "G": {
     "factor": 1.063,
     "rank": 4,
-    "teams": 20,
-    "allowed": 47.2,
-    "league": 43.2,
-    "defenders": [
-     {
-      "id": "009754",
-      "name": "J. Loyd",
-      "min": 29.6,
-      "reb": 3.2,
-      "stl": 0.6,
-      "blk": 0.0,
-      "pir": 12.6,
-      "inj": null
-     },
-     {
-      "id": "008099",
-      "name": "M. Strazel",
-      "min": 24.8,
-      "reb": 2.8,
-      "stl": 0.2,
-      "blk": 0.0,
-      "pir": 13.6,
-      "inj": null
-     },
-     {
-      "id": "014213",
-      "name": "C. Payne",
-      "min": 18.9,
-      "reb": 1.8,
-      "stl": 0.6,
-      "blk": 0.6,
-      "pir": 7.0,
-      "inj": null
-     }
-    ]
-   },
-   "F": {
-    "factor": 0.908,
-    "rank": 15,
-    "teams": 20,
-    "allowed": 28.6,
-    "league": 33.0,
-    "defenders": [
-     {
-      "id": "003112",
-      "name": "D. Saric",
-      "min": 28.2,
-      "reb": 7.6,
-      "stl": 0.6,
-      "blk": 0.0,
-      "pir": 16.0,
-      "inj": null
-     },
-     {
-      "id": "012609",
-      "name": "C. Malcolm",
-      "min": 23.7,
-      "reb": 4.0,
-      "stl": 0.6,
-      "blk": 0.0,
-      "pir": 13.8,
-      "inj": "out"
-     },
-     {
-      "id": "005368",
-      "name": "S. Yusta",
-      "min": 16.0,
-      "reb": 2.6,
-      "stl": 0.2,
-      "blk": 0.0,
-      "pir": 5.4,
-      "inj": null
-     }
-    ]
-   },
-   "C": {
-    "factor": 0.918,
-    "rank": 16,
-    "teams": 20,
-    "allowed": 19.4,
-    "league": 22.1,
-    "defenders": [
-     {
-      "id": "013667",
-      "name": "B. Fernando",
-      "min": 17.6,
-      "reb": 6.8,
-      "stl": 0.4,
-      "blk": 1.0,
-      "pir": 15.8,
-      "inj": null
-     },
-     {
-      "id": "005844",
-      "name": "G. Papagiannis",
-      "min": 12.4,
-      "reb": 2.0,
-      "stl": 0.2,
-      "blk": 0.6,
-      "pir": 5.0,
-      "inj": null
-     },
-     {
-      "id": "014102",
-      "name": "K. Jones",
-      "min": 11.6,
-      "reb": 3.4,
-      "stl": 0.2,
-      "blk": 0.8,
-      "pir": 6.8,
-      "inj": null
-     }
-    ]
-   }
-  },
-  "TEL": {
-   "G": {
-    "factor": 1.062,
-    "rank": 5,
     "teams": 20,
     "allowed": 47.1,
     "league": 43.2,
@@ -561,6 +442,125 @@
       "stl": 0.2,
       "blk": 0.6,
       "pir": 0.6,
+      "inj": null
+     }
+    ]
+   }
+  },
+  "IST": {
+   "G": {
+    "factor": 1.061,
+    "rank": 5,
+    "teams": 20,
+    "allowed": 47.1,
+    "league": 43.2,
+    "defenders": [
+     {
+      "id": "009754",
+      "name": "J. Loyd",
+      "min": 29.6,
+      "reb": 3.2,
+      "stl": 0.6,
+      "blk": 0.0,
+      "pir": 12.6,
+      "inj": null
+     },
+     {
+      "id": "008099",
+      "name": "M. Strazel",
+      "min": 24.8,
+      "reb": 2.8,
+      "stl": 0.2,
+      "blk": 0.0,
+      "pir": 13.6,
+      "inj": null
+     },
+     {
+      "id": "014213",
+      "name": "C. Payne",
+      "min": 18.9,
+      "reb": 1.8,
+      "stl": 0.6,
+      "blk": 0.6,
+      "pir": 7.0,
+      "inj": null
+     }
+    ]
+   },
+   "F": {
+    "factor": 0.908,
+    "rank": 15,
+    "teams": 20,
+    "allowed": 28.6,
+    "league": 33.0,
+    "defenders": [
+     {
+      "id": "003112",
+      "name": "D. Saric",
+      "min": 28.2,
+      "reb": 7.6,
+      "stl": 0.6,
+      "blk": 0.0,
+      "pir": 16.0,
+      "inj": null
+     },
+     {
+      "id": "012609",
+      "name": "C. Malcolm",
+      "min": 23.7,
+      "reb": 4.0,
+      "stl": 0.6,
+      "blk": 0.0,
+      "pir": 13.8,
+      "inj": "out"
+     },
+     {
+      "id": "005368",
+      "name": "S. Yusta",
+      "min": 16.0,
+      "reb": 2.6,
+      "stl": 0.2,
+      "blk": 0.0,
+      "pir": 5.4,
+      "inj": null
+     }
+    ]
+   },
+   "C": {
+    "factor": 0.916,
+    "rank": 16,
+    "teams": 20,
+    "allowed": 19.4,
+    "league": 22.1,
+    "defenders": [
+     {
+      "id": "013667",
+      "name": "B. Fernando",
+      "min": 17.6,
+      "reb": 6.8,
+      "stl": 0.4,
+      "blk": 1.0,
+      "pir": 15.6,
+      "inj": null
+     },
+     {
+      "id": "005844",
+      "name": "G. Papagiannis",
+      "min": 12.4,
+      "reb": 2.0,
+      "stl": 0.2,
+      "blk": 0.6,
+      "pir": 5.0,
+      "inj": null
+     },
+     {
+      "id": "014102",
+      "name": "K. Jones",
+      "min": 11.6,
+      "reb": 3.4,
+      "stl": 0.2,
+      "blk": 0.8,
+      "pir": 6.8,
       "inj": null
      }
     ]
@@ -730,7 +730,7 @@
       "stl": 0.4,
       "blk": 0.0,
       "pir": 8.8,
-      "inj": "out"
+      "inj": "doubtful"
      },
      {
       "id": "014006",
@@ -786,7 +786,7 @@
   },
   "PRS": {
    "G": {
-    "factor": 1.04,
+    "factor": 1.039,
     "rank": 8,
     "teams": 20,
     "allowed": 45.7,
@@ -934,7 +934,7 @@
     ]
    },
    "F": {
-    "factor": 0.898,
+    "factor": 0.897,
     "rank": 16,
     "teams": 20,
     "allowed": 28.2,
@@ -973,7 +973,7 @@
     ]
    },
    "C": {
-    "factor": 1.027,
+    "factor": 1.028,
     "rank": 6,
     "teams": 20,
     "allowed": 23.0,
@@ -1523,12 +1523,12 @@
       "stl": 0.4,
       "blk": 0.0,
       "pir": 9.2,
-      "inj": "out"
+      "inj": "doubtful"
      }
     ]
    },
    "C": {
-    "factor": 0.91,
+    "factor": 0.911,
     "rank": 17,
     "teams": 20,
     "allowed": 19.3,
@@ -1569,7 +1569,7 @@
   },
   "MIL": {
    "G": {
-    "factor": 0.994,
+    "factor": 0.995,
     "rank": 15,
     "teams": 20,
     "allowed": 42.9,
@@ -1602,7 +1602,7 @@
       "reb": 2.2,
       "stl": 1.0,
       "blk": 0.4,
-      "pir": 9.6,
+      "pir": 9.4,
       "inj": null
      }
     ]
@@ -1647,7 +1647,7 @@
     ]
    },
    "C": {
-    "factor": 0.976,
+    "factor": 0.974,
     "rank": 14,
     "teams": 20,
     "allowed": 21.3,
@@ -1670,7 +1670,7 @@
       "reb": 3.6,
       "stl": 0.6,
       "blk": 0.6,
-      "pir": 8.2,
+      "pir": 8.0,
       "inj": null
      }
     ]
@@ -2127,7 +2127,7 @@
       "stl": 0.4,
       "blk": 0.0,
       "pir": 3.2,
-      "inj": "out"
+      "inj": "doubtful"
      },
      {
       "id": "009733",

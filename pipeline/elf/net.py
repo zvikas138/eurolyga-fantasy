@@ -51,3 +51,24 @@ def get(url: str, params: dict | None = None, *, timeout: int = 30, retries: int
                 break
             time.sleep(2 * (attempt + 1))
     raise SourceError(str(err))
+
+
+def post(url: str, data: dict, *, headers: dict | None = None, timeout: int = 30, pause: float | None = None):
+    """POST (formos duomenys) su ta pačia pauze; be pakartojimų – patikra nėra kritinė."""
+    global _last
+    wait = (REQUEST_PAUSE_SEC if pause is None else pause) - (time.monotonic() - _last)
+    if wait > 0:
+        time.sleep(wait)
+    _last = time.monotonic()
+    try:
+        r = _session.post(url, data=data, headers=headers or {}, timeout=timeout)
+    except requests.RequestException as e:
+        raise SourceError(str(e)) from e
+    if r.status_code == 429:
+        raise RateLimited(f"HTTP 429 {url}")
+    if r.status_code != 200:
+        raise SourceError(f"HTTP {r.status_code} {url}")
+    try:
+        return r.json()
+    except ValueError as e:
+        raise SourceError(f"ne JSON: {url}") from e
