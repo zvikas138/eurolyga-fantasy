@@ -19,6 +19,12 @@ data/       JSON failai, kuriuos skaito programėlė (+ rules.json, prices.csv)
 
 ---
 
+### Traumos pagal komandas
+
+„Traumos“ ekrane sąrašas sugrupuotas pagal komandas ta pačia tvarka kaip basketnews.com traumų puslapyje. Laukelyje **„Komanda“** galima
+pasirinkti bet kurią Eurolygos komandą – tada rodomi tik jos traumuoti žaidėjai (komandos su jūsų žaidėjais pažymėtos ★). Pasirinkimas
+įsimenamas.
+
 ### Kapitono perkėlimas vykstant turui
 
 Kai turas jau vyksta, „Komanda“ kortelėje rodoma lentelė **„Kapitono perkėlimas“** (trumpa eilutė – ir „Šis turas“ ekrane).

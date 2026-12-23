@@ -206,3 +206,8 @@ details summary { cursor: pointer; padding: 8px 0; color: var(--accent); }
 .small-tbl { font-size: 0.78rem; margin: 6px 0; table-layout: fixed; }
 .small-tbl th:first-child, .small-tbl td:first-child { width: 42%; overflow-wrap: anywhere; }
 .matchup { overflow: hidden; }
+
+.inj-filter { gap: 8px; align-items: center; margin: 8px 0; }
+.inj-filter select { flex: 1; min-width: 0; }
+.inj-team { margin-top: 12px; }
+.inj-team-h { border-bottom: 1px solid var(--line, #2a3240); padding-bottom: 4px; margin-bottom: 4px; }

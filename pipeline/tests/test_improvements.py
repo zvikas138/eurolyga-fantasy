@@ -81,3 +81,8 @@ def test_game_predictions_frozen_and_scored(tmp_path, monkeypatch):
                                                               for g in played]}]}
     tracking.attach_frozen_game_preds(sch2)
     assert sch2["rounds"][0]["games"][0]["pred"] == {"p_home": 0.7, "margin": 5.0, "frozen": True}
+
+
+def test_team_alias_barca():
+    from elf import names
+    assert names.team_code("Barça", {"BAR": ["FC Barcelona"], "MAD": ["Real Madrid"]}) == "BAR"

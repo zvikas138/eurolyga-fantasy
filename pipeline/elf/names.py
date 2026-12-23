@@ -61,8 +61,14 @@ def match(name: str, team: str | None, candidates: list[dict]) -> dict | None:
     return best if best_score >= 4 else None
 
 
+TEAM_ALIASES = {"barca": "BAR", "barcelona": "BAR", "real": "MAD", "zalgiris": "ZAL", "zalgiris kaunas": "ZAL"}
+
+
 def team_code(team_name: str, clubs: dict[str, list[str]]) -> str | None:
     """Komandos pavadinimas -> klubo kodas pagal žodžių persidengimą."""
+    alias = TEAM_ALIASES.get(norm(team_name))
+    if alias:
+        return alias
     words = set(norm(team_name).split()) - {"fc", "bc", "basket", "basketball", "club"}
     best, score = None, 0
     for code, names in clubs.items():
