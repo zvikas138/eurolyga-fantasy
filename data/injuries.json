@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:49:03+00:00",
+ "updated": "2026-12-23T08:11:08+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -60,10 +60,10 @@
   {
    "name": "David Mutaf",
    "team_name": "Anadolu Efes Istanbul",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
-   "note": "DNP in Rounds 1-18 (coach's decision). DNP in the domesti league (12.20)",
+   "note": "DNP in Rounds 1-18 (coach's decision). DNP in the domestic league (12.20)",
    "team": "IST",
    "player_id": "008176",
    "source": "basketnews"
@@ -71,8 +71,8 @@
   {
    "name": "Ercan Osmani",
    "team_name": "Anadolu Efes Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 19",
    "note": "DNP in Rounds 15-18 (undisclosed). DNP in the domestic league (12.20)",
    "team": "IST",
@@ -1108,7 +1108,7 @@
    "label": "Expected",
    "status": "probable",
    "until": "Round 19",
-   "note": "Missed Sunday's ACB League game due to left ankle sprain. Resumed full team training on Tuesday (12.22)",
+   "note": "Missed Sunday's ACB League game due to left ankle sprain. Resumed full team training and traveled to Kaunas (12.22)",
    "team": "PAM",
    "player_id": "012608",
    "source": "basketnews"

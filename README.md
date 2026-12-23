@@ -19,6 +19,15 @@ data/       JSON failai, kuriuos skaito programėlė (+ rules.json, prices.csv)
 
 ---
 
+### Kapitono perkėlimas vykstant turui
+
+Kai turas jau vyksta, „Komanda“ kortelėje rodoma lentelė **„Kapitono perkėlimas“** (trumpa eilutė – ir „Šis turas“ ekrane).
+Kapitoną galima perkelti tik žaidėjui, kurio rungtynės dar neprasidėjo. Jei kapitonas jau sužaidė ir surinko X taškų, perkėlimas
+apsimoka tik tada, kai naujas kapitonas surinks daugiau nei X (dabartinis kapitonas praranda ×2, naujas jį gauna). Kiekvienam dar
+nežaidusiam penketo žaidėjui rodoma likusių rungtynių prognozė, tikimybė viršyti X (pagal prognozę ir taškų svyravimą) ir vidutinis
+pokytis. Patariama perkelti, jei vidutinis pokytis ≥ +1 tšk. Prognozės likusioms turo rungtynėms (`live` laukas `players.json`)
+skaičiuojamos kiekvieno duomenų atnaujinimo metu.
+
 ## 1. Įjungimas (vieną kartą, ~5 min.)
 
 1. **Repozitorija turi būti vieša** (nemokamas GitHub Pages veikia tik su viešomis).

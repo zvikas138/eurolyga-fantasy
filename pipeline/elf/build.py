@@ -265,11 +265,34 @@ def add_projections(players: list[dict], d: dict, schedule: dict) -> dict:
         big = sorted([x for x in nb if x[1] >= 0.5], key=lambda x: -x[1])[:2]
         for src, v in big:
             p["why"].insert(0, f"Komandos draugas {short(names.get(src, src))} nežais/abejotinas: +{v:.1f} tšk.")
+    add_live_projections(players, d, schedule, ctx)
     return {"next_round": nxt, "rounds": rounds,
             "injury_factor": PARAMS["injury_factor"],
             "absence": {"alpha": PARAMS["absence_alpha"], "same_pos_w": PARAMS["absence_same_pos_w"],
                         "prob": PARAMS["absence_prob"]},
             "params": {k: v for k, v in PARAMS.items() if not isinstance(v, (dict, tuple))}}
+
+
+def add_live_projections(players: list[dict], d: dict, schedule: dict, ctx: Context) -> None:
+    """Vykstantis turas: prognozė dar nesužaistoms rungtynėms (kapitono perkėlimo patarimui)."""
+    live = schedule.get("live_round")
+    if not live:
+        return
+    left = {g["code"] for g in d["games"] if g["round"] == live and not g["played"]}
+    fx = {t: [f for f in lst if f["code"] in left] for t, lst in fixtures_by_team(d["games"], live).items()}
+    fx = {t: v for t, v in fx.items() if v}
+    for p in players:
+        if p["team"] not in fx:
+            continue
+        if p["pos"] == ["HC"]:
+            pr = ctx.project_coach(p["team"], live, fx, d["rules"])
+            f = 1.0
+        else:
+            pr = ctx.project(p["id"], p["team"], live, "healthy", fx)
+            f = PARAMS["injury_factor"].get((p.get("injury") or {}).get("status", "healthy"), 1.0)
+        g = pr["games"][0] if pr["games"] else None
+        p["live"] = {"round": live, "proj": round(pr["proj"] * f, 1), "std": round(pr.get("std", 6.0) or 6.0, 1),
+                     "utc": g["utc"] if g else None, "opp": g["opp"] if g else None, "home": g["home"] if g else None}
 
 
 def build_matchups(ctx: Context, players: list[dict]) -> dict:

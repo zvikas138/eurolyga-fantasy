@@ -25,6 +25,8 @@ export interface Player {
   proj: number;
   proj_fit: Record<string, number>;
   proj_h?: Record<string, number>;
+  /** Vykstantis turas: prognozė dar nesužaistoms rungtynėms. */
+  live?: { round: number; proj: number; std: number; utc: string | null; opp: string | null; home: boolean | null };
   rot?: number;
   std: number;
   next: NextGame[];
