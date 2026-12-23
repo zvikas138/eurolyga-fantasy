@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AppData } from "../../data";
 import { FORM_ICON, gameVerdict } from "../../lib/advanced";
 import { fmtDateTime, shortName } from "../../lib/fmt";
-import { POLL_MS, useLive, type LiveHeader, type LivePlayer } from "../../lib/live";
+import { POLL_MS, useLive, type LiveBox, type LiveHeader, type LivePlayer } from "../../lib/live";
 import { useUser } from "../../store";
 import type { AdvPlayer, Advanced, Round } from "../../types";
 
@@ -59,7 +59,7 @@ export function LiveView({ data, adv, openPlayer }: { data: AppData; adv: Advanc
               <span className="lstate small">{status(h, g.played, g.utc, g.pred?.p_home)}</span>
               <span className="muted">{isOpen ? "▴" : "▾"}</span>
             </button>
-            {isOpen && <GameBox players={boxes[g.code]} head={h} home={g.home} away={g.away} byId={byId}
+            {isOpen && <GameBox box={boxes[g.code]} head={h} home={g.home} away={g.away} byId={byId}
               mine={mine} openPlayer={(id) => data.byId.has(id) && openPlayer(id)} />}
           </div>
         );
@@ -75,46 +75,78 @@ function status(h: LiveHeader | undefined, played: boolean, utc: string, pHome?:
   return `${fmtDateTime(utc)}${fav}`;
 }
 
-function GameBox({ players, head, home, away, byId, mine, openPlayer }: {
-  players?: LivePlayer[]; head?: LiveHeader; home: string; away: string; byId: Map<string, AdvPlayer>;
+const pct = (m: number, a: number) => (a ? `${Math.round((100 * m) / a)}%` : "");
+const shot = (m: number, a: number) => <>{m}/{a}<small className="muted"> {pct(m, a)}</small></>;
+
+function Line({ p, v, cls, onClick, live, avg }: { p: LivePlayer; v?: string; cls?: string; onClick?: () => void; live?: boolean;
+  avg?: number | null }) {
+  const fgm = p.fgm2 + p.fgm3, fga = p.fga2 + p.fga3;
+  return (
+    <tr className={cls} onClick={onClick}>
+      <td className="stick">{p.no && <small className="muted">{p.no} </small>}{live && p.playing ? "● " : ""}{p.id ? shortName(p.name) : <b>{p.name}</b>}
+        {p.starter && p.id ? <small className="muted">*</small> : null} {v}</td>
+      <td>{p.min ? `${Math.floor(p.min)}:${String(Math.round((p.min % 1) * 60)).padStart(2, "0")}` : p.id ? "DNP" : ""}</td>
+      <td><b>{p.pts}</b></td>
+      <td>{shot(fgm, fga)}</td><td>{shot(p.fgm2, p.fga2)}</td><td>{shot(p.fgm3, p.fga3)}</td><td>{shot(p.ftm, p.fta)}</td>
+      <td>{p.oreb}</td><td>{p.dreb}</td><td>{p.reb}</td><td>{p.ast}</td><td>{p.stl}</td><td>{p.tov}</td>
+      <td>{p.blk}</td><td>{p.blka}</td><td>{p.pf}</td><td>{p.fd}</td>
+      <td className={p.pm > 0 ? "good" : p.pm < 0 ? "bad" : ""}>{p.id ? (p.pm > 0 ? `+${p.pm}` : p.pm) : ""}</td>
+      <td><b>{p.pir}</b></td>
+      <td className="muted">{avg != null ? avg.toFixed(1) : ""}</td>
+    </tr>
+  );
+}
+
+function GameBox({ box, head, home, away, byId, mine, openPlayer }: {
+  box?: LiveBox; head?: LiveHeader; home: string; away: string; byId: Map<string, AdvPlayer>;
   mine: Set<string>; openPlayer: (id: string) => void;
 }) {
-  if (!players) return <div className="muted small pad">Kraunama…</div>;
-  if (!players.length) return <div className="muted small pad">Statistikos dar nėra – rungtynės neprasidėjo.</div>;
+  if (!box) return <div className="muted small pad">Kraunama…</div>;
+  if (!box.players.length) return <div className="muted small pad">Statistikos dar nėra – rungtynės neprasidėjo.</div>;
+  const live = !!head?.live;
   return (
     <div className="pad">
       {head && head.quarters.length > 0 && (
-        <div className="muted small">Kėliniai: {head.quarters.map((q) => `${q[0]}:${q[1]}`).join(", ")}</div>
+        <table className="tbl small-tbl q-tbl">
+          <thead><tr><th></th>{head.quarters.map((_, i) => <th key={i}>{i < 4 ? `${i + 1} k.` : `PRL${i - 3}`}</th>)}<th>Iš viso</th></tr></thead>
+          <tbody>
+            <tr><td><b>{home}</b></td>{head.quarters.map((q, i) => <td key={i}>{q[0]}</td>)}<td><b>{head.home}</b></td></tr>
+            <tr><td><b>{away}</b></td>{head.quarters.map((q, i) => <td key={i}>{q[1]}</td>)}<td><b>{head.away}</b></td></tr>
+          </tbody>
+        </table>
       )}
       {[home, away].map((t) => {
-        const ps = players.filter((p) => p.team === t && p.min > 0).sort((a, b) => b.pir - a.pir);
+        const ps = box.players.filter((p) => p.team === t)
+          .sort((a, b) => Number(b.min > 0) - Number(a.min > 0) || Number(b.starter) - Number(a.starter) || b.pir - a.pir);
+        const tot = box.totals[t];
         return (
           <div key={t}>
             <h3>{t}</h3>
             <div className="adv-wrap">
               <table className="adv live-box">
-                <thead><tr><th className="stick">Žaidėjas</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>2P</th><th>3P</th><th>FT</th><th>PIR</th><th title="PIR prieš sezono vidurkį (pagal minutes)">Vid.</th></tr></thead>
+                <thead><tr>
+                  <th className="stick">Žaidėjas</th><th>MIN</th><th>PTS</th><th title="Visi metimai iš žaidimo">FG</th><th>2P</th><th>3P</th>
+                  <th>FT</th><th title="Atkovoti puolime">OR</th><th title="Atkovoti gynyboje">DR</th><th title="Visi atkovoti">REB</th>
+                  <th>AST</th><th>STL</th><th>TOV</th><th title="Blokuoti metimai">BLK</th><th title="Gauti blokai">BLKA</th>
+                  <th title="Pražangos">PF</th><th title="Išprovokuotos pražangos">FD</th><th>+/-</th><th>PIR</th>
+                  <th title="Sezono PIR vidurkis">Vid.</th>
+                </tr></thead>
                 <tbody>
                   {ps.map((p) => {
                     const a = byId.get(p.id);
-                    const v = gameVerdict(p.pir, p.min, a?.pir, a?.min);
-                    return (
-                      <tr key={p.id} className={`${mine.has(p.id) ? "mine" : ""} ${v}`} onClick={() => openPlayer(p.id)}>
-                        <td className="stick">{p.playing && head?.live ? "● " : ""}{shortName(p.name)} {FORM_ICON[v]}</td>
-                        <td>{p.min.toFixed(0)}</td><td>{p.pts}</td><td>{p.reb}</td><td>{p.ast}</td>
-                        <td>{p.fgm2}/{p.fga2}</td><td>{p.fgm3}/{p.fga3}</td><td>{p.ftm}/{p.fta}</td>
-                        <td><b>{p.pir}</b></td><td className="muted">{a?.pir != null ? a.pir.toFixed(1) : "—"}</td>
-                      </tr>
-                    );
+                    const v = p.min > 0 ? gameVerdict(p.pir, p.min, a?.pir, a?.min) : "steady";
+                    return <Line key={p.id} p={p} v={FORM_ICON[v]} live={live} avg={a?.pir}
+                      cls={`${mine.has(p.id) ? "mine" : ""} ${v} ${p.min > 0 ? "" : "dnp"}`} onClick={() => openPlayer(p.id)} />;
                   })}
+                  {tot && <Line p={tot} cls="tot" />}
                 </tbody>
               </table>
             </div>
           </div>
         );
       })}
-      <div className="muted small">🔥 – žaidžia gerokai geriau nei įprastai (PIR ≥ 6 virš vidurkio, perskaičiuoto pagal minutes), 🧊 – gerokai prasčiau.
-        ● – šiuo metu aikštėje. Jūsų žaidėjai paryškinti.</div>
+      <div className="muted small">* – pradėjo rungtynes, ● – šiuo metu aikštėje, DNP – nežaidė. 🔥 – žaidžia gerokai geriau nei įprastai
+        (PIR ≥ 6 virš sezono vidurkio, perskaičiuoto pagal minutes), 🧊 – gerokai prasčiau. Jūsų žaidėjai paryškinti.</div>
     </div>
   );
 }

@@ -14,7 +14,9 @@ export interface LivePlayer {
   id: string; name: string; team: string; no: string; starter: boolean; playing: boolean; min: number;
   pts: number; reb: number; ast: number; stl: number; blk: number; tov: number; pir: number;
   fgm2: number; fga2: number; fgm3: number; fga3: number; ftm: number; fta: number; pf: number; pm: number;
+  oreb: number; dreb: number; blka: number; fd: number;
 }
+export interface LiveBox { players: LivePlayer[]; totals: Record<string, LivePlayer> }
 
 const n = (v: unknown) => (typeof v === "number" ? v : Number(String(v ?? "").trim()) || 0);
 const mins = (v: unknown) => {
@@ -45,21 +47,33 @@ export function parseHeader(h: any): LiveHeader | null {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function parseBox(b: any): LivePlayer[] {
-  const out: LivePlayer[] = [];
+function row(p: any, id: string, name: string, team: string): LivePlayer {
+  return {
+    id, name, team, no: String(p.Dorsal ?? ""), starter: !!p.IsStarter, playing: !!p.IsPlaying, min: mins(p.Minutes),
+    pts: n(p.Points), reb: n(p.TotalRebounds), ast: n(p.Assistances), stl: n(p.Steals), blk: n(p.BlocksFavour),
+    tov: n(p.Turnovers), pir: n(p.Valuation), fgm2: n(p.FieldGoalsMade2), fga2: n(p.FieldGoalsAttempted2),
+    fgm3: n(p.FieldGoalsMade3), fga3: n(p.FieldGoalsAttempted3), ftm: n(p.FreeThrowsMade),
+    fta: n(p.FreeThrowsAttempted), pf: n(p.FoulsCommited), pm: n(p.Plusminus),
+    oreb: n(p.OffensiveRebounds), dreb: n(p.DefensiveRebounds), blka: n(p.BlocksAgainst), fd: n(p.FoulsReceived),
+  };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function parseBoxFull(b: any): LiveBox {
+  const players: LivePlayer[] = [];
+  const totals: Record<string, LivePlayer> = {};
   for (const t of b?.Stats ?? []) {
-    for (const p of t.PlayersStats ?? []) {
-      out.push({
-        id: String(p.Player_ID ?? "").trim().replace(/^P/, ""), name: p.Player, team: String(p.Team ?? "").trim(),
-        no: String(p.Dorsal ?? ""), starter: !!p.IsStarter, playing: !!p.IsPlaying, min: mins(p.Minutes),
-        pts: n(p.Points), reb: n(p.TotalRebounds), ast: n(p.Assistances), stl: n(p.Steals), blk: n(p.BlocksFavour),
-        tov: n(p.Turnovers), pir: n(p.Valuation), fgm2: n(p.FieldGoalsMade2), fga2: n(p.FieldGoalsAttempted2),
-        fgm3: n(p.FieldGoalsMade3), fga3: n(p.FieldGoalsAttempted3), ftm: n(p.FreeThrowsMade),
-        fta: n(p.FreeThrowsAttempted), pf: n(p.FoulsCommited), pm: n(p.Plusminus),
-      });
-    }
+    const ps = t.PlayersStats ?? [];
+    const team = String(ps[0]?.Team ?? "").trim();
+    for (const p of ps) players.push(row(p, String(p.Player_ID ?? "").trim().replace(/^P/, ""), p.Player, String(p.Team ?? "").trim()));
+    if (team && t.totr) totals[team] = row(t.totr, "", "Iš viso", team);
   }
-  return out;
+  return { players, totals };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function parseBox(b: any): LivePlayer[] {
+  return parseBoxFull(b).players;
 }
 
 async function getJson(path: string, params: Record<string, string | number>) {
@@ -71,7 +85,7 @@ async function getJson(path: string, params: Record<string, string | number>) {
 }
 
 export const fetchHeader = async (season: string, code: number) => parseHeader(await getJson("Header", { gamecode: code, seasoncode: season }));
-export const fetchBox = async (season: string, code: number) => parseBox(await getJson("Boxscore", { gamecode: code, seasoncode: season }));
+export const fetchBox = async (season: string, code: number) => parseBoxFull(await getJson("Boxscore", { gamecode: code, seasoncode: season }));
 
 /** Kurias rungtynes verta tikrinti: prasidėjusios (pagal laiką) ir dar nebaigtos. */
 export function shouldPoll(utc: string, final: boolean, now: number): boolean {
@@ -92,7 +106,7 @@ function useVisible(): boolean {
 /** Gyvi rezultatai: kas 30 s atnaujina vykstančių rungtynių rezultatą (ir išskleistų – žaidėjų statistiką). */
 export function useLive(season: string, games: { code: number; utc: string; played: boolean }[], open: number | null) {
   const [heads, setHeads] = useState<Record<number, LiveHeader>>({});
-  const [boxes, setBoxes] = useState<Record<number, LivePlayer[]>>({});
+  const [boxes, setBoxes] = useState<Record<number, LiveBox>>({});
   const [last, setLast] = useState<number | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [tick, setTick] = useState(0);

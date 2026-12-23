@@ -25,7 +25,8 @@ Naujas meniu punktas **„Statistika“** turi keturias dalis:
 
 - **Gyvai** – turo rungtynės. Vykstančių rungtynių rezultatas, kėlinys ir laikas atnaujinami **kas 30 s** tiesiai iš
   oficialaus Eurolygos „live“ API (užklausos siunčiamos tik kol ekranas atidarytas ir programėlė matoma; fone – sustoja).
-  Paspaudus rungtynes – žaidėjų statistika (MIN, PTS, REB, AST, metimai, PIR) ir įvertinimas **🔥 užsidegęs / 🧊 atšalęs
+  Paspaudus rungtynes – rezultatas kėliniais ir pilnas protokolas: MIN, PTS, FG, 2P, 3P, FT (su %), OR, DR, REB, AST, STL,
+  TOV, BLK, BLKA, PF, FD, +/-, PIR, sezono PIR vidurkis, komandų sumos ir nežaidę (DNP), bei įvertinimas **🔥 užsidegęs / 🧊 atšalęs
   šiose rungtynėse** – PIR lyginamas su žaidėjo sezono vidurkiu, perskaičiuotu pagal sužaistas minutes (±6 PIR).
   ● – žaidėjas šiuo metu aikštėje, jūsų žaidėjai paryškinti.
 - **Komandos** – puolimo ir gynybos rodikliai (ORtg, DRtg, NET, valdymai, TS%, eFG%, 3P%, 2P%, FT%, 3PA dalis, AST%, TOV%,

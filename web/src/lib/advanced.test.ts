@@ -28,3 +28,14 @@ describe("live", () => {
     expect(shouldPoll("2026-12-23T18:00:00Z", true, t + 60_000)).toBe(false);
   });
 });
+
+import { parseBoxFull } from "./live";
+describe("parseBoxFull", () => {
+  it("žaidėjai ir komandų sumos", () => {
+    const b = parseBoxFull({ Stats: [{ PlayersStats: [{ Player_ID: "P007975   ", Team: "PAN", Player: "X", Minutes: "28:04", Points: 16,
+      OffensiveRebounds: 1, DefensiveRebounds: 2, TotalRebounds: 3, FoulsReceived: 7, BlocksAgainst: 1, Plusminus: -2 }],
+      totr: { Minutes: "200:00", Points: 91, TotalRebounds: 25 } }] });
+    expect(b.players[0]).toMatchObject({ id: "007975", team: "PAN", min: 28.1, pts: 16, oreb: 1, dreb: 2, fd: 7, blka: 1, pm: -2 });
+    expect(b.totals.PAN.pts).toBe(91);
+  });
+});

@@ -218,7 +218,9 @@ details summary { cursor: pointer; padding: 8px 0; color: var(--accent); }
 .pad { padding: 8px 0; }
 .adv-filters { margin: 8px 0 4px; }
 .adv-filters .input { flex: 1 1 140px; min-width: 0; }
-.adv-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px -14px 0; padding: 0 14px; }
+.adv-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px -14px 0; padding: 0; }
+table.adv .stick { padding-left: 14px !important; }
+table.adv tr > :last-child { padding-right: 14px; }
 table.adv { border-collapse: separate; border-spacing: 0; font-size: 0.8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.adv th, table.adv td { padding: 6px 7px; text-align: right; border-bottom: 1px solid var(--line); }
 table.adv th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--panel); }
@@ -249,3 +251,8 @@ table.live-box tr.cold td:first-child { color: #79c0ff; }
 .big-num { font-size: 1.8rem; font-weight: 700; }
 .warn-text { color: #e3b341; }
 .live-head > span:last-child { justify-self: end; }
+
+table.live-box tr.tot td { border-top: 2px solid var(--line); font-weight: 600; }
+table.live-box tr.dnp td { color: var(--muted); }
+table.live-box td small.muted { font-size: 0.65rem; }
+.q-tbl td, .q-tbl th { text-align: center; }
