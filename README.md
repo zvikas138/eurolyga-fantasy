@@ -29,6 +29,10 @@ Naujas meniu punktas **„Statistika“** turi keturias dalis:
   TOV, BLK, BLKA, PF, FD, +/-, PIR, sezono PIR vidurkis, komandų sumos ir nežaidę (DNP), bei įvertinimas **🔥 užsidegęs / 🧊 atšalęs
   šiose rungtynėse** – PIR lyginamas su žaidėjo sezono vidurkiu, perskaičiuotu pagal sužaistas minutes (±6 PIR).
   ● – žaidėjas šiuo metu aikštėje, jūsų žaidėjai paryškinti.
+  **Gyva pergalės tikimybė:** prie kiekvienų rungtynių – juosta „ZAL 22% · 78% PAM“. Prieš rungtynes rodoma modelio prognozė,
+  vykstant – skaičiuojama iš rezultato, likusio laiko ir prognozuoto skirtumo: galutinis skirtumas ~ N(dabartinis skirtumas +
+  prognozuotas skirtumas · likusio laiko dalis, 12,5 · √likusio laiko dalis). Išskleidus rungtynes – grafikas, kaip tikimybė
+  keitėsi per visas rungtynes (iš rungtynių eigos).
 - **Komandos** – puolimo ir gynybos rodikliai (ORtg, DRtg, NET, valdymai, TS%, eFG%, 3P%, 2P%, FT%, 3PA dalis, AST%, TOV%,
   ORB%, DRB%, varžovų taiklumas ir kt.) su vieta lygoje; visos / namie / svečiuose / paskutinės 5 rungtynės.
 - **Žaidėjai** – puolimo (USG%, TS%, AST%, TOV%, AST/TO, ORB% …), gynybos (DRB%, STL%, BLK%, +/-) ir **formos** lentelės.

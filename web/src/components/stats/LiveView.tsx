@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AppData } from "../../data";
 import { FORM_ICON, gameVerdict } from "../../lib/advanced";
 import { fmtDateTime, shortName } from "../../lib/fmt";
-import { POLL_MS, useLive, type LiveBox, type LiveHeader, type LivePlayer } from "../../lib/live";
+import { POLL_MS, liveWinProb, useLive, type LiveBox, type LiveHeader, type LivePlayer } from "../../lib/live";
 import { useUser } from "../../store";
 import type { AdvPlayer, Advanced, Round } from "../../types";
 
@@ -24,7 +24,7 @@ export function LiveView({ data, adv, openPlayer }: { data: AppData; adv: Advanc
   useEffect(() => { const id = setInterval(() => force((x) => x + 1), 1000); return () => clearInterval(id); }, []);
   const round = rounds.find((r) => r.round === rnd) ?? rounds[0];
   const games = useMemo(() => [...round.games].sort((a, b) => a.utc.localeCompare(b.utc)), [round]);
-  const { heads, boxes, last, err, visible } = useLive(data.schedule.season, games, open);
+  const { heads, boxes, last, err, visible, trail } = useLive(data.schedule.season, games, open);
   const byId = useMemo(() => new Map((adv?.players ?? []).map((p) => [p.id, p])), [adv]);
   const idx = rounds.findIndex((r) => r.round === rnd);
   const anyLive = games.some((g) => heads[g.code]?.live);
@@ -59,6 +59,10 @@ export function LiveView({ data, adv, openPlayer }: { data: AppData; adv: Advanc
               <span className="lstate small">{status(h, g.played, g.utc, g.pred?.p_home)}</span>
               <span className="muted">{isOpen ? "▴" : "▾"}</span>
             </button>
+            <WinBar home={g.home} away={g.away} p={winP(h, g)} live={!!h?.live} final={!!final} />
+            {isOpen && (trail[g.code]?.length ?? 0) > 1 && (
+              <Spark pts={trail[g.code].map((x) => ({ t: x.t, p: liveWinProb(x.h, x.a, x.t, g.pred?.margin ?? 0) }))} home={g.home} away={g.away} />
+            )}
             {isOpen && <GameBox box={boxes[g.code]} head={h} home={g.home} away={g.away} byId={byId}
               mine={mine} openPlayer={(id) => data.byId.has(id) && openPlayer(id)} />}
           </div>
@@ -68,8 +72,54 @@ export function LiveView({ data, adv, openPlayer }: { data: AppData; adv: Advanc
   );
 }
 
+type G = Round["games"][number];
+function winP(h: LiveHeader | undefined, g: G): number | null {
+  const pre = g.pred?.margin ?? 0;
+  if (h?.started && (h.live || h.final)) return liveWinProb(h.home, h.away, h.final ? 99 : h.elapsed, pre);
+  if (g.played && g.home_score != null && g.away_score != null) return g.home_score > g.away_score ? 1 : 0;
+  return g.pred?.p_home ?? null;
+}
+
+function WinBar({ home, away, p, live, final }: { home: string; away: string; p: number | null; live: boolean; final: boolean }) {
+  if (p == null || final) return null;
+  const ph = Math.round(p * 100);
+  return (
+    <div className="winbar" title={live ? "Gyva pergalės tikimybė" : "Prognozė prieš rungtynes"}>
+      <span className={ph >= 50 ? "lead" : ""}>{home} {ph}%</span>
+      <div className="wb"><div className="wh" style={{ width: `${ph}%` }} /></div>
+      <span className={ph < 50 ? "lead" : ""}>{100 - ph}% {away}</span>
+      <small className="muted">{live ? "gyvai" : "prieš rungt."}</small>
+    </div>
+  );
+}
+
+function Spark({ pts, home, away }: { pts: { t: number; p: number }[]; home: string; away: string }) {
+  const W = 300, H = 60;
+  const end = Math.max(40, ...pts.map((q) => q.t));
+  const x = (t: number) => (Math.min(t, end) / end) * W;
+  const y = (p: number) => H - p * H;
+  const d = pts.map((q, i) => `${i ? "L" : "M"}${x(q.t).toFixed(1)},${y(q.p).toFixed(1)}`).join(" ");
+  return (
+    <div className="spark">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+        <line x1="0" x2={W} y1={H / 2} y2={H / 2} className="mid" />
+        {[10, 20, 30, 40].map((m) => <line key={m} x1={x(m)} x2={x(m)} y1="0" y2={H} className="q" />)}
+        <path d={d} />
+      </svg>
+      <div className="row between muted small"><span>↑ {home}</span><span>pergalės tikimybė rungtynių eigoje</span><span>↓ {away}</span></div>
+    </div>
+  );
+}
+
 function status(h: LiveHeader | undefined, played: boolean, utc: string, pHome?: number): string {
-  if (h?.live) return h.quarter ? `${h.quarter}${/^\d+$/.test(h.quarter) ? " k." : ""} · ${h.clock}` : "Vyksta";
+  if (h?.live) {
+    if (h.quarter) return `${h.quarter}${/^\d+$/.test(h.quarter) ? " k." : ""} · ${h.clock}`;
+    const e = Math.round(h.elapsed);
+    if (e === 20) return "Didžioji pertrauka";
+    if (e === 10 || e === 30) return `Pertrauka po ${e / 10} k.`;
+    if (e >= 40) return "Prieš pratęsimą";
+    return e > 0 ? "Vyksta" : "Netrukus prasidės";
+  }
   if (played || h?.final) return "Baigta";
   const fav = pHome != null ? ` · ${Math.round(Math.max(pHome, 1 - pHome) * 100)}% ${pHome >= 0.5 ? "šeim." : "svečiai"}` : "";
   return `${fmtDateTime(utc)}${fav}`;

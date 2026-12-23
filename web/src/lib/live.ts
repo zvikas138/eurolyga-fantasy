@@ -8,6 +8,7 @@ export interface LiveHeader {
   live: boolean; final: boolean; started: boolean;
   home: number; away: number; quarter: string; clock: string; gameTime: string;
   quarters: [number, number][];
+  elapsed: number; // sužaistos minutės (iš GameTime)
 }
 
 export interface LivePlayer {
@@ -38,12 +39,16 @@ export function parseHeader(h: any): LiveHeader | null {
   for (let q = 1; q <= 8; q++) {
     const a = h[`ScoreQuarter${q}A`], b = h[`ScoreQuarter${q}B`];
     if (a == null || b == null || (n(a) === 0 && n(b) === 0 && q > 4)) break;
+    // dar nežaistas kėlinys (šaltinyje 0) – sustojame
+    if (n(a) < prevA || n(b) < prevB) break;
     // šaltinyje kėliniai kaupiami (26, 50, 71, …) – paverčiame kiekvieno kėlinio taškais
     quarters.push([n(a) - prevA, n(b) - prevB]);
     prevA = n(a); prevB = n(b);
   }
+  const [gm, gs] = gameTime.includes(":") ? gameTime.split(":").map((x) => parseInt(x, 10) || 0) : [0, 0];
   return { live, final: started && !live, started, home, away, quarter: String(h.Quarter ?? "").trim(),
-           clock: String(h.RemainingPartialTime ?? "").trim(), gameTime, quarters: quarters.filter((q) => q[0] || q[1]) };
+           clock: String(h.RemainingPartialTime ?? "").trim(), gameTime, quarters: quarters.filter((q) => q[0] || q[1]),
+           elapsed: gm + gs / 60 };
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -85,6 +90,28 @@ async function getJson(path: string, params: Record<string, string | number>) {
 }
 
 export const fetchHeader = async (season: string, code: number) => parseHeader(await getJson("Header", { gamecode: code, seasoncode: season }));
+/** Rezultato eiga iš rungtynių eigos: (sužaistos minutės, šeimininkų, svečių taškai). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function pbpTrail(pbp: any): { t: number; h: number; a: number }[] {
+  const out = [{ t: 0, h: 0, a: 0 }];
+  const qs = ["FirstQuarter", "SecondQuarter", "ThirdQuarter", "ForthQuarter", "ExtraTime"];
+  let ot = 0;
+  qs.forEach((q, qi) => {
+    for (const e of pbp?.[q] ?? []) {
+      const pa = e.POINTS_A, pb = e.POINTS_B;
+      const mt = String(e.MARKERTIME ?? "").trim();
+      if (qi === 4 && String(e.PLAYTYPE ?? "").trim() === "BP") ot++;
+      if (pa == null || pb == null || !mt.includes(":")) continue;
+      const [m, sec] = mt.split(":").map((x) => parseInt(x, 10) || 0);
+      const len = qi < 4 ? 10 : 5;
+      const start = qi < 4 ? qi * 10 : 40 + 5 * Math.max(0, ot - 1);
+      out.push({ t: start + (len - (m + sec / 60)), h: Number(pa), a: Number(pb) });
+    }
+  });
+  return out;
+}
+export const fetchTrail = async (season: string, code: number) => pbpTrail(await getJson("PlayByPlay", { gamecode: code, seasoncode: season }));
+
 export const fetchBox = async (season: string, code: number) => parseBoxFull(await getJson("Boxscore", { gamecode: code, seasoncode: season }));
 
 /** Kurias rungtynes verta tikrinti: prasidėjusios (pagal laiką) ir dar nebaigtos. */
@@ -108,6 +135,7 @@ export function useLive(season: string, games: { code: number; utc: string; play
   const [heads, setHeads] = useState<Record<number, LiveHeader>>({});
   const [boxes, setBoxes] = useState<Record<number, LiveBox>>({});
   const [last, setLast] = useState<number | null>(null);
+  const [trail, setTrail] = useState<Record<number, { t: number; h: number; a: number }[]>>({});
   const [err, setErr] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   const visible = useVisible();
@@ -133,12 +161,16 @@ export function useLive(season: string, games: { code: number; utc: string; play
           for (const [c, v] of res) if (v) nh[c] = v;
           return nh;
         });
+
         if (open != null) {
           const g = games.find((x) => x.code === open);
           const done = g?.played || hs[open]?.final;
           if (!done || !boxesRef.current[open]) {
-            const b = await fetchBox(season, open);
-            if (!stop) setBoxes((x) => ({ ...x, [open]: b }));
+            const [b, tr] = await Promise.all([fetchBox(season, open), fetchTrail(season, open).catch(() => null)]);
+            if (!stop) {
+              setBoxes((x) => ({ ...x, [open]: b }));
+              if (tr) setTrail((x) => ({ ...x, [open]: tr }));
+            }
           }
         }
         setLast(Date.now()); setErr(null);
@@ -151,5 +183,35 @@ export function useLive(season: string, games: { code: number; utc: string; play
     return () => { stop = true; clearInterval(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [season, key, open, visible]);
-  return { heads, boxes, last, err, tick, visible };
+  return { heads, boxes, last, err, tick, visible, trail };
+}
+
+/** Normaliojo skirstinio pasiskirstymo funkcija. */
+function phi(x: number): number {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(x * x) / 2);
+  return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+}
+
+/** Likęs laikas minutėmis (40 min + pratęsimai po 5). */
+export function minutesLeft(elapsed: number, tied: boolean): number {
+  if (elapsed < 40) return 40 - elapsed;
+  const ot = Math.ceil((elapsed - 40) / 5 - 1e-9);
+  const end = 40 + 5 * Math.max(ot, 0);
+  const left = end - elapsed;
+  return left > 1e-6 ? left : tied ? 5 : 0;
+}
+
+/**
+ * Gyva šeimininkų pergalės tikimybė. Galutinis skirtumas ~ N(dabartinis skirtumas + prognozuotas skirtumas · likusi dalis,
+ * σ · √likusi dalis), σ = 12.5 tšk. (kaip prieš rungtynes skaičiuojančiame modelyje).
+ */
+export function liveWinProb(home: number, away: number, elapsed: number, preMargin: number, sd = 12.5): number {
+  const diff = home - away;
+  const left = minutesLeft(elapsed, diff === 0);
+  if (left <= 0) return diff > 0 ? 1 : diff < 0 ? 0 : 0.5;
+  const frac = Math.min(1, left / 40);
+  const mu = diff + preMargin * frac;
+  const sigma = sd * Math.sqrt(frac);
+  return Math.min(0.999, Math.max(0.001, phi(mu / sigma)));
 }
