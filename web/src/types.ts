@@ -156,6 +156,7 @@ export interface AdvPlayer {
   efg_pct: number | null; fg3_rate: number | null; usg_pct: number | null; ast_pct: number | null; tov_pct: number | null;
   ast_tov: number | null; orb_pct: number | null; drb_pct: number | null; stl_pct: number | null; blk_pct: number | null;
   pir_per40: number | null; pm: number | null; form: PlayerForm | null; price?: number | null; fpos?: string[];
+  onoff?: OnOff;
   log: { r: number; opp: string; h: boolean; w: boolean; min: number; pts: number; pir: number; reb: number; ast: number }[];
 }
 export interface VerifyMetric { key: string; label: string; n: number; ok: number; mae: number }
@@ -163,7 +164,15 @@ export interface VerifyIssue { kind: "team" | "player"; who: string; id?: string
 export interface StatsVerify {
   bn_games?: number; our_games?: number; in_sync?: boolean; teams?: VerifyMetric[]; players?: VerifyMetric[];
   players_compared?: number; players_gp_diff?: number; teams_gp_diff?: string[]; unmatched?: string[];
+  onoff?: VerifyMetric[];
   checks?: number; ok?: number; agree_pct?: number | null; issues?: VerifyIssue[]; checked_at?: string;
   error?: string; error_at?: string;
+}
+/** Kaip komandai sekasi, kai žaidėjas aikštėje (on) ir skirtumas nuo to, kai jis ant suolo (diff). */
+export interface OnOff {
+  gp: number; min: number; ortg: number | null; ortg_diff: number | null; drtg: number | null; drtg_diff: number | null;
+  nrtg: number | null; nrtg_diff: number | null; poss: number; poss_pct: number | null; pts: number; pts_a: number; pm: number;
+  reb_pct: number | null; reb_diff: number | null; orb_pct: number | null; drb_pct: number | null; ts_pct: number | null;
+  opp_ts_pct: number | null; tov_pct: number | null; opp_tov_pct: number | null; fg3_pct: number | null; opp_fg3_pct: number | null;
 }
 export interface Advanced { updated: string; games: number; teams: Record<string, AdvTeam>; players: AdvPlayer[]; verify: StatsVerify }

@@ -3,11 +3,11 @@ import type { AppData } from "../../data";
 import { shortName } from "../../lib/fmt";
 import { FORM_ICON, FORM_LT } from "../../lib/advanced";
 import { useUser } from "../../store";
-import type { AdvPlayer, Advanced } from "../../types";
+import type { AdvPlayer, Advanced, OnOff } from "../../types";
 import { Segmented } from "../ui";
 import { SortTable, f1, f2, type Col } from "./SortTable";
 
-type Mode = "off" | "def" | "form";
+type Mode = "off" | "def" | "onoff" | "form";
 const c = (key: keyof AdvPlayer, label: string, title: string, low = false, fmt = f1): Col<AdvPlayer> => ({
   key, label, title, low, fmt, get: (r) => r[key] as number | null,
 });
@@ -25,6 +25,34 @@ const DEF: Col<AdvPlayer>[] = [GM, MIN, c("dreb", "DREB", "Atkovoti gynyboje"), 
   c("reb", "REB", "Visi atkovoti"), c("stl", "STL", "Perimti"), c("stl_pct", "STL%", "Perimti per 100 varžovų valdymų"),
   c("blk", "BLK", "Blokai"), c("blk_pct", "BLK%", "Blokai per 100 varžovų valdymų"), c("pf", "PF", "Pražangos", true),
   c("pm", "+/-", "Rezultato pokytis jam esant aikštėje")];
+
+const mmss = (m: number) => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, "0")}`;
+const sg = (v: number, d = 1) => `${v > 0 ? "+" : ""}${v.toFixed(d)}`;
+const oc = (key: keyof OnOff, label: string, title: string, opt: { low?: boolean; diff?: boolean; fmt?: (v: number) => string; good?: "pos" | "neg" } = {}): Col<AdvPlayer> => ({
+  key: `on_${key}`, label, title, low: opt.low, get: (r) => (r.onoff?.[key] as number | null | undefined) ?? null,
+  fmt: opt.fmt ?? f1,
+  render: opt.good ? (r) => {
+    const v = r.onoff?.[key] as number | null | undefined;
+    if (v == null) return <span className="muted">—</span>;
+    const good = opt.good === "pos" ? v > 0 : v < 0;
+    return <span className={Math.abs(v) < 0.05 ? "" : good ? "good" : "bad"}>{(opt.fmt ?? ((x: number) => sg(x)))(v)}</span>;
+  } : undefined,
+});
+const POS: Col<AdvPlayer> = { key: "fpos", label: "Poz", title: "Pozicija (fantasy)", get: (r) => (r.fpos ?? []).join(", ") || null };
+const ONOFF: Col<AdvPlayer>[] = [POS, GM, { key: "on_min", label: "MIN", title: "Minutės per rungtynes", get: (r) => r.onoff?.min ?? null, fmt: mmss },
+  oc("ortg", "ORTG", "Komandos puolimo reitingas, kai žaidėjas aikštėje (taškai / 100 valdymų)"),
+  oc("ortg_diff", "ORTG (DIFF)", "ORTG aikštėje − ORTG, kai ant suolo", { good: "pos" }),
+  oc("drtg", "DRTG", "Komandos gynybos reitingas, kai žaidėjas aikštėje (praleista / 100 valdymų)", { low: true }),
+  oc("drtg_diff", "DRTG (DIFF)", "DRTG aikštėje − DRTG, kai ant suolo (minusas – gerai)", { low: true, good: "neg" }),
+  oc("nrtg", "NRTG", "ORTG − DRTG, kai žaidėjas aikštėje", { good: "pos", fmt: (v) => v.toFixed(1) }),
+  oc("nrtg_diff", "NRTG (DIFF)", "NRTG aikštėje − NRTG, kai ant suolo", { good: "pos" }),
+  oc("poss", "POSS", "Komandos valdymai, kai žaidėjas aikštėje (sezono suma)", { fmt: (v) => String(v) }),
+  oc("poss_pct", "POSS%", "Kiek komandos valdymų žaidėjas sužaidė", { fmt: (v) => `${v.toFixed(0)}%` }),
+  oc("pts", "PTS", "Komandos taškai, kai žaidėjas aikštėje (suma)", { fmt: (v) => String(v) }),
+  oc("pts_a", "PTSA", "Praleisti taškai, kai žaidėjas aikštėje (suma)", { low: true, fmt: (v) => String(v) }),
+  oc("pm", "+/-", "PTS − PTSA", { good: "pos", fmt: (v) => sg(v, 0) }),
+  oc("reb_pct", "REB%", "Komandos atkovotų dalis, kai žaidėjas aikštėje", { fmt: (v) => `${v.toFixed(1)}%` }),
+  oc("reb_diff", "REB% (DIFF)", "REB% aikštėje − kai ant suolo", { good: "pos", fmt: (v) => `${sg(v)}%` })];
 
 export function PlayersView({ adv, data, openPlayer }: { adv: Advanced; data: AppData; openPlayer: (id: string) => void }) {
   const user = useUser();
@@ -60,7 +88,7 @@ export function PlayersView({ adv, data, openPlayer }: { adv: Advanced; data: Ap
 
   return (
     <>
-      <Segmented value={mode} onChange={pick} options={[{ v: "off", label: "Puolimas" }, { v: "def", label: "Gynyba" }, { v: "form", label: "Forma 🔥🧊" }]} />
+      <Segmented value={mode} onChange={pick} options={[{ v: "off", label: "Puolimas" }, { v: "def", label: "Gynyba" }, { v: "onoff", label: "On/Off" }, { v: "form", label: "Forma 🔥🧊" }]} />
       <div className="row wrap gap8 adv-filters">
         <select className="input" value={team} onChange={(e) => pickTeam(e.target.value)}>
           <option value="">Visos komandos</option>
@@ -77,10 +105,12 @@ export function PlayersView({ adv, data, openPlayer }: { adv: Advanced; data: Ap
           <option value="cold">🧊 Atšalę ({cold})</option>
         </select>
       </div>
+      {mode === "onoff" && <div className="muted small">On/Off – kaip komandai sekasi, kai žaidėjas aikštėje, ir skirtumas (DIFF) nuo
+        to, kai jis ant suolo. Skaičiuojama iš rungtynių eigos (keitimų). Žalia – komandai geriau su juo.</div>}
       <div className="muted small">{rows.length} žaid. · 🔥 užsidegęs / 🧊 atšalęs – paskutinių 3 rungtynių PIR gerokai virš / po ankstesnio vidurkio.
         Paspauskite žaidėją – kortelė.</div>
-      <SortTable key={mode} rows={rows} cols={mode === "off" ? OFF : mode === "def" ? DEF : FORM}
-        initial={mode === "off" ? "pir" : mode === "def" ? "reb" : "form"} rowKey={(r) => r.id}
+      <SortTable key={mode} rows={rows} cols={mode === "off" ? OFF : mode === "def" ? DEF : mode === "onoff" ? ONOFF : FORM}
+        initial={mode === "off" ? "pir" : mode === "def" ? "reb" : mode === "onoff" ? "on_ortg_diff" : "form"} rowKey={(r) => r.id}
         rowClass={(r) => (mine.has(r.id) ? "mine" : "")}
         onRow={(r) => data.byId.has(r.id) && openPlayer(r.id)}
         first={{ label: "Žaidėjas", render: (r) => <span title={FORM_LT[r.form?.state ?? "steady"]}>

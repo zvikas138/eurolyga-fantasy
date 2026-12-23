@@ -184,6 +184,41 @@ def names_pos(position_name: str | None) -> list[str]:
     return prices.parse_positions(position_name or "")
 
 
+def collect_onoff(meta: Meta, logs: dict, season: str = SEASON, max_new: int = 120) -> dict:
+    """Rungtynių eiga -> On/Off sumos (podėlyje saugomos tik sumos, ne visi įvykiai)."""
+    from . import onoff
+    path = CACHE / f"onoff_{season}.json"
+    cache: dict = read_json(path, {})
+    todo = [c for c in logs if c not in cache][:max_new]
+    errors = 0
+    for code in todo:
+        try:
+            pbp = euroleague.fetch_playbyplay(season, int(code))
+            starters: dict[str, set[str]] = {}
+            for p in logs[code]["p"]:
+                if p.get("st"):
+                    starters.setdefault(p["team"], set()).add(p["id"])
+            g = onoff.game_onoff(pbp, starters)
+            # Patikra: komandų taškai turi sutapti su protokolu, kitaip rungtynių eiga nepilna.
+            tot = logs[code].get("t") or {}
+            if all(abs(g["teams"].get(t, {}).get("pts", 0) - v.get("pts", 0)) < 0.5 for t, v in tot.items()):
+                cache[code] = g
+            else:
+                log.warning("Rungtynių eiga %s nepilna – praleidžiama", code)
+        except Exception as e:  # noqa: BLE001
+            errors += 1
+            log.warning("Rungtynių eiga %s: %s", code, e)
+            if errors >= 3 or "429" in str(e):
+                break
+    if todo:
+        write_json(path, cache, compact=True)
+    if errors:
+        meta.fail("playbyplay", SourceError(f"{errors} klaidos"))
+    else:
+        meta.ok("playbyplay", games=len(cache), new=len(todo))
+    return cache
+
+
 # ---------------------------------------------------------------- injuries
 
 def collect_injuries(meta: Meta, players: list[dict], club_names: dict) -> list[dict]:
@@ -326,6 +361,7 @@ def run(fetch_prev_season: bool = True) -> dict:
     meta = Meta()
     games = collect_schedule(meta)
     logs = collect_gamelogs(meta, games)
+    onoff_games = collect_onoff(meta, logs)
     prev_games, prev_logs, prev_stints = [], {}, {}
     if fetch_prev_season:
         prev_games = collect_schedule(meta, PREV_SEASON, "schedule_prev")
@@ -356,4 +392,5 @@ def run(fetch_prev_season: bool = True) -> dict:
             "coach_rows": coach_rows(games, rules), "players": plist,
             "coaches": rosters["coaches"], "injuries": inj, "prices": price_map,
             "club_names": club_names, "coach_stints": rosters.get("coach_stints") or {},
-            "prev_coach_stints": prev_stints, "logs": logs}
+            "prev_coach_stints": prev_stints, "logs": logs,
+            "onoff": onoff_games}

@@ -93,3 +93,8 @@ def fetch_boxscore(season: str, gamecode: int) -> tuple[list[dict], dict[str, st
     """Žaidėjų eilutės iš vienų rungtynių ir trenerių vardai {komanda: vardas}."""
     rows, coaches, _ = fetch_boxscore_full(season, gamecode)
     return rows, coaches
+
+
+def fetch_playbyplay(season: str, gamecode: int) -> dict:
+    """Rungtynių eiga (įvykiai su keitimais) – On/Off statistikai."""
+    return net.get(f"{LIVE}/PlayByPlay", params={"gamecode": gamecode, "seasoncode": season}, pause=1.5)

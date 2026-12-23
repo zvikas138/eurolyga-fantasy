@@ -58,12 +58,14 @@ export function VerifyView({ adv }: { adv: Advanced }) {
         <div className="muted small">
           Kodėl ne 100%: basketnews dalį rodiklių (USG%, DRB%, AST%) skaičiuoja pagal tikrus valdymus, kai žaidėjas buvo aikštėje
           (iš rungtynių eigos), o mes – pagal žaidėjo minučių dalį. Skirtumai dažniausiai 1–3 procentiniai punktai.
-          Rodikliai, kuriems reikia rungtynių eigos (on/off, penketų reitingai, „stops“), neskaičiuojami.
+          On/Off skaičiuojamas iš rungtynių eigos (kas kada įėjo ir išėjo); nedideli skirtumai atsiranda dėl to, kaip priskiriamos
+          baudos po keitimų ir kaip skaičiuojami valdymai. Penketų reitingai ir „stops“ neskaičiuojami.
         </div>
       </Card>
       <Card title="Rodikliai">
         <Metrics title="Komandos" rows={v.teams} />
         <Metrics title="Žaidėjai" rows={v.players} />
+        <Metrics title="Žaidėjai – On/Off" rows={v.onoff} />
       </Card>
       {!!v.issues?.length && (
         <Card title={`Didžiausi neatitikimai (${v.issues.length})`}>

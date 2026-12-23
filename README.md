@@ -33,7 +33,12 @@ Naujas meniu punktas **„Statistika“** turi keturias dalis:
 - **Žaidėjai** – puolimo (USG%, TS%, AST%, TOV%, AST/TO, ORB% …), gynybos (DRB%, STL%, BLK%, +/-) ir **formos** lentelės.
   Forma: paskutinių 3 rungtynių PIR lyginamas su ankstesniu vidurkiu; 🔥 – ≥ 1,5 standartinės paklaidos ir ≥ 3 PIR virš,
   🧊 – tiek pat žemiau. Filtrai: komanda (ir „Mano komanda“), paieška, minimalus rungtynių skaičius, forma.
-- **Patikra** – kiek mūsų reikšmių sutampa su basketnews.com.
+- **Žaidėjai → On/Off** – kaip komandai sekasi, kai žaidėjas aikštėje: ORTG, DRTG, NRTG ir jų skirtumas (DIFF) nuo to,
+  kai žaidėjas ant suolo, POSS (komandos valdymai jam esant aikštėje), POSS%, PTS, PTSA, +/-, REB% ir REB% (DIFF).
+  Skaičiuojama iš rungtynių eigos (`pipeline/elf/onoff.py`): sekami keitimai, kiekvienas metimas, bauda, atkovotas kamuolys
+  ir klaida priskiriami abiem penketams aikštėje; baudos – penketui, buvusiam aikštėje pražangos metu. Podėlyje
+  (`data/cache/onoff_E2026.json`) saugomos tik kiekvienų rungtynių sumos.
+- **Patikra** – kiek mūsų reikšmių sutampa su basketnews.com (įskaitant On/Off).
 
 **Kaip skaičiuojama ir tikrinama.** Visą išplėstinę statistiką pipeline skaičiuoja pats iš oficialių rungtynių protokolų
 (`pipeline/elf/advanced.py`, formulės – faile). Po kiekvienų naujų rungtynių (darbo eiga rungtynių vakarais vyksta kas valandą
@@ -41,7 +46,7 @@ iki 23:47 UTC) rezultatas palyginamas su basketnews.com išplėstine statistika 
 tik kai atsirado naujų rungtynių arba basketnews dar nebuvo atsinaujinęs. basketnews duomenys nepublikuojami – saugoma tik
 suvestinė ir didžiausi neatitikimai. Dabar sutampa ~96 % reikšmių; skirtumai – rodikliuose, kuriuos basketnews skaičiuoja iš
 rungtynių eigos (tikri valdymai aikštėje), o mes – pagal minučių dalį. Rodikliai, kuriems reikia rungtynių eigos (on/off,
-penketų reitingai, „stops“), neskaičiuojami.
+penketų reitingai, „stops“), neskaičiuojami; On/Off skaičiuojamas.
 
 ### Traumos pagal komandas
 

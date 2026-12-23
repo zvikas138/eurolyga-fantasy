@@ -306,14 +306,23 @@ def build_advanced(d: dict, players: list[dict]) -> dict:
     last5 = advanced.team_stats(logs, last=5)
     names_by = {c: v[0] for c, v in (d.get("club_names") or {}).items()}
     prows = advanced.player_stats(logs, meta)
+    from . import onoff
+    orows = onoff.season_onoff(d.get("onoff") or {})
+    by_on = {r["id"]: r for r in orows}
+    for r in prows:
+        o = by_on.get(r["id"])
+        if o:
+            r["onoff"] = {k: v for k, v in o.items() if k not in ("id", "team")}
+            o["name"] = r["name"]
     prev = read_json(DATA / "advanced.json", {}).get("verify") or {}
     n_games = len(logs)
     ver = prev
-    need = not prev or prev.get("our_games") != n_games or not prev.get("in_sync")
+    need = (not prev or prev.get("our_games") != n_games or not prev.get("in_sync")
+            or "onoff" not in prev)
     if need and n_games:
         try:
             bn = basketnews_stats.fetch(int(SEASON[1:]))
-            ver = verify_stats.verify(bn, teams, prows, d.get("club_names") or {}, n_games)
+            ver = verify_stats.verify(bn, teams, prows, d.get("club_names") or {}, n_games, orows)
             ver["checked_at"] = now_iso()
             log.info("Patikra su basketnews: %s/%s sutampa (%.1f%%), sinchronizuota: %s",
                      ver["ok"], ver["checks"], ver["agree_pct"] or 0, ver["in_sync"])
