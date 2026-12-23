@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:42:04+00:00",
+ "updated": "2026-12-23T10:43:59+00:00",
  "games_played": 185,
  "games_left": 195,
  "sims": 5000,
@@ -149,7 +149,7 @@
    "coach": "X. Pascual",
    "proj_w": 22.9,
    "p_top4": 0.267,
-   "p_top6": 0.572,
+   "p_top6": 0.571,
    "p_top10": 0.934,
    "p_first": 0.006
   },
@@ -207,7 +207,7 @@
    "coach": "P. Martinez",
    "proj_w": 21.9,
    "p_top4": 0.171,
-   "p_top6": 0.438,
+   "p_top6": 0.439,
    "p_top10": 0.895,
    "p_first": 0.001
   },
