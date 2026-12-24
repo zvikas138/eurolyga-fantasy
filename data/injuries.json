@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:56:11+00:00",
+ "updated": "2026-12-24T01:58:56+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -1116,8 +1116,8 @@
   {
    "name": "Kaodirichi Akobundu-Ehiogu",
    "team_name": "Zalgiris Kaunas",
-   "label": "Out",
-   "status": "out",
+   "label": "Uncertain",
+   "status": "doubtful",
    "until": "Round 19",
    "note": "Not included in 12-man roster after DNP in Rounds 15-18 (coach's decision). Played in the domestic league (12.20)",
    "team": "ZAL",
@@ -1149,12 +1149,23 @@
   {
    "name": "Saben Lee",
    "team_name": "Zalgiris Kaunas",
-   "label": "Out",
-   "status": "out",
+   "label": "Uncertain",
+   "status": "doubtful",
    "until": "Round 19",
    "note": "Not included in 12-man roster (coach's decision)",
    "team": "ZAL",
    "player_id": "013389",
+   "source": "basketnews"
+  },
+  {
+   "name": "Maodo Lo",
+   "team_name": "Zalgiris Kaunas",
+   "label": "Expected",
+   "status": "probable",
+   "until": "Round 19",
+   "note": "Included in 12-man roster after DNP in Round 18 (coach's decision). Played in the domestic league (12.20)",
+   "team": "ZAL",
+   "player_id": "007032",
    "source": "basketnews"
   }
  ]
