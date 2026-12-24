@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:59:02+00:00",
+ "updated": "2026-12-24T12:26:36+00:00",
  "games_played": 190,
  "games_left": 190,
  "sims": 5000,
@@ -29,13 +29,13 @@
     "W"
    ],
    "streak": "W3",
-   "rating": 9.0,
+   "rating": 8.9,
    "coach": "G. Bartzokas",
    "proj_w": 29.1,
-   "p_top4": 0.994,
+   "p_top4": 0.993,
    "p_top6": 1.0,
    "p_top10": 1.0,
-   "p_first": 0.792
+   "p_first": 0.8
   },
   {
    "pos": 2,
@@ -58,13 +58,13 @@
     "W"
    ],
    "streak": "W6",
-   "rating": 4.9,
+   "rating": 4.8,
    "coach": "S. Jasikevicius",
    "proj_w": 25.7,
-   "p_top4": 0.784,
-   "p_top6": 0.932,
+   "p_top4": 0.774,
+   "p_top6": 0.936,
    "p_top10": 0.998,
-   "p_first": 0.108
+   "p_first": 0.102
   },
   {
    "pos": 3,
@@ -90,10 +90,10 @@
    "rating": 4.9,
    "coach": "X. Albert",
    "proj_w": 24.8,
-   "p_top4": 0.631,
-   "p_top6": 0.878,
-   "p_top10": 0.993,
-   "p_first": 0.034
+   "p_top4": 0.638,
+   "p_top6": 0.875,
+   "p_top10": 0.992,
+   "p_first": 0.037
   },
   {
    "pos": 4,
@@ -120,9 +120,9 @@
    "coach": "Z. Obradovic",
    "proj_w": 24.3,
    "p_top4": 0.543,
-   "p_top6": 0.825,
-   "p_top10": 0.989,
-   "p_first": 0.032
+   "p_top6": 0.824,
+   "p_top10": 0.985,
+   "p_first": 0.03
   },
   {
    "pos": 5,
@@ -145,13 +145,13 @@
     "W"
    ],
    "streak": "W2",
-   "rating": 2.1,
+   "rating": 2.0,
    "coach": "X. Pascual",
    "proj_w": 23.3,
-   "p_top4": 0.308,
-   "p_top6": 0.654,
-   "p_top10": 0.969,
-   "p_first": 0.006
+   "p_top4": 0.315,
+   "p_top6": 0.66,
+   "p_top10": 0.966,
+   "p_first": 0.007
   },
   {
    "pos": 6,
@@ -176,11 +176,11 @@
    "streak": "W4",
    "rating": 4.3,
    "coach": "I. Navarro",
-   "proj_w": 23.7,
-   "p_top4": 0.459,
+   "proj_w": 23.8,
+   "p_top4": 0.462,
    "p_top6": 0.736,
-   "p_top10": 0.972,
-   "p_first": 0.026
+   "p_top10": 0.975,
+   "p_first": 0.022
   },
   {
    "pos": 7,
@@ -206,9 +206,9 @@
    "rating": 4.8,
    "coach": "P. Martinez",
    "proj_w": 22.0,
-   "p_top4": 0.171,
-   "p_top6": 0.458,
-   "p_top10": 0.907,
+   "p_top4": 0.165,
+   "p_top6": 0.446,
+   "p_top10": 0.909,
    "p_first": 0.001
   },
   {
@@ -241,8 +241,8 @@
    ],
    "proj_w": 20.9,
    "p_top4": 0.054,
-   "p_top6": 0.207,
-   "p_top10": 0.793,
+   "p_top6": 0.213,
+   "p_top10": 0.799,
    "p_first": 0.001
   },
   {
@@ -270,8 +270,8 @@
    "coach": "J. Penarroya",
    "proj_w": 18.1,
    "p_top4": 0.003,
-   "p_top6": 0.022,
-   "p_top10": 0.272,
+   "p_top6": 0.024,
+   "p_top10": 0.28,
    "p_first": 0.0
   },
   {
@@ -299,8 +299,8 @@
    "coach": "M. Lefevre",
    "proj_w": 19.0,
    "p_top4": 0.009,
-   "p_top6": 0.055,
-   "p_top10": 0.412,
+   "p_top6": 0.059,
+   "p_top10": 0.41,
    "p_first": 0.0
   },
   {
@@ -327,9 +327,9 @@
    "rating": -0.9,
    "coach": "A. Mumbru",
    "proj_w": 18.5,
-   "p_top4": 0.008,
-   "p_top6": 0.039,
-   "p_top10": 0.327,
+   "p_top4": 0.006,
+   "p_top6": 0.036,
+   "p_top10": 0.322,
    "p_first": 0.0
   },
   {
@@ -355,10 +355,10 @@
    "streak": "W1",
    "rating": -0.1,
    "coach": "A. Sekulic",
-   "proj_w": 18.1,
-   "p_top4": 0.003,
-   "p_top6": 0.021,
-   "p_top10": 0.263,
+   "proj_w": 18.2,
+   "p_top4": 0.002,
+   "p_top6": 0.02,
+   "p_top10": 0.258,
    "p_first": 0.0
   },
   {
@@ -389,10 +389,10 @@
     8,
     1
    ],
-   "proj_w": 19.5,
-   "p_top4": 0.015,
-   "p_top6": 0.08,
-   "p_top10": 0.532,
+   "proj_w": 19.6,
+   "p_top4": 0.016,
+   "p_top6": 0.079,
+   "p_top10": 0.537,
    "p_first": 0.0
   },
   {
@@ -424,9 +424,9 @@
     0
    ],
    "proj_w": 19.6,
-   "p_top4": 0.021,
-   "p_top6": 0.092,
-   "p_top10": 0.544,
+   "p_top4": 0.02,
+   "p_top6": 0.093,
+   "p_top10": 0.541,
    "p_first": 0.0
   },
   {
@@ -454,8 +454,8 @@
    "coach": "P. Laso",
    "proj_w": 14.7,
    "p_top4": 0.0,
-   "p_top6": 0.0,
-   "p_top10": 0.019,
+   "p_top6": 0.001,
+   "p_top10": 0.017,
    "p_first": 0.0
   },
   {
@@ -484,7 +484,7 @@
    "proj_w": 12.4,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.0,
+   "p_top10": 0.001,
    "p_first": 0.0
   },
   {
@@ -508,7 +508,7 @@
     "L"
    ],
    "streak": "L1",
-   "rating": -1.1,
+   "rating": -1.2,
    "coach": "V. Perasovic",
    "coach_since": "2026-10-15T10:40:18Z",
    "coach_record": [
@@ -517,7 +517,7 @@
    ],
    "proj_w": 14.3,
    "p_top4": 0.0,
-   "p_top6": 0.001,
+   "p_top6": 0.0,
    "p_top10": 0.011,
    "p_first": 0.0
   },
@@ -544,10 +544,10 @@
    "streak": "W1",
    "rating": -3.9,
    "coach": "O. Kattash",
-   "proj_w": 12.0,
+   "proj_w": 11.9,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.0,
+   "p_top10": 0.001,
    "p_first": 0.0
   },
   {
