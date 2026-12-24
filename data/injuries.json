@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:26:30+00:00",
+ "updated": "2026-12-24T20:54:11+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -696,17 +696,6 @@
    "source": "basketnews"
   },
   {
-   "name": "Amit Ebo",
-   "team_name": "Maccabi Rapyd Tel Aviv",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "DNP in Rounds 10-19 (coach's decision)",
-   "team": "TEL",
-   "player_id": "006020",
-   "source": "basketnews"
-  },
-  {
    "name": "Shane Hunter",
    "team_name": "Maccabi Rapyd Tel Aviv",
    "label": "Out",
@@ -1059,6 +1048,17 @@
    "source": "basketnews"
   },
   {
+   "name": "Facundo Campazzo",
+   "team_name": "Real Madrid",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 20",
+   "note": "Suffered a rib fracture (12.24), no timetable revealed",
+   "team": "MAD",
+   "player_id": "005928",
+   "source": "basketnews"
+  },
+  {
    "name": "Gabriel Deck",
    "team_name": "Real Madrid",
    "label": "Out",
@@ -1089,6 +1089,17 @@
    "note": "DNP in Rounds 18-19 (sprained right ankle)",
    "team": "MAD",
    "player_id": "012080",
+   "source": "basketnews"
+  },
+  {
+   "name": "Eli Ndiaye",
+   "team_name": "Real Madrid",
+   "label": "Out",
+   "status": "out",
+   "until": "",
+   "note": "",
+   "team": "MAD",
+   "player_id": "009213",
    "source": "basketnews"
   },
   {
