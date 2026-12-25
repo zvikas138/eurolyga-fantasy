@@ -1,6 +1,6 @@
 {
  "season": "E2026",
- "updated": "2026-12-25T20:55:51+00:00",
+ "updated": "2026-12-25T21:57:36+00:00",
  "next_round": 20,
  "deadline": "2026-12-29T17:45:00Z",
  "live_round": null,
@@ -3376,7 +3376,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.406,
+      "p_home": 0.405,
       "margin": -3.0
      }
     },
@@ -3646,7 +3646,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.692,
+      "p_home": 0.693,
       "margin": 6.3
      }
     },
@@ -4409,7 +4409,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.642,
+      "p_home": 0.641,
       "margin": 4.5
      }
     },
@@ -4573,7 +4573,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.361,
+      "p_home": 0.362,
       "margin": -4.4
      }
     },
@@ -4648,7 +4648,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.414,
+      "p_home": 0.415,
       "margin": -2.7
      }
     },
@@ -5022,7 +5022,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.624,
+      "p_home": 0.623,
       "margin": 3.9
      }
     },
@@ -5262,7 +5262,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.581,
+      "p_home": 0.58,
       "margin": 2.5
      }
     }
@@ -5292,7 +5292,7 @@
      "home_score": 0,
      "away_score": 0,
      "pred": {
-      "p_home": 0.54,
+      "p_home": 0.541,
       "margin": 1.3
      }
     },
