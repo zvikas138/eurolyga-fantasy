@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:58:56+00:00",
+ "updated": "2026-12-25T01:55:24+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -572,6 +572,17 @@
    "note": "Out indefinitely, as he's not included in official EuroLeague roster",
    "team": "HTA",
    "player_id": null,
+   "source": "basketnews"
+  },
+  {
+   "name": "Tomas Satoransky",
+   "team_name": "Hapoel IBI Tel Aviv",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 20",
+   "note": "Part ways with the club for family reasons",
+   "team": "HTA",
+   "player_id": "002939",
    "source": "basketnews"
   },
   {
