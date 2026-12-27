@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:47:06+00:00",
+ "updated": "2026-12-27T21:27:20+00:00",
  "teams": {
   "BES": {
    "G": {
@@ -46,7 +46,7 @@
     "rank": 3,
     "teams": 20,
     "allowed": 37.8,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "014785",
@@ -81,7 +81,7 @@
     ]
    },
    "C": {
-    "factor": 1.057,
+    "factor": 1.058,
     "rank": 5,
     "teams": 20,
     "allowed": 23.9,
@@ -151,11 +151,11 @@
     ]
    },
    "F": {
-    "factor": 0.987,
+    "factor": 0.986,
     "rank": 12,
     "teams": 20,
     "allowed": 32.3,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "001288",
@@ -274,7 +274,7 @@
     "rank": 1,
     "teams": 20,
     "allowed": 44.6,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "013900",
@@ -369,11 +369,11 @@
     ]
    },
    "F": {
-    "factor": 0.918,
+    "factor": 0.917,
     "rank": 14,
     "teams": 20,
     "allowed": 29.1,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "003112",
@@ -408,7 +408,7 @@
     ]
    },
    "C": {
-    "factor": 0.9,
+    "factor": 0.901,
     "rank": 18,
     "teams": 20,
     "allowed": 18.9,
@@ -488,11 +488,11 @@
     ]
    },
    "F": {
-    "factor": 1.012,
+    "factor": 1.011,
     "rank": 10,
     "teams": 20,
     "allowed": 33.5,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "015168",
@@ -527,7 +527,7 @@
     ]
    },
    "C": {
-    "factor": 1.116,
+    "factor": 1.117,
     "rank": 3,
     "teams": 20,
     "allowed": 25.8,
@@ -597,11 +597,11 @@
     ]
    },
    "F": {
-    "factor": 1.065,
+    "factor": 1.064,
     "rank": 5,
     "teams": 20,
     "allowed": 36.0,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "008192",
@@ -710,7 +710,7 @@
     "rank": 2,
     "teams": 20,
     "allowed": 39.6,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "006835",
@@ -746,7 +746,7 @@
    },
    "C": {
     "factor": 0.998,
-    "rank": 10,
+    "rank": 9,
     "teams": 20,
     "allowed": 22.0,
     "league": 22.1,
@@ -815,11 +815,11 @@
     ]
    },
    "F": {
-    "factor": 0.918,
+    "factor": 0.917,
     "rank": 15,
     "teams": 20,
     "allowed": 29.1,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "012080",
@@ -854,7 +854,7 @@
     ]
    },
    "C": {
-    "factor": 1.014,
+    "factor": 1.015,
     "rank": 7,
     "teams": 20,
     "allowed": 22.5,
@@ -928,7 +928,7 @@
     "rank": 17,
     "teams": 20,
     "allowed": 28.2,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "008987",
@@ -994,10 +994,10 @@
   },
   "BAR": {
    "G": {
-    "factor": 1.008,
+    "factor": 1.009,
     "rank": 10,
     "teams": 20,
-    "allowed": 43.8,
+    "allowed": 43.9,
     "league": 43.4,
     "defenders": [
      {
@@ -1037,7 +1037,7 @@
     "rank": 9,
     "teams": 20,
     "allowed": 34.5,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "007464",
@@ -1072,7 +1072,7 @@
     ]
    },
    "C": {
-    "factor": 0.985,
+    "factor": 0.986,
     "rank": 13,
     "teams": 20,
     "allowed": 21.6,
@@ -1146,7 +1146,7 @@
     "rank": 19,
     "teams": 20,
     "allowed": 23.3,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "011231",
@@ -1251,11 +1251,11 @@
     ]
    },
    "F": {
-    "factor": 1.036,
+    "factor": 1.035,
     "rank": 8,
     "teams": 20,
     "allowed": 34.6,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "011217",
@@ -1290,7 +1290,7 @@
     ]
    },
    "C": {
-    "factor": 0.923,
+    "factor": 0.924,
     "rank": 16,
     "teams": 20,
     "allowed": 19.7,
@@ -1360,11 +1360,11 @@
     ]
    },
    "F": {
-    "factor": 1.096,
+    "factor": 1.095,
     "rank": 4,
     "teams": 20,
     "allowed": 37.4,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "014416",
@@ -1483,7 +1483,7 @@
     "rank": 13,
     "teams": 20,
     "allowed": 32.2,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "014782",
@@ -1518,7 +1518,7 @@
     ]
    },
    "C": {
-    "factor": 0.983,
+    "factor": 0.984,
     "rank": 14,
     "teams": 20,
     "allowed": 21.6,
@@ -1549,10 +1549,10 @@
   },
   "BAS": {
    "G": {
-    "factor": 0.987,
+    "factor": 0.99,
     "rank": 15,
     "teams": 20,
-    "allowed": 42.6,
+    "allowed": 42.7,
     "league": 43.4,
     "defenders": [
      {
@@ -1592,7 +1592,7 @@
     "rank": 6,
     "teams": 20,
     "allowed": 35.5,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "007230",
@@ -1627,7 +1627,7 @@
     ]
    },
    "C": {
-    "factor": 1.098,
+    "factor": 1.099,
     "rank": 4,
     "teams": 20,
     "allowed": 25.2,
@@ -1671,7 +1671,7 @@
     "factor": 0.889,
     "rank": 16,
     "teams": 20,
-    "allowed": 36.5,
+    "allowed": 36.6,
     "league": 43.4,
     "defenders": [
      {
@@ -1711,7 +1711,7 @@
     "rank": 7,
     "teams": 20,
     "allowed": 34.8,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "013363",
@@ -1830,7 +1830,7 @@
     "rank": 18,
     "teams": 20,
     "allowed": 28.0,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "012610",
@@ -1909,7 +1909,7 @@
     "factor": 0.88,
     "rank": 18,
     "teams": 20,
-    "allowed": 31.8,
+    "allowed": 31.4,
     "league": 43.4,
     "defenders": [
      {
@@ -1945,11 +1945,11 @@
     ]
    },
    "F": {
-    "factor": 0.903,
+    "factor": 0.902,
     "rank": 16,
     "teams": 20,
     "allowed": 28.4,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "008962",
@@ -1984,8 +1984,8 @@
     ]
    },
    "C": {
-    "factor": 0.995,
-    "rank": 11,
+    "factor": 0.996,
+    "rank": 10,
     "teams": 20,
     "allowed": 21.9,
     "league": 22.1,
@@ -2054,11 +2054,11 @@
     ]
    },
    "F": {
-    "factor": 1.011,
+    "factor": 1.01,
     "rank": 11,
     "teams": 20,
     "allowed": 33.4,
-    "league": 32.9,
+    "league": 33.0,
     "defenders": [
      {
       "id": "014009",
@@ -2093,8 +2093,8 @@
     ]
    },
    "C": {
-    "factor": 0.991,
-    "rank": 12,
+    "factor": 0.992,
+    "rank": 11,
     "teams": 20,
     "allowed": 21.8,
     "league": 22.1,
@@ -2176,8 +2176,8 @@
     "factor": 0.88,
     "rank": 20,
     "teams": 20,
-    "allowed": 26.6,
-    "league": 32.9,
+    "allowed": 27.0,
+    "league": 33.0,
     "defenders": [
      {
       "id": "007831",
@@ -2212,10 +2212,10 @@
     ]
    },
    "C": {
-    "factor": 1.005,
-    "rank": 9,
+    "factor": 0.992,
+    "rank": 12,
     "teams": 20,
-    "allowed": 22.3,
+    "allowed": 21.8,
     "league": 22.1,
     "defenders": [
      {
