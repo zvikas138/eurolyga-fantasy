@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:52:24+00:00",
+ "updated": "2026-12-27T11:47:06+00:00",
  "teams": {
   "BES": {
    "G": {
@@ -214,7 +214,7 @@
       "stl": 0.4,
       "blk": 0.0,
       "pir": 8.8,
-      "inj": "doubtful"
+      "inj": "probable"
      },
      {
       "id": "013278",
@@ -483,7 +483,7 @@
       "stl": 1.6,
       "blk": 0.0,
       "pir": 8.2,
-      "inj": "doubtful"
+      "inj": "probable"
      }
     ]
    },
@@ -681,7 +681,7 @@
       "stl": 0.8,
       "blk": 0.2,
       "pir": 12.4,
-      "inj": null
+      "inj": "out"
      },
      {
       "id": "013699",
@@ -759,7 +759,7 @@
       "stl": 0.0,
       "blk": 0.2,
       "pir": 11.2,
-      "inj": "doubtful"
+      "inj": "probable"
      },
      {
       "id": "014015",
