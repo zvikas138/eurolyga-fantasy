@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T21:27:15+00:00",
+ "updated": "2026-12-28T14:14:39+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -85,7 +85,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 12-19 (coach's decision)",
+   "note": "DNP in Rounds 12-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "MIL",
    "player_id": "011816",
    "source": "basketnews"
@@ -96,7 +96,7 @@
    "label": "Doubtful",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "Carried off the court in Round 19 after scary fall",
+   "note": "Carried off the court in Round 19 after scary fall . Missed domestic game vs. Maxima Roma (12.27)",
    "team": "MIL",
    "player_id": "008985",
    "source": "basketnews"
@@ -118,7 +118,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 2-19 (coach's decision)",
+   "note": "DNP in Rounds 2-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "MIL",
    "player_id": "005670",
    "source": "basketnews"
@@ -126,10 +126,10 @@
   {
    "name": "Marko Guduric",
    "team_name": "Armani Olimpia Milan",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "Suffered left ankle sprain in Round 16 . Will be re-evaluated in three weeks",
+   "note": "Suffered left ankle sprain in Round 16 (will be re-evaluated in three weeks). DNP in the domestic league (12.27)",
    "team": "MIL",
    "player_id": "004004",
    "source": "basketnews"
@@ -140,7 +140,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 15-19 despite being included in roster (coach's decision)",
+   "note": "DNP in Rounds 15-19 despite being included in roster (coach's decision). DNP in the domestic league (12.27)",
    "team": "MIL",
    "player_id": "015557",
    "source": "basketnews"
@@ -151,7 +151,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 18-19 (coach's decision)",
+   "note": "DNP in Rounds 18-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "BAR",
    "player_id": "012879",
    "source": "basketnews"
@@ -192,10 +192,10 @@
   {
    "name": "Olivier Nkamhoua",
    "team_name": "Barça",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 20",
-   "note": "DNP in Round 19 (physical discomfort)",
+   "note": "DNP in Round 19 (physical discomfort). Played in the domestic league (12.27)",
    "team": "BAR",
    "player_id": "015140",
    "source": "basketnews"
@@ -206,7 +206,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (coach's decision)",
+   "note": "DNP in Rounds 17-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "BAR",
    "player_id": "010106",
    "source": "basketnews"
@@ -225,10 +225,10 @@
   {
    "name": "Metecan Birsen",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "DNP in Rounds 16-19 (undisclosed injury). Played in the domestic leagua (12.26)",
+   "note": "DNP in Rounds 16-19 (injury after scary fall). Returned in the domestic league (12.26) but suffered an ankle ligament injury in the first quarter and did not return",
    "team": "BES",
    "player_id": "003091",
    "source": "basketnews"
@@ -272,7 +272,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (undisclosed injury). DNP in the domestic league (12.26)",
+   "note": "DNP in Rounds 17-19 (undisclosed injury). DNP in the domestic league (12.26). He is expected to rejoin team training this week (as of 12.28)",
    "team": "BES",
    "player_id": "013403",
    "source": "basketnews"
@@ -283,7 +283,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "Included in 12-man roster but DNP in Round 19 after DNP in Rounds 16-18 (coach's decision)",
+   "note": "DNP in Rounds 16-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "RED",
    "player_id": "014728",
    "source": "basketnews"
@@ -305,7 +305,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 1-17 and 19 (coach's decision)",
+   "note": "DNP in Rounds 1-17 and 19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "RED",
    "player_id": "012806",
    "source": "basketnews"
@@ -360,7 +360,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 18-19 (toe injury)",
+   "note": "DNP in Rounds 18-19 (toe injury). DNP in the domestic league (12.27)",
    "team": "RED",
    "player_id": "013363",
    "source": "basketnews"
@@ -481,7 +481,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "Expected to be out for 6-8 weeks after undergoing surgery because of a dislocated finger and a tear. Estimated return is Round 19-21",
+   "note": "Expected to be out for 6-8 weeks after undergoing surgery because of a dislocated finger and a tear. Estimated return is Round 19-21; remained sidelined (12.26)",
    "team": "ULK",
    "player_id": "014168",
    "source": "basketnews"
@@ -503,7 +503,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "Expected to be out for 6-8 weeks after undergoing surgery because of a meniscus. Estimated return is Round 19-21",
+   "note": "Expected to be out for 6-8 weeks after undergoing surgery because of a meniscus. Estimated return is Round 19-21; remained sidelined (12.26)",
    "team": "ULK",
    "player_id": "002849",
    "source": "basketnews"
@@ -544,10 +544,10 @@
   {
    "name": "Bruno Caboclo",
    "team_name": "Hapoel IBI Tel Aviv",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "DNP in Rounds 11-19 (calf tear). DNP in the domestic league (12.25)",
+   "note": "DNP in Rounds 11-19 (calf tear). DNP in the domestic league (12.25). Scariolo confirmed his planned reintegration into the roster, but no specific return date",
    "team": "HTA",
    "player_id": "012096",
    "source": "basketnews"
@@ -561,6 +561,17 @@
    "note": "Joined team practices on November 19 after suffering a long-term injury in January 2026 (torn Achilles). Not included in official EuroLeague roster",
    "team": "HTA",
    "player_id": null,
+   "source": "basketnews"
+  },
+  {
+   "name": "Vasilije Micic",
+   "team_name": "Hapoel IBI Tel Aviv",
+   "label": "Uncertain",
+   "status": "doubtful",
+   "until": "Round 20",
+   "note": "Missed domestic league game against Galil Elyon (12.25) for personal reasons",
+   "team": "HTA",
+   "player_id": "002580",
    "source": "basketnews"
   },
   {
@@ -602,7 +613,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (illness)",
+   "note": "DNP in Rounds 17-19 (illness). DNP in the domestice league (12.27)",
    "team": "BAS",
    "player_id": "014736",
    "source": "basketnews"
@@ -613,7 +624,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 18-19 (coach's decision)",
+   "note": "DNP in Rounds 18-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "BAS",
    "player_id": "014506",
    "source": "basketnews"
@@ -621,10 +632,10 @@
   {
    "name": "Clement Frisch",
    "team_name": "Kosner Baskonia",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 20",
-   "note": "Played in Round 19 after DNP in Rounds 17-18 (coach's decision)",
+   "note": "Played in Round 19 after DNP in Rounds 17-18 (coach's decision). Played in the domestic league (12.27)",
    "team": "BAS",
    "player_id": "014026",
    "source": "basketnews"
@@ -657,7 +668,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (coach's decision)",
+   "note": "DNP in Rounds 17-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "BAS",
    "player_id": "014103",
    "source": "basketnews"
@@ -753,10 +764,10 @@
   {
    "name": "Yam Madar",
    "team_name": "Maccabi Rapyd Tel Aviv",
-   "label": "Uncertain",
+   "label": "Doubtful",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "Suffered ankle injury in the domestic league (12.21). Returned to the game but subsequently experienced severe swelling and difficulty putting weight on his foot. DNP in Round 19. DNP in the domestic league (12.26)",
+   "note": "Suffered ankle injury in the domestic league (12.21). DNP in Round 19 and DNP in the domestic league (12.26)",
    "team": "TEL",
    "player_id": "011052",
    "source": "basketnews"
@@ -789,7 +800,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 1-19 (coach's decision)",
+   "note": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "OLY",
    "player_id": "013141",
    "source": "basketnews"
@@ -806,14 +817,36 @@
    "source": "basketnews"
   },
   {
+   "name": "Bryant Dunston",
+   "team_name": "Olympiacos",
+   "label": "Uncertain",
+   "status": "doubtful",
+   "until": "Round 20",
+   "note": "Missed domestic game (12.27)",
+   "team": "OLY",
+   "player_id": "003048",
+   "source": "basketnews"
+  },
+  {
    "name": "Antonios Karagiannidis",
    "team_name": "Olympiacos",
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 1-19 (coach's decision)",
+   "note": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "OLY",
    "player_id": "015126",
+   "source": "basketnews"
+  },
+  {
+   "name": "Jordan Loyd",
+   "team_name": "Olympiacos",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 20",
+   "note": "Will miss Round 20 as he integrates into the team (new signing). Expected to be available for Round 21, per Georgios Bartzokas (12.27)",
+   "team": "OLY",
+   "player_id": "009754",
    "source": "basketnews"
   },
   {
@@ -833,7 +866,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 18-19 (illness, tested positive for COVID-19)",
+   "note": "DNP in Rounds 18-19 (illness, tested positive for COVID-19). DNP in the domestic league (12.27)",
    "team": "OLY",
    "player_id": "001255",
    "source": "basketnews"
@@ -844,7 +877,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 1-19 (coach's decision)",
+   "note": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "OLY",
    "player_id": null,
    "source": "basketnews"
@@ -852,10 +885,10 @@
   {
    "name": "Nigel Hayes-Davis",
    "team_name": "Panathinaikos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "DNP in Rounds 18-19 (lower back muscle spasm). DNP in domestic league (27.12)",
+   "note": "DNP in Rounds 18-19 (lower back muscle spasm). DNP in domestic league (12.27)",
    "team": "PAN",
    "player_id": "008962",
    "source": "basketnews"
@@ -863,10 +896,10 @@
   {
    "name": "Guerschon Yabusele",
    "team_name": "Panathinaikos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "Suffering from left knee bone edema after early exit vs. Bayern in Round 18, no clear timetable for return. DNP in domestic league (27.12)",
+   "note": "Suffering from left knee bone edema after early exit vs. Bayern in Round 18, no clear timetable for return. DNP in domestic league (12.27)",
    "team": "PAN",
    "player_id": "010357",
    "source": "basketnews"
@@ -899,20 +932,9 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 9-19 (coach's decision)",
+   "note": "DNP in Rounds 9-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "PAN",
    "player_id": "008084",
-   "source": "basketnews"
-  },
-  {
-   "name": "Konstantinos Mitoglou",
-   "team_name": "Panathinaikos",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "Played for almost 3 minutes in Round 19 after DNP in Rounds 16-18 (hamstring)",
-   "team": "PAN",
-   "player_id": "007866",
    "source": "basketnews"
   },
   {
@@ -921,7 +943,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 1-19 (coach's decision)",
+   "note": "DNP in Rounds 1-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "PAN",
    "player_id": "015159",
    "source": "basketnews"
@@ -951,10 +973,10 @@
   {
    "name": "Maozinha Pereira",
    "team_name": "Paris Basketball",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 20",
-   "note": "DNP in Rounds 15-19 (undisclosed). DNP in the domestic league (12.26)",
+   "note": "DNP in Rounds 15-19 (undisclosed). Played in the domestic league (12.26)",
    "team": "PRS",
    "player_id": "014801",
    "source": "basketnews"
@@ -1017,8 +1039,8 @@
   {
    "name": "Vanja Marinkovic",
    "team_name": "Partizan Mozzart Bet",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Round 19 (knee pain). DNP in the domestic league (12.26)",
    "team": "PAR",
@@ -1064,7 +1086,7 @@
    "label": "Out",
    "status": "out",
    "until": "Round 20",
-   "note": "Suffered a finger fracture in Round 15. Underwent surgery; out indefinitely, but will start light training on 12.24",
+   "note": "Suffered a finger fracture in Round 15. Underwent surgery; out indefinitely, but began light training on 12.24",
    "team": "PAR",
    "player_id": "007947",
    "source": "basketnews"
@@ -1105,10 +1127,10 @@
   {
    "name": "Timothe Luwawu-Cabarrot",
    "team_name": "Real Madrid",
-   "label": "Uncertain",
+   "label": "Doubtful",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 18-19 (sprained right ankle)",
+   "note": "DNP in Rounds 18-19 (sprained right ankle). DNP in the domestic league (12.27)",
    "team": "MAD",
    "player_id": "012080",
    "source": "basketnews"
@@ -1118,8 +1140,8 @@
    "team_name": "Real Madrid",
    "label": "Out",
    "status": "out",
-   "until": "",
-   "note": "",
+   "until": "Round 20",
+   "note": "Played in Round 19 and in the doemstic league (12.27)",
    "team": "MAD",
    "player_id": "009213",
    "source": "basketnews"
@@ -1130,7 +1152,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (foot)",
+   "note": "DNP in Rounds 17-19 (foot). DNP in the domestic league (12.27)",
    "team": "MAD",
    "player_id": "006833",
    "source": "basketnews"
@@ -1141,7 +1163,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "Traveled with the team for Round 19 but did not play after another DNP in Round 18 (coach's decision)",
+   "note": "Traveled with the team for Round 19 but did not play after another DNP in Round 18 (coach's decision). Played in the domestic league (12.27)",
    "team": "MAD",
    "player_id": "015244",
    "source": "basketnews"
@@ -1149,10 +1171,10 @@
   {
    "name": "Mouhamadou Gueye",
    "team_name": "Valencia Basket",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 20",
-   "note": "Played for 9 minutes in Round 19 after DNP in Rounds 16-18 (coach's decision)",
+   "note": "Played for 9 minutes in Round 19 after DNP in Rounds 16-18 (coach's decision). Played in the domestic league (12.27)",
    "team": "PAM",
    "player_id": "014739",
    "source": "basketnews"
@@ -1163,7 +1185,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 11-19 (coach's decision)",
+   "note": "DNP in Rounds 11-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "PAM",
    "player_id": "010754",
    "source": "basketnews"
@@ -1174,7 +1196,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Round 19 (coach's decision)",
+   "note": "DNP in Round 19 (coach's decision). Played in the domestic league (12.27)",
    "team": "PAM",
    "player_id": "014115",
    "source": "basketnews"
@@ -1188,6 +1210,17 @@
    "note": "Set to miss several months after undergoing foot surgery (12.03)",
    "team": "PAM",
    "player_id": "012738",
+   "source": "basketnews"
+  },
+  {
+   "name": "Jasiel Rivero",
+   "team_name": "Valencia Basket",
+   "label": "Uncertain",
+   "status": "doubtful",
+   "until": "Round 20",
+   "note": "DNP in the domestic league (12.27) due to muscular discomfort in his right leg",
+   "team": "PAM",
+   "player_id": "011214",
    "source": "basketnews"
   },
   {
@@ -1237,10 +1270,10 @@
   {
    "name": "Kaodirichi Akobundu-Ehiogu",
    "team_name": "Zalgiris Kaunas",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "DNP in Rounds 15-19 (coach's decision)",
+   "note": "DNP in Rounds 15-19 (coach's decision). DNP in domestic action (12.26). Does not travel with the team to Belgrade",
    "team": "ZAL",
    "player_id": "013845",
    "source": "basketnews"
@@ -1270,10 +1303,10 @@
   {
    "name": "Saben Lee",
    "team_name": "Zalgiris Kaunas",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 20",
-   "note": "DNP in Round 19 (coach's decision). Played in te domestic league (12.26)",
+   "note": "DNP in Round 19 (coach's decision). Played in the domestic league (12.26)",
    "team": "ZAL",
    "player_id": "013389",
    "source": "basketnews"
@@ -1281,10 +1314,10 @@
   {
    "name": "Maodo Lo",
    "team_name": "Zalgiris Kaunas",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "Included in 12-man roster but DNP in Round 19 after DNP in Round 18 (coach's decision). Played in the domestic league (12.26)",
+   "note": "Ruled out for Round 20 (virus). Played in the domestic league (12.26)",
    "team": "ZAL",
    "player_id": "007032",
    "source": "basketnews"
