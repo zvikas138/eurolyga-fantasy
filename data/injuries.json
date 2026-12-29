@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T14:14:39+00:00",
+ "updated": "2026-12-29T01:05:26+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
    "name": "Isaia Cordinier",
    "team_name": "Anadolu Efes Istanbul",
-   "label": "Out",
-   "status": "out",
+   "label": "Expected",
+   "status": "probable",
    "until": "Round 20",
-   "note": "Out indefinitely (rehab after surgery)",
+   "note": "Expected to make comeback in Round 20, per Turkish media , after being out indefinitely (rehab after surgery)",
    "team": "IST",
    "player_id": "009549",
    "source": "basketnews"
@@ -280,10 +280,10 @@
   {
    "name": "Patrick Baldwin Jr.",
    "team_name": "Crvena zvezda Meridianbet",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "DNP in Rounds 16-19 (coach's decision). Played in the domestic league (12.27)",
+   "note": "Deregistered from EuroLeague roster (12.28)",
    "team": "RED",
    "player_id": "014728",
    "source": "basketnews"
@@ -401,8 +401,8 @@
   {
    "name": "Davion Mintz",
    "team_name": "Dubai Basketball",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 17-19 (minor rib injury). DNP in the domestic league (12.25)",
    "team": "DUB",
@@ -412,8 +412,8 @@
   {
    "name": "Klemen Prepelic",
    "team_name": "Dubai Basketball",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 17-19 (coach's decision). DNP in the domestic league (12.25)",
    "team": "DUB",
@@ -454,12 +454,23 @@
    "source": "basketnews"
   },
   {
+   "name": "Eugene German",
+   "team_name": "FC Bayern Munich",
+   "label": "Expected",
+   "status": "probable",
+   "until": "Round 19",
+   "note": "New signing (12.21). Played in the domestice league (12.26-28)",
+   "team": "MUN",
+   "player_id": "015152",
+   "source": "basketnews"
+  },
+  {
    "name": "Justus Hollatz",
    "team_name": "FC Bayern Munich",
    "label": "Expected",
    "status": "probable",
    "until": "Round 20",
-   "note": "DNP in Round 19 (illness). Played in the domestic league (12.26)",
+   "note": "DNP in Round 19 (illness). Played in the domestic league (12.26-28)",
    "team": "MUN",
    "player_id": "009513",
    "source": "basketnews"
@@ -470,7 +481,7 @@
    "label": "Expected",
    "status": "probable",
    "until": "Round 20",
-   "note": "DNP in Round 19 (undisclosed). Played in the domestic league (12.26)",
+   "note": "DNP in Round 19 (undisclosed). Played in the domestic league (12.26-28)",
    "team": "MUN",
    "player_id": "007201",
    "source": "basketnews"
@@ -478,7 +489,7 @@
   {
    "name": "Braxton Key",
    "team_name": "Fenerbahce Beko Istanbul",
-   "label": "Uncertain",
+   "label": "Doubtful",
    "status": "doubtful",
    "until": "Round 20",
    "note": "Expected to be out for 6-8 weeks after undergoing surgery because of a dislocated finger and a tear. Estimated return is Round 19-21; remained sidelined (12.26)",
@@ -489,7 +500,7 @@
   {
    "name": "Shane Larkin",
    "team_name": "Fenerbahce Beko Istanbul",
-   "label": "Uncertain",
+   "label": "Doubtful",
    "status": "doubtful",
    "until": "Round 20",
    "note": "DNP in Round 19 (injury management). DNP in the domestc league (12.26)",
@@ -500,8 +511,8 @@
   {
    "name": "Nicolo Melli",
    "team_name": "Fenerbahce Beko Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "Expected to be out for 6-8 weeks after undergoing surgery because of a meniscus. Estimated return is Round 19-21; remained sidelined (12.26)",
    "team": "ULK",
@@ -511,7 +522,7 @@
   {
    "name": "Sertac Sanli",
    "team_name": "Fenerbahce Beko Istanbul",
-   "label": "Uncertain",
+   "label": "Doubtful",
    "status": "doubtful",
    "until": "Round 20",
    "note": "DNP in Round 19 (injury management). DNP in the domestic league (12.26)",
@@ -539,6 +550,17 @@
    "note": "Suffered a hamstring injury in the domestic league and is expected to be out at least until Round 21 after DNP in Rounds 10-15 (coach's decision)",
    "team": "HTA",
    "player_id": "011193",
+   "source": "basketnews"
+  },
+  {
+   "name": "Jared Butler",
+   "team_name": "Hapoel IBI Tel Aviv",
+   "label": "Out",
+   "status": "out",
+   "until": "Round 19",
+   "note": "New signing (12.21)",
+   "team": "HTA",
+   "player_id": "014163",
    "source": "basketnews"
   },
   {
@@ -679,7 +701,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (hamstring muscle injury). DNP in the domestic league (12.26)",
+   "note": "DNP in Rounds 17-19 (hamstring muscle injury). DNP in the domestic league (12.28)",
    "team": "ASV",
    "player_id": "008161",
    "source": "basketnews"
@@ -712,7 +734,7 @@
    "label": "Uncertain",
    "status": "doubtful",
    "until": "Round 20",
-   "note": "DNP in Rounds 10-19 (coach's decision). DNP in the domestic eague (12.26)",
+   "note": "DNP in Rounds 10-19 (coach's decision). Played in the domestic eague (12.28)",
    "team": "ASV",
    "player_id": "014597",
    "source": "basketnews"
@@ -789,7 +811,7 @@
    "label": "Out",
    "status": "out",
    "until": "Round 20",
-   "note": "Expected to leave Maccabi",
+   "note": "Deregistered from EuroLeague roster (12.28)",
    "team": "TEL",
    "player_id": "004132",
    "source": "basketnews"
@@ -880,6 +902,17 @@
    "note": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "OLY",
    "player_id": null,
+   "source": "basketnews"
+  },
+  {
+   "name": "Sylvain Francisco",
+   "team_name": "Panathinaikos",
+   "label": "Questionable",
+   "status": "doubtful",
+   "until": "Round 20",
+   "note": "Has not travelled with the team for personal reasons. His flight booked for game day",
+   "team": "PAN",
+   "player_id": "007975",
    "source": "basketnews"
   },
   {
@@ -1031,7 +1064,7 @@
    "label": "Out",
    "status": "out",
    "until": "Round 20",
-   "note": "Out indefinitely, as he has been deregistered from EuroLeague roster",
+   "note": "Will undergo arthroscopic knee surgery (12.29) after injury in domestic league game. Out indefinitely, as he has been deregistered from EuroLeague roster",
    "team": "PAR",
    "player_id": "004194",
    "source": "basketnews"
@@ -1067,6 +1100,17 @@
    "note": "DNP in Round 19 (undisclosed). DNP in the domestic league (12.26)",
    "team": "PAR",
    "player_id": "014220",
+   "source": "basketnews"
+  },
+  {
+   "name": "Lamar Stevens",
+   "team_name": "Partizan Mozzart Bet",
+   "label": "Game-time",
+   "status": "doubtful",
+   "until": "Round 20",
+   "note": "DNP in the domestic league (knee problems) (12.26)",
+   "team": "PAR",
+   "player_id": "014009",
    "source": "basketnews"
   },
   {
@@ -1141,7 +1185,7 @@
    "label": "Out",
    "status": "out",
    "until": "Round 20",
-   "note": "Played in Round 19 and in the doemstic league (12.27)",
+   "note": "Played in Round 19 and in the domestic league (12.27)",
    "team": "MAD",
    "player_id": "009213",
    "source": "basketnews"
@@ -1182,8 +1226,8 @@
   {
    "name": "Lucas Mari",
    "team_name": "Valencia Basket",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 11-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "PAM",

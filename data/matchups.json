@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:14:44+00:00",
+ "updated": "2026-12-29T01:05:30+00:00",
  "teams": {
   "BES": {
    "G": {
@@ -42,11 +42,11 @@
     ]
    },
    "F": {
-    "factor": 1.103,
+    "factor": 1.11,
     "rank": 3,
     "teams": 20,
     "allowed": 37.8,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "014785",
@@ -151,11 +151,11 @@
     ]
    },
    "F": {
-    "factor": 0.986,
-    "rank": 12,
+    "factor": 0.982,
+    "rank": 13,
     "teams": 20,
-    "allowed": 32.3,
-    "league": 33.0,
+    "allowed": 31.8,
+    "league": 32.7,
     "defenders": [
      {
       "id": "001288",
@@ -273,8 +273,8 @@
     "factor": 1.12,
     "rank": 1,
     "teams": 20,
-    "allowed": 44.6,
-    "league": 33.0,
+    "allowed": 44.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "013900",
@@ -337,16 +337,6 @@
     "league": 43.4,
     "defenders": [
      {
-      "id": "009754",
-      "name": "J. Loyd",
-      "min": 31.1,
-      "reb": 2.6,
-      "stl": 0.8,
-      "blk": 0.0,
-      "pir": 10.0,
-      "inj": "out"
-     },
-     {
       "id": "008099",
       "name": "M. Strazel",
       "min": 22.2,
@@ -365,15 +355,25 @@
       "blk": 0.4,
       "pir": 10.4,
       "inj": null
+     },
+     {
+      "id": "012742",
+      "name": "P. Dozier",
+      "min": 19.5,
+      "reb": 1.2,
+      "stl": 1.2,
+      "blk": 0.0,
+      "pir": 3.0,
+      "inj": null
      }
     ]
    },
    "F": {
-    "factor": 0.917,
-    "rank": 14,
+    "factor": 0.909,
+    "rank": 15,
     "teams": 20,
-    "allowed": 29.1,
-    "league": 33.0,
+    "allowed": 28.5,
+    "league": 32.7,
     "defenders": [
      {
       "id": "003112",
@@ -488,22 +488,12 @@
     ]
    },
    "F": {
-    "factor": 1.011,
+    "factor": 1.018,
     "rank": 10,
     "teams": 20,
     "allowed": 33.5,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
-     {
-      "id": "015168",
-      "name": "T. Warren",
-      "min": 18.2,
-      "reb": 3.0,
-      "stl": 0.4,
-      "blk": 0.0,
-      "pir": 4.6,
-      "inj": "out"
-     },
      {
       "id": "015160",
       "name": "A. Johnson",
@@ -522,6 +512,16 @@
       "stl": 0.4,
       "blk": 0.0,
       "pir": 5.4,
+      "inj": null
+     },
+     {
+      "id": "010431",
+      "name": "J. Morgan",
+      "min": 13.8,
+      "reb": 1.4,
+      "stl": 0.6,
+      "blk": 0.0,
+      "pir": 0.2,
       "inj": null
      }
     ]
@@ -597,11 +597,11 @@
     ]
    },
    "F": {
-    "factor": 1.064,
+    "factor": 1.062,
     "rank": 5,
     "teams": 20,
-    "allowed": 36.0,
-    "league": 33.0,
+    "allowed": 35.6,
+    "league": 32.7,
     "defenders": [
      {
       "id": "008192",
@@ -710,7 +710,7 @@
     "rank": 2,
     "teams": 20,
     "allowed": 39.6,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "006835",
@@ -815,11 +815,11 @@
     ]
    },
    "F": {
-    "factor": 0.917,
-    "rank": 15,
+    "factor": 0.913,
+    "rank": 14,
     "teams": 20,
-    "allowed": 29.1,
-    "league": 33.0,
+    "allowed": 28.6,
+    "league": 32.7,
     "defenders": [
      {
       "id": "012080",
@@ -912,23 +912,23 @@
       "inj": null
      },
      {
-      "id": "002939",
-      "name": "T. Satoransky",
-      "min": 23.6,
-      "reb": 3.6,
-      "stl": 1.0,
+      "id": "013402",
+      "name": "A. Blakeney",
+      "min": 20.9,
+      "reb": 2.2,
+      "stl": 0.0,
       "blk": 0.2,
-      "pir": 8.0,
-      "inj": "out"
+      "pir": 10.2,
+      "inj": null
      }
     ]
    },
    "F": {
-    "factor": 0.898,
-    "rank": 17,
+    "factor": 0.903,
+    "rank": 16,
     "teams": 20,
     "allowed": 28.2,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "008987",
@@ -1033,11 +1033,11 @@
     ]
    },
    "F": {
-    "factor": 1.034,
+    "factor": 1.03,
     "rank": 9,
     "teams": 20,
-    "allowed": 34.5,
-    "league": 33.0,
+    "allowed": 34.1,
+    "league": 32.7,
     "defenders": [
      {
       "id": "007464",
@@ -1146,7 +1146,7 @@
     "rank": 19,
     "teams": 20,
     "allowed": 23.3,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "011231",
@@ -1251,11 +1251,11 @@
     ]
    },
    "F": {
-    "factor": 1.035,
+    "factor": 1.042,
     "rank": 8,
     "teams": 20,
     "allowed": 34.6,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "011217",
@@ -1360,11 +1360,11 @@
     ]
    },
    "F": {
-    "factor": 1.095,
+    "factor": 1.08,
     "rank": 4,
     "teams": 20,
-    "allowed": 37.4,
-    "league": 33.0,
+    "allowed": 36.4,
+    "league": 32.7,
     "defenders": [
      {
       "id": "014416",
@@ -1479,11 +1479,11 @@
     ]
    },
    "F": {
-    "factor": 0.983,
-    "rank": 13,
+    "factor": 0.989,
+    "rank": 12,
     "teams": 20,
     "allowed": 32.2,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "014782",
@@ -1588,11 +1588,11 @@
     ]
    },
    "F": {
-    "factor": 1.054,
+    "factor": 1.061,
     "rank": 6,
     "teams": 20,
     "allowed": 35.5,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "007230",
@@ -1707,11 +1707,11 @@
     ]
    },
    "F": {
-    "factor": 1.04,
+    "factor": 1.047,
     "rank": 7,
     "teams": 20,
     "allowed": 34.8,
-    "league": 33.0,
+    "league": 32.7,
     "defenders": [
      {
       "id": "013363",
@@ -1794,6 +1794,16 @@
     "league": 43.4,
     "defenders": [
      {
+      "id": "009754",
+      "name": "J. Loyd",
+      "min": 31.1,
+      "reb": 2.6,
+      "stl": 0.8,
+      "blk": 0.0,
+      "pir": 10.0,
+      "inj": "out"
+     },
+     {
       "id": "013380",
       "name": "E. Fournier",
       "min": 28.6,
@@ -1812,25 +1822,15 @@
       "blk": 0.0,
       "pir": 7.2,
       "inj": null
-     },
-     {
-      "id": "009048",
-      "name": "C. Miller-Mcintyre",
-      "min": 20.9,
-      "reb": 1.4,
-      "stl": 0.4,
-      "blk": 0.0,
-      "pir": 3.8,
-      "inj": null
      }
     ]
    },
    "F": {
-    "factor": 0.895,
+    "factor": 0.901,
     "rank": 18,
     "teams": 20,
-    "allowed": 28.0,
-    "league": 33.0,
+    "allowed": 28.1,
+    "league": 32.7,
     "defenders": [
      {
       "id": "012610",
@@ -1920,7 +1920,7 @@
       "stl": 0.4,
       "blk": 0.4,
       "pir": 18.2,
-      "inj": null
+      "inj": "doubtful"
      },
      {
       "id": "012774",
@@ -1946,10 +1946,10 @@
    },
    "F": {
     "factor": 0.902,
-    "rank": 16,
+    "rank": 17,
     "teams": 20,
-    "allowed": 28.4,
-    "league": 33.0,
+    "allowed": 28.1,
+    "league": 32.7,
     "defenders": [
      {
       "id": "008962",
@@ -2054,11 +2054,11 @@
     ]
    },
    "F": {
-    "factor": 1.01,
+    "factor": 1.0,
     "rank": 11,
     "teams": 20,
-    "allowed": 33.4,
-    "league": 33.0,
+    "allowed": 32.7,
+    "league": 32.7,
     "defenders": [
      {
       "id": "014009",
@@ -2068,7 +2068,7 @@
       "stl": 0.8,
       "blk": 0.8,
       "pir": 8.0,
-      "inj": null
+      "inj": "doubtful"
      },
      {
       "id": "015400",
@@ -2176,8 +2176,8 @@
     "factor": 0.88,
     "rank": 20,
     "teams": 20,
-    "allowed": 27.0,
-    "league": 33.0,
+    "allowed": 26.1,
+    "league": 32.7,
     "defenders": [
      {
       "id": "007831",
