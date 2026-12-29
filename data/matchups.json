@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T01:05:30+00:00",
+ "updated": "2026-12-29T13:30:34+00:00",
  "teams": {
   "BES": {
    "G": {
@@ -701,7 +701,7 @@
       "stl": 0.8,
       "blk": 0.4,
       "pir": 11.6,
-      "inj": "doubtful"
+      "inj": "probable"
      }
     ]
    },
@@ -899,7 +899,7 @@
       "stl": 1.0,
       "blk": 0.0,
       "pir": 15.4,
-      "inj": "doubtful"
+      "inj": "probable"
      },
      {
       "id": "009846",
