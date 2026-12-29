@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:56:44+00:00",
+ "updated": "2026-12-29T22:42:59+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -1045,17 +1045,6 @@
    "note": "DNP in Rounds 18-19 (sprained right ankle). DNP in the domestic league (12.27)",
    "team": "MAD",
    "player_id": "012080",
-   "source": "basketnews"
-  },
-  {
-   "name": "Eli Ndiaye",
-   "team_name": "Real Madrid",
-   "label": "Out",
-   "status": "out",
-   "until": "Round 20",
-   "note": "Played in Round 19 and in the domestic league (12.27)",
-   "team": "MAD",
-   "player_id": "009213",
    "source": "basketnews"
   },
   {

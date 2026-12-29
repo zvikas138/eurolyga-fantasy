@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:56:50+00:00",
+ "updated": "2026-12-29T22:43:05+00:00",
  "teams": {
   "BES": {
    "G": {
@@ -42,7 +42,7 @@
     ]
    },
    "F": {
-    "factor": 1.112,
+    "factor": 1.111,
     "rank": 3,
     "teams": 20,
     "allowed": 37.8,
@@ -81,7 +81,7 @@
     ]
    },
    "C": {
-    "factor": 1.059,
+    "factor": 1.061,
     "rank": 5,
     "teams": 20,
     "allowed": 23.9,
@@ -151,7 +151,7 @@
     ]
    },
    "F": {
-    "factor": 0.984,
+    "factor": 0.983,
     "rank": 13,
     "teams": 20,
     "allowed": 31.8,
@@ -330,7 +330,7 @@
   },
   "IST": {
    "G": {
-    "factor": 1.082,
+    "factor": 1.081,
     "rank": 4,
     "teams": 20,
     "allowed": 48.5,
@@ -369,7 +369,7 @@
     ]
    },
    "F": {
-    "factor": 0.911,
+    "factor": 0.91,
     "rank": 15,
     "teams": 20,
     "allowed": 28.5,
@@ -408,7 +408,7 @@
     ]
    },
    "C": {
-    "factor": 0.902,
+    "factor": 0.903,
     "rank": 18,
     "teams": 20,
     "allowed": 18.9,
@@ -449,7 +449,7 @@
   },
   "TEL": {
    "G": {
-    "factor": 1.077,
+    "factor": 1.076,
     "rank": 5,
     "teams": 20,
     "allowed": 48.2,
@@ -527,7 +527,7 @@
     ]
    },
    "C": {
-    "factor": 0.966,
+    "factor": 0.967,
     "rank": 14,
     "teams": 20,
     "allowed": 21.0,
@@ -558,7 +558,7 @@
   },
   "ZAL": {
    "G": {
-    "factor": 1.07,
+    "factor": 1.069,
     "rank": 6,
     "teams": 20,
     "allowed": 47.7,
@@ -597,7 +597,7 @@
     ]
    },
    "F": {
-    "factor": 1.042,
+    "factor": 1.041,
     "rank": 8,
     "teams": 20,
     "allowed": 34.5,
@@ -667,7 +667,7 @@
   },
   "PRS": {
    "G": {
-    "factor": 1.068,
+    "factor": 1.067,
     "rank": 7,
     "teams": 20,
     "allowed": 47.7,
@@ -706,7 +706,7 @@
     ]
    },
    "F": {
-    "factor": 1.019,
+    "factor": 1.018,
     "rank": 10,
     "teams": 20,
     "allowed": 33.5,
@@ -745,7 +745,7 @@
     ]
    },
    "C": {
-    "factor": 1.118,
+    "factor": 1.12,
     "rank": 3,
     "teams": 20,
     "allowed": 25.8,
@@ -776,30 +776,30 @@
   },
   "MAD": {
    "G": {
-    "factor": 1.036,
+    "factor": 1.03,
     "rank": 8,
     "teams": 20,
-    "allowed": 45.7,
+    "allowed": 45.4,
     "league": 43.5,
     "defenders": [
      {
       "id": "011247",
       "name": "A. Feliz",
-      "min": 25.3,
-      "reb": 4.2,
-      "stl": 1.4,
+      "min": 24.8,
+      "reb": 4.8,
+      "stl": 1.2,
       "blk": 0.0,
-      "pir": 10.2,
+      "pir": 13.0,
       "inj": null
      },
      {
       "id": "007027",
       "name": "T. Maledon",
-      "min": 21.8,
-      "reb": 3.0,
+      "min": 22.1,
+      "reb": 3.4,
       "stl": 0.4,
       "blk": 0.0,
-      "pir": 23.8,
+      "pir": 24.6,
       "inj": null
      },
      {
@@ -815,22 +815,12 @@
     ]
    },
    "F": {
-    "factor": 0.914,
+    "factor": 0.962,
     "rank": 14,
     "teams": 20,
-    "allowed": 28.6,
+    "allowed": 30.9,
     "league": 32.6,
     "defenders": [
-     {
-      "id": "012080",
-      "name": "T. Luwawu-Cabarrot",
-      "min": 22.7,
-      "reb": 2.4,
-      "stl": 0.4,
-      "blk": 0.0,
-      "pir": 8.8,
-      "inj": "out"
-     },
      {
       "id": "014006",
       "name": "C. Okeke",
@@ -844,40 +834,60 @@
      {
       "id": "008384",
       "name": "G. Procida",
-      "min": 18.8,
-      "reb": 3.0,
-      "stl": 1.0,
+      "min": 19.4,
+      "reb": 2.6,
+      "stl": 1.4,
       "blk": 0.0,
-      "pir": 14.8,
+      "pir": 13.8,
+      "inj": null
+     },
+     {
+      "id": "012613",
+      "name": "M. Jantunen",
+      "min": 19.2,
+      "reb": 2.6,
+      "stl": 0.4,
+      "blk": 0.0,
+      "pir": 9.4,
       "inj": null
      }
     ]
    },
    "C": {
-    "factor": 1.016,
+    "factor": 1.012,
     "rank": 7,
     "teams": 20,
-    "allowed": 22.5,
+    "allowed": 22.4,
     "league": 22.0,
     "defenders": [
      {
       "id": "005791",
       "name": "W. Tavares",
-      "min": 20.1,
-      "reb": 8.0,
+      "min": 19.7,
+      "reb": 7.0,
       "stl": 1.0,
-      "blk": 0.6,
-      "pir": 14.0,
+      "blk": 0.8,
+      "pir": 13.4,
       "inj": null
      },
      {
       "id": "015103",
       "name": "D. Jones",
-      "min": 11.7,
-      "reb": 2.8,
-      "stl": 0.4,
+      "min": 10.1,
+      "reb": 2.0,
+      "stl": 0.2,
       "blk": 0.2,
-      "pir": 3.6,
+      "pir": 3.0,
+      "inj": null
+     },
+     {
+      "id": "006833",
+      "name": "O. Sarr",
+      "min": 9.9,
+      "reb": 2.4,
+      "stl": 0.8,
+      "blk": 0.2,
+      "pir": 2.8,
       "inj": null
      }
     ]
@@ -885,7 +895,7 @@
   },
   "HTA": {
    "G": {
-    "factor": 1.028,
+    "factor": 1.027,
     "rank": 9,
     "teams": 20,
     "allowed": 45.2,
@@ -924,7 +934,7 @@
     ]
    },
    "F": {
-    "factor": 0.881,
+    "factor": 0.88,
     "rank": 18,
     "teams": 20,
     "allowed": 27.2,
@@ -963,7 +973,7 @@
     ]
    },
    "C": {
-    "factor": 1.026,
+    "factor": 1.027,
     "rank": 6,
     "teams": 20,
     "allowed": 22.8,
@@ -992,10 +1002,119 @@
     ]
    }
   },
+  "DUB": {
+   "G": {
+    "factor": 1.019,
+    "rank": 10,
+    "teams": 20,
+    "allowed": 44.7,
+    "league": 43.5,
+    "defenders": [
+     {
+      "id": "011212",
+      "name": "E. Okobo",
+      "min": 26.6,
+      "reb": 1.4,
+      "stl": 1.0,
+      "blk": 0.4,
+      "pir": 12.0,
+      "inj": null
+     },
+     {
+      "id": "006540",
+      "name": "D. Musa",
+      "min": 21.7,
+      "reb": 3.2,
+      "stl": 0.4,
+      "blk": 0.0,
+      "pir": 10.8,
+      "inj": null
+     },
+     {
+      "id": "012606",
+      "name": "M. Wright IV",
+      "min": 21.4,
+      "reb": 2.6,
+      "stl": 0.6,
+      "blk": 0.0,
+      "pir": 5.0,
+      "inj": null
+     }
+    ]
+   },
+   "F": {
+    "factor": 0.88,
+    "rank": 19,
+    "teams": 20,
+    "allowed": 22.4,
+    "league": 32.6,
+    "defenders": [
+     {
+      "id": "011231",
+      "name": "J. Blossomgame",
+      "min": 20.9,
+      "reb": 4.6,
+      "stl": 0.6,
+      "blk": 0.0,
+      "pir": 11.8,
+      "inj": null
+     },
+     {
+      "id": "011286",
+      "name": "D. Bacon",
+      "min": 19.6,
+      "reb": 2.8,
+      "stl": 0.2,
+      "blk": 0.0,
+      "pir": 7.8,
+      "inj": null
+     },
+     {
+      "id": "001133",
+      "name": "T. Shengelia",
+      "min": 19.0,
+      "reb": 2.6,
+      "stl": 1.2,
+      "blk": 1.2,
+      "pir": 16.6,
+      "inj": null
+     }
+    ]
+   },
+   "C": {
+    "factor": 0.984,
+    "rank": 11,
+    "teams": 20,
+    "allowed": 21.5,
+    "league": 22.0,
+    "defenders": [
+     {
+      "id": "012796",
+      "name": "M. Kabengele",
+      "min": 17.6,
+      "reb": 6.0,
+      "stl": 1.4,
+      "blk": 0.6,
+      "pir": 15.6,
+      "inj": null
+     },
+     {
+      "id": "014027",
+      "name": "M. Diakite",
+      "min": 7.8,
+      "reb": 1.0,
+      "stl": 0.0,
+      "blk": 0.4,
+      "pir": -0.4,
+      "inj": null
+     }
+    ]
+   }
+  },
   "BAS": {
    "G": {
-    "factor": 1.008,
-    "rank": 10,
+    "factor": 1.007,
+    "rank": 11,
     "teams": 20,
     "allowed": 44.0,
     "league": 43.5,
@@ -1033,7 +1152,7 @@
     ]
    },
    "F": {
-    "factor": 1.074,
+    "factor": 1.073,
     "rank": 5,
     "teams": 20,
     "allowed": 36.0,
@@ -1072,7 +1191,7 @@
     ]
    },
    "C": {
-    "factor": 1.104,
+    "factor": 1.106,
     "rank": 4,
     "teams": 20,
     "allowed": 25.3,
@@ -1113,8 +1232,8 @@
   },
   "BAR": {
    "G": {
-    "factor": 1.008,
-    "rank": 11,
+    "factor": 1.007,
+    "rank": 12,
     "teams": 20,
     "allowed": 43.9,
     "league": 43.5,
@@ -1152,7 +1271,7 @@
     ]
    },
    "F": {
-    "factor": 1.032,
+    "factor": 1.031,
     "rank": 9,
     "teams": 20,
     "allowed": 34.1,
@@ -1191,8 +1310,8 @@
     ]
    },
    "C": {
-    "factor": 0.987,
-    "rank": 10,
+    "factor": 0.989,
+    "rank": 9,
     "teams": 20,
     "allowed": 21.6,
     "league": 22.0,
@@ -1220,118 +1339,9 @@
     ]
    }
   },
-  "DUB": {
-   "G": {
-    "factor": 1.002,
-    "rank": 12,
-    "teams": 20,
-    "allowed": 43.6,
-    "league": 43.5,
-    "defenders": [
-     {
-      "id": "011212",
-      "name": "E. Okobo",
-      "min": 26.2,
-      "reb": 2.0,
-      "stl": 0.6,
-      "blk": 0.4,
-      "pir": 14.6,
-      "inj": null
-     },
-     {
-      "id": "012606",
-      "name": "M. Wright IV",
-      "min": 22.2,
-      "reb": 2.8,
-      "stl": 0.6,
-      "blk": 0.0,
-      "pir": 3.4,
-      "inj": null
-     },
-     {
-      "id": "006540",
-      "name": "D. Musa",
-      "min": 20.8,
-      "reb": 2.8,
-      "stl": 0.4,
-      "blk": 0.2,
-      "pir": 11.6,
-      "inj": null
-     }
-    ]
-   },
-   "F": {
-    "factor": 0.88,
-    "rank": 19,
-    "teams": 20,
-    "allowed": 23.3,
-    "league": 32.6,
-    "defenders": [
-     {
-      "id": "011231",
-      "name": "J. Blossomgame",
-      "min": 20.2,
-      "reb": 4.2,
-      "stl": 0.4,
-      "blk": 0.2,
-      "pir": 11.6,
-      "inj": null
-     },
-     {
-      "id": "011286",
-      "name": "D. Bacon",
-      "min": 18.4,
-      "reb": 2.2,
-      "stl": 0.2,
-      "blk": 0.0,
-      "pir": 7.6,
-      "inj": null
-     },
-     {
-      "id": "001133",
-      "name": "T. Shengelia",
-      "min": 18.3,
-      "reb": 3.6,
-      "stl": 1.0,
-      "blk": 1.2,
-      "pir": 15.8,
-      "inj": null
-     }
-    ]
-   },
-   "C": {
-    "factor": 1.009,
-    "rank": 8,
-    "teams": 20,
-    "allowed": 22.3,
-    "league": 22.0,
-    "defenders": [
-     {
-      "id": "012796",
-      "name": "M. Kabengele",
-      "min": 19.5,
-      "reb": 6.0,
-      "stl": 1.4,
-      "blk": 0.6,
-      "pir": 15.6,
-      "inj": null
-     },
-     {
-      "id": "014027",
-      "name": "M. Diakite",
-      "min": 7.4,
-      "reb": 0.8,
-      "stl": 0.0,
-      "blk": 0.4,
-      "pir": -0.8,
-      "inj": null
-     }
-    ]
-   }
-  },
   "PAM": {
    "G": {
-    "factor": 0.999,
+    "factor": 0.998,
     "rank": 13,
     "teams": 20,
     "allowed": 43.4,
@@ -1409,7 +1419,7 @@
     ]
    },
    "C": {
-    "factor": 0.929,
+    "factor": 0.931,
     "rank": 16,
     "teams": 20,
     "allowed": 19.9,
@@ -1440,7 +1450,7 @@
   },
   "VIR": {
    "G": {
-    "factor": 0.995,
+    "factor": 0.994,
     "rank": 14,
     "teams": 20,
     "allowed": 43.2,
@@ -1479,7 +1489,7 @@
     ]
    },
    "F": {
-    "factor": 1.081,
+    "factor": 1.08,
     "rank": 4,
     "teams": 20,
     "allowed": 36.4,
@@ -1518,7 +1528,7 @@
     ]
    },
    "C": {
-    "factor": 0.912,
+    "factor": 0.914,
     "rank": 17,
     "teams": 20,
     "allowed": 19.3,
@@ -1598,7 +1608,7 @@
     ]
    },
    "F": {
-    "factor": 0.991,
+    "factor": 0.99,
     "rank": 12,
     "teams": 20,
     "allowed": 32.2,
@@ -1637,8 +1647,8 @@
     ]
    },
    "C": {
-    "factor": 0.986,
-    "rank": 11,
+    "factor": 0.987,
+    "rank": 10,
     "teams": 20,
     "allowed": 21.6,
     "league": 22.0,
@@ -1668,7 +1678,7 @@
   },
   "RED": {
    "G": {
-    "factor": 0.888,
+    "factor": 0.887,
     "rank": 16,
     "teams": 20,
     "allowed": 36.6,
@@ -1707,7 +1717,7 @@
     ]
    },
    "F": {
-    "factor": 1.048,
+    "factor": 1.047,
     "rank": 7,
     "teams": 20,
     "allowed": 34.8,
@@ -1746,7 +1756,7 @@
     ]
    },
    "C": {
-    "factor": 0.947,
+    "factor": 0.948,
     "rank": 15,
     "teams": 20,
     "allowed": 20.4,
@@ -1826,7 +1836,7 @@
     ]
    },
    "F": {
-    "factor": 0.903,
+    "factor": 0.902,
     "rank": 17,
     "teams": 20,
     "allowed": 28.1,
@@ -1945,7 +1955,7 @@
     ]
    },
    "F": {
-    "factor": 0.906,
+    "factor": 0.905,
     "rank": 16,
     "teams": 20,
     "allowed": 28.3,
@@ -1984,8 +1994,8 @@
     ]
    },
    "C": {
-    "factor": 0.997,
-    "rank": 9,
+    "factor": 0.999,
+    "rank": 8,
     "teams": 20,
     "allowed": 21.9,
     "league": 22.0,
@@ -2054,7 +2064,7 @@
     ]
    },
    "F": {
-    "factor": 1.003,
+    "factor": 1.002,
     "rank": 11,
     "teams": 20,
     "allowed": 32.7,
@@ -2093,7 +2103,7 @@
     ]
    },
    "C": {
-    "factor": 0.973,
+    "factor": 0.974,
     "rank": 13,
     "teams": 20,
     "allowed": 21.2,
@@ -2212,7 +2222,7 @@
     ]
    },
    "C": {
-    "factor": 0.98,
+    "factor": 0.981,
     "rank": 12,
     "teams": 20,
     "allowed": 21.4,
