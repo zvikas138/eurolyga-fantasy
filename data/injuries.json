@@ -1,23 +1,12 @@
 {
- "updated": "2026-12-30T12:49:54+00:00",
+ "updated": "2026-12-30T21:42:30+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
-   "name": "Isaia Cordinier",
-   "team_name": "Anadolu Efes Istanbul",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 20",
-   "note": "Expected to make comeback in Round 20, per Turkish media , after being out indefinitely (rehab after surgery)",
-   "team": "IST",
-   "player_id": "009549",
-   "source": "basketnews"
-  },
-  {
    "name": "Ruzgar Fenemen",
    "team_name": "Anadolu Efes Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 1-19 (coach's decision). DNP in the domestic league (12.26)",
    "team": "IST",
@@ -27,8 +16,8 @@
   {
    "name": "Bruno Fernando",
    "team_name": "Anadolu Efes Istanbul",
-   "label": "Game-time",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "Undisclosed",
    "team": "IST",
@@ -47,39 +36,6 @@
    "source": "basketnews"
   },
   {
-   "name": "D. Karutasu",
-   "team_name": "Anadolu Efes Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "DNP in Rounds 1-19 (coach's decision)",
-   "team": "IST",
-   "player_id": "013431",
-   "source": "basketnews"
-  },
-  {
-   "name": "Collin Malcolm",
-   "team_name": "Anadolu Efes Istanbul",
-   "label": "Game-time",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "Upgraded to GTD ahead of Round 20 after hamstring injury in Round 16",
-   "team": "IST",
-   "player_id": "012609",
-   "source": "basketnews"
-  },
-  {
-   "name": "David Mutaf",
-   "team_name": "Anadolu Efes Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.26)",
-   "team": "IST",
-   "player_id": "008176",
-   "source": "basketnews"
-  },
-  {
    "name": "Ercan Osmani",
    "team_name": "Anadolu Efes Istanbul",
    "label": "Out",
@@ -93,8 +49,8 @@
   {
    "name": "Nicola Akele",
    "team_name": "Armani Olimpia Milan",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 12-19 (coach's decision). Played in the domestic league (12.27)",
    "team": "MIL",
@@ -124,17 +80,6 @@
    "source": "basketnews"
   },
   {
-   "name": "Diego Flaccadori",
-   "team_name": "Armani Olimpia Milan",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "DNP in Rounds 2-19 (coach's decision). Played in the domestic league (12.27)",
-   "team": "MIL",
-   "player_id": "005670",
-   "source": "basketnews"
-  },
-  {
    "name": "Marko Guduric",
    "team_name": "Armani Olimpia Milan",
    "label": "Out",
@@ -146,21 +91,21 @@
    "source": "basketnews"
   },
   {
-   "name": "Ze'rik Onyema",
-   "team_name": "Armani Olimpia Milan",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "name": "Killian Hayes",
+   "team_name": "Barça",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "DNP in Rounds 15-19 despite being included in roster (coach's decision). DNP in the domestic league (12.27)",
-   "team": "MIL",
-   "player_id": "015557",
+   "note": "Coach's decision",
+   "team": "BAR",
+   "player_id": "009661",
    "source": "basketnews"
   },
   {
    "name": "Abdu Kone",
    "team_name": "Barça",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 18-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "BAR",
@@ -201,21 +146,10 @@
    "source": "basketnews"
   },
   {
-   "name": "Olivier Nkamhoua",
-   "team_name": "Barça",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 20",
-   "note": "DNP in Round 19 (physical discomfort). Played in the domestic league (12.27)",
-   "team": "BAR",
-   "player_id": "015140",
-   "source": "basketnews"
-  },
-  {
    "name": "Juan Nunez",
    "team_name": "Barça",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 17-19 (coach's decision). DNP in the domestic league (12.27)",
    "team": "BAR",
@@ -225,8 +159,8 @@
   {
    "name": "Yagiz Aksu",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 1-19 (coach's decision)",
    "team": "BES",
@@ -258,8 +192,8 @@
   {
    "name": "Mady Sissoko",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Round 19 (undisclosed). DNP in the domestic league (12.26)",
    "team": "BES",
@@ -269,23 +203,12 @@
   {
    "name": "Berk Ugurlu",
    "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 11-19 (coach's decision). Played in the domestic league (12.26)",
    "team": "BES",
    "player_id": "003783",
-   "source": "basketnews"
-  },
-  {
-   "name": "Lonnie Walker IV",
-   "team_name": "Besiktas Istanbul",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (undisclosed injury). DNP in the domestic league (12.26). He is expected to rejoin team training this week (as of 12.28)",
-   "team": "BES",
-   "player_id": "013403",
    "source": "basketnews"
   },
   {
@@ -294,7 +217,7 @@
    "label": "Out",
    "status": "out",
    "until": "Round 20",
-   "note": "Deregistered from EuroLeague roster (12.28)",
+   "note": "Deregistered from EuroLeague roster (12.28), expected to be loaned to ASVEL",
    "team": "RED",
    "player_id": "014728",
    "source": "basketnews"
@@ -308,17 +231,6 @@
    "note": "Out indefinitely, as he's not included in official Euroleague roster",
    "team": "RED",
    "player_id": null,
-   "source": "basketnews"
-  },
-  {
-   "name": "Andrej Bjelic",
-   "team_name": "Crvena zvezda Meridianbet",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "DNP in Rounds 1-17 and 19 (coach's decision). DNP in the domestic league (12.27)",
-   "team": "RED",
-   "player_id": "012806",
    "source": "basketnews"
   },
   {
@@ -445,8 +357,8 @@
   {
    "name": "Kilian Fischer",
    "team_name": "FC Bayern Munich",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 2-19 (coach's decision)",
    "team": "MUN",
@@ -454,32 +366,10 @@
    "source": "basketnews"
   },
   {
-   "name": "Eugene German",
-   "team_name": "FC Bayern Munich",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 19",
-   "note": "New signing (12.21). Played in the domestic league (12.26-28)",
-   "team": "MUN",
-   "player_id": "015152",
-   "source": "basketnews"
-  },
-  {
-   "name": "Justus Hollatz",
-   "team_name": "FC Bayern Munich",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 20",
-   "note": "DNP in Round 19 (illness). Played in the domestic league (12.26-28)",
-   "team": "MUN",
-   "player_id": "009513",
-   "source": "basketnews"
-  },
-  {
    "name": "Johannes Voigtmann",
    "team_name": "FC Bayern Munich",
-   "label": "Expected",
-   "status": "probable",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Round 19 (undisclosed). Played in the domestic league (12.26-28)",
    "team": "MUN",
@@ -643,8 +533,8 @@
   {
    "name": "Juhann Begarin",
    "team_name": "LDLC ASVEL Villeurbanne",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 17-19 (hamstring muscle injury). DNP in the domestic league (12.28)",
    "team": "ASV",
@@ -665,8 +555,8 @@
   {
    "name": "Bodian Massa",
    "team_name": "LDLC ASVEL Villeurbanne",
-   "label": "Doubtful",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "Suffered an injury in the domestic league on Monday",
    "team": "ASV",
@@ -682,17 +572,6 @@
    "note": "Expected to miss at least two months with severe left ankle sprain as of 12.20",
    "team": "ASV",
    "player_id": "006832",
-   "source": "basketnews"
-  },
-  {
-   "name": "Lorenz Sanz",
-   "team_name": "LDLC ASVEL Villeurbanne",
-   "label": "Uncertain",
-   "status": "doubtful",
-   "until": "Round 20",
-   "note": "DNP in Rounds 10-19 (coach's decision). Played in the domestic eague (12.28)",
-   "team": "ASV",
-   "player_id": "014597",
    "source": "basketnews"
   },
   {
@@ -764,10 +643,10 @@
   {
    "name": "Bryant Dunston",
    "team_name": "Olympiacos",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
-   "note": "Missed domestic game (12.27)",
+   "note": "Not registered for Round 20 (coach's decision), missed domestic game (12.27)",
    "team": "OLY",
    "player_id": "003048",
    "source": "basketnews"
@@ -924,28 +803,6 @@
    "note": "Out since Round 14 (fractured right little finger). Expected to return in late January",
    "team": "PRS",
    "player_id": "015143",
-   "source": "basketnews"
-  },
-  {
-   "name": "Maozinha Pereira",
-   "team_name": "Paris Basketball",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 20",
-   "note": "DNP in Rounds 15-19 (undisclosed). Played in the domestic league (12.26)",
-   "team": "PRS",
-   "player_id": "014801",
-   "source": "basketnews"
-  },
-  {
-   "name": "Jared Rhoden",
-   "team_name": "Paris Basketball",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 20",
-   "note": "DNP in Rounds 17-19 (undisclosed). Played in the domestic league (12.26)",
-   "team": "PRS",
-   "player_id": "014178",
    "source": "basketnews"
   },
   {
@@ -1114,21 +971,10 @@
    "source": "basketnews"
   },
   {
-   "name": "Derrick Alston Jr.",
-   "team_name": "Virtus Bologna",
-   "label": "Expected",
-   "status": "probable",
-   "until": "Round 20",
-   "note": "Expected to return after DNP in Round 19 (significant right-hand contusion). DNP in the domestic league (12.26)",
-   "team": "VIR",
-   "player_id": "014005",
-   "source": "basketnews"
-  },
-  {
    "name": "Matteo Baiocchi",
    "team_name": "Virtus Bologna",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 1-19 (coach's decision). DNP in the domestic league (12.26)",
    "team": "VIR",
@@ -1149,8 +995,8 @@
   {
    "name": "Francesco Ferrari",
    "team_name": "Virtus Bologna",
-   "label": "Uncertain",
-   "status": "doubtful",
+   "label": "Out",
+   "status": "out",
    "until": "Round 20",
    "note": "DNP in Rounds 13-19 (coach's decision). Played in the domestic league (12.26)",
    "team": "VIR",
