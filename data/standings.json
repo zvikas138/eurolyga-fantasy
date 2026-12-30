@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T21:42:35+00:00",
- "games_played": 199,
- "games_left": 181,
+ "updated": "2026-12-30T23:34:13+00:00",
+ "games_played": 200,
+ "games_left": 180,
  "sims": 5000,
  "zones": {
   "playoffs": 6,
@@ -32,10 +32,10 @@
    "rating": 9.4,
    "coach": "G. Bartzokas",
    "proj_w": 29.5,
-   "p_top4": 0.995,
+   "p_top4": 0.992,
    "p_top6": 1.0,
    "p_top10": 1.0,
-   "p_first": 0.807
+   "p_first": 0.801
   },
   {
    "pos": 2,
@@ -60,11 +60,11 @@
    "streak": "W7",
    "rating": 4.6,
    "coach": "S. Jasikevicius",
-   "proj_w": 26.0,
-   "p_top4": 0.797,
-   "p_top6": 0.955,
-   "p_top10": 1.0,
-   "p_first": 0.098
+   "proj_w": 26.1,
+   "p_top4": 0.794,
+   "p_top6": 0.959,
+   "p_top10": 0.999,
+   "p_first": 0.107
   },
   {
    "pos": 3,
@@ -89,11 +89,11 @@
    "streak": "W2",
    "rating": 5.2,
    "coach": "X. Albert",
-   "proj_w": 25.5,
-   "p_top4": 0.73,
-   "p_top6": 0.943,
+   "proj_w": 25.4,
+   "p_top4": 0.701,
+   "p_top6": 0.938,
    "p_top10": 0.999,
-   "p_first": 0.053
+   "p_first": 0.044
   },
   {
    "pos": 4,
@@ -119,13 +119,42 @@
    "rating": 2.9,
    "coach": "X. Pascual",
    "proj_w": 24.6,
-   "p_top4": 0.523,
-   "p_top6": 0.871,
+   "p_top4": 0.499,
+   "p_top6": 0.877,
    "p_top10": 0.994,
    "p_first": 0.014
   },
   {
    "pos": 5,
+   "team": "RED",
+   "name": "Crvena Zvezda Meridianbet Belgrade",
+   "short": "Crvena Zvezda",
+   "gp": 20,
+   "w": 13,
+   "l": 7,
+   "pf": 1760,
+   "pa": 1663,
+   "diff": 97,
+   "home": "6-3",
+   "away": "7-4",
+   "last5": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "streak": "W5",
+   "rating": 4.3,
+   "coach": "I. Navarro",
+   "proj_w": 24.2,
+   "p_top4": 0.517,
+   "p_top6": 0.818,
+   "p_top10": 0.989,
+   "p_first": 0.022
+  },
+  {
+   "pos": 6,
    "team": "PAN",
    "name": "Panathinaikos AKTOR Athens",
    "short": "Panathinaikos",
@@ -148,39 +177,10 @@
    "rating": 3.7,
    "coach": "Z. Obradovic",
    "proj_w": 23.9,
-   "p_top4": 0.428,
-   "p_top6": 0.802,
-   "p_top10": 0.987,
-   "p_first": 0.013
-  },
-  {
-   "pos": 6,
-   "team": "RED",
-   "name": "Crvena Zvezda Meridianbet Belgrade",
-   "short": "Crvena Zvezda",
-   "gp": 19,
-   "w": 12,
-   "l": 7,
-   "pf": 1680,
-   "pa": 1590,
-   "diff": 90,
-   "home": "6-3",
-   "away": "6-4",
-   "last5": [
-    "L",
-    "W",
-    "W",
-    "W",
-    "W"
-   ],
-   "streak": "W4",
-   "rating": 4.0,
-   "coach": "I. Navarro",
-   "proj_w": 23.6,
-   "p_top4": 0.403,
-   "p_top6": 0.736,
-   "p_top10": 0.974,
-   "p_first": 0.014
+   "p_top4": 0.395,
+   "p_top6": 0.787,
+   "p_top10": 0.989,
+   "p_first": 0.011
   },
   {
    "pos": 7,
@@ -205,10 +205,10 @@
    "streak": "W1",
    "rating": -1.7,
    "coach": "J. Penarroya",
-   "proj_w": 19.0,
+   "proj_w": 18.9,
    "p_top4": 0.005,
-   "p_top6": 0.051,
-   "p_top10": 0.479,
+   "p_top6": 0.042,
+   "p_top10": 0.475,
    "p_first": 0.0
   },
   {
@@ -232,7 +232,7 @@
     "W"
    ],
    "streak": "W9",
-   "rating": 3.8,
+   "rating": 3.7,
    "coach": "L. Banchi",
    "coach_since": "2026-11-11T14:36:29Z",
    "coach_record": [
@@ -240,9 +240,9 @@
     1
    ],
    "proj_w": 20.6,
-   "p_top4": 0.038,
-   "p_top6": 0.189,
-   "p_top10": 0.767,
+   "p_top4": 0.031,
+   "p_top6": 0.173,
+   "p_top10": 0.787,
    "p_first": 0.0
   },
   {
@@ -274,9 +274,9 @@
     1
    ],
    "proj_w": 19.4,
-   "p_top4": 0.007,
-   "p_top6": 0.066,
-   "p_top10": 0.552,
+   "p_top4": 0.008,
+   "p_top6": 0.063,
+   "p_top10": 0.575,
    "p_first": 0.0
   },
   {
@@ -284,28 +284,28 @@
    "team": "PRS",
    "name": "Paris Basketball",
    "short": "Paris",
-   "gp": 19,
+   "gp": 20,
    "w": 10,
-   "l": 9,
-   "pf": 1683,
-   "pa": 1719,
-   "diff": -36,
-   "home": "4-5",
+   "l": 10,
+   "pf": 1756,
+   "pa": 1799,
+   "diff": -43,
+   "home": "4-6",
    "away": "6-4",
    "last5": [
     "W",
-    "W",
+    "L",
     "L",
     "L",
     "L"
    ],
-   "streak": "L3",
-   "rating": -0.4,
+   "streak": "L4",
+   "rating": -0.7,
    "coach": "M. Lefevre",
-   "proj_w": 19.1,
-   "p_top4": 0.008,
-   "p_top6": 0.055,
-   "p_top10": 0.477,
+   "proj_w": 18.5,
+   "p_top4": 0.003,
+   "p_top6": 0.026,
+   "p_top10": 0.375,
    "p_first": 0.0
   },
   {
@@ -331,10 +331,10 @@
    "streak": "L2",
    "rating": 3.7,
    "coach": "P. Martinez",
-   "proj_w": 20.9,
-   "p_top4": 0.05,
-   "p_top6": 0.231,
-   "p_top10": 0.823,
+   "proj_w": 20.8,
+   "p_top4": 0.045,
+   "p_top6": 0.221,
+   "p_top10": 0.825,
    "p_first": 0.0
   },
   {
@@ -365,10 +365,10 @@
     2,
     0
    ],
-   "proj_w": 19.4,
-   "p_top4": 0.014,
-   "p_top6": 0.082,
-   "p_top10": 0.539,
+   "proj_w": 19.5,
+   "p_top4": 0.01,
+   "p_top6": 0.079,
+   "p_top10": 0.569,
    "p_first": 0.0
   },
   {
@@ -394,10 +394,10 @@
    "streak": "L1",
    "rating": -2.0,
    "coach": "A. Mumbru",
-   "proj_w": 17.5,
+   "proj_w": 17.6,
    "p_top4": 0.001,
-   "p_top6": 0.011,
-   "p_top10": 0.193,
+   "p_top6": 0.01,
+   "p_top10": 0.197,
    "p_first": 0.0
   },
   {
@@ -425,7 +425,7 @@
    "coach": "A. Sekulic",
    "proj_w": 17.1,
    "p_top4": 0.001,
-   "p_top6": 0.006,
+   "p_top6": 0.005,
    "p_top10": 0.141,
    "p_first": 0.0
   },
@@ -454,8 +454,8 @@
    "coach": "P. Laso",
    "proj_w": 16.0,
    "p_top4": 0.0,
-   "p_top6": 0.002,
-   "p_top10": 0.07,
+   "p_top6": 0.001,
+   "p_top10": 0.075,
    "p_first": 0.0
   },
   {
@@ -484,7 +484,7 @@
    "proj_w": 13.4,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.002,
+   "p_top10": 0.003,
    "p_first": 0.0
   },
   {
@@ -515,10 +515,10 @@
     5,
     10
    ],
-   "proj_w": 13.5,
+   "proj_w": 13.4,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.004,
+   "p_top10": 0.006,
    "p_first": 0.0
   },
   {
@@ -544,7 +544,7 @@
    "streak": "L1",
    "rating": -3.5,
    "coach": "O. Kattash",
-   "proj_w": 12.0,
+   "proj_w": 12.1,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
@@ -573,7 +573,7 @@
    "streak": "L3",
    "rating": -4.6,
    "coach": "A. Gavel",
-   "proj_w": 11.1,
+   "proj_w": 11.0,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
@@ -602,7 +602,7 @@
    "streak": "L11",
    "rating": -9.2,
    "coach": "T. Parker",
-   "proj_w": 8.0,
+   "proj_w": 7.9,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
