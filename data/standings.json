@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:34:13+00:00",
+ "updated": "2026-12-31T01:59:36+00:00",
  "games_played": 200,
  "games_left": 180,
  "sims": 5000,
@@ -32,10 +32,10 @@
    "rating": 9.4,
    "coach": "G. Bartzokas",
    "proj_w": 29.5,
-   "p_top4": 0.992,
+   "p_top4": 0.993,
    "p_top6": 1.0,
    "p_top10": 1.0,
-   "p_first": 0.801
+   "p_first": 0.805
   },
   {
    "pos": 2,
@@ -61,10 +61,10 @@
    "rating": 4.6,
    "coach": "S. Jasikevicius",
    "proj_w": 26.1,
-   "p_top4": 0.794,
-   "p_top6": 0.959,
+   "p_top4": 0.792,
+   "p_top6": 0.956,
    "p_top10": 0.999,
-   "p_first": 0.107
+   "p_first": 0.105
   },
   {
    "pos": 3,
@@ -90,10 +90,10 @@
    "rating": 5.2,
    "coach": "X. Albert",
    "proj_w": 25.4,
-   "p_top4": 0.701,
-   "p_top6": 0.938,
-   "p_top10": 0.999,
-   "p_first": 0.044
+   "p_top4": 0.693,
+   "p_top6": 0.931,
+   "p_top10": 0.998,
+   "p_first": 0.042
   },
   {
    "pos": 4,
@@ -119,10 +119,10 @@
    "rating": 2.9,
    "coach": "X. Pascual",
    "proj_w": 24.6,
-   "p_top4": 0.499,
-   "p_top6": 0.877,
+   "p_top4": 0.5,
+   "p_top6": 0.881,
    "p_top10": 0.994,
-   "p_first": 0.014
+   "p_first": 0.015
   },
   {
    "pos": 5,
@@ -147,11 +147,11 @@
    "streak": "W5",
    "rating": 4.3,
    "coach": "I. Navarro",
-   "proj_w": 24.2,
-   "p_top4": 0.517,
-   "p_top6": 0.818,
+   "proj_w": 24.3,
+   "p_top4": 0.52,
+   "p_top6": 0.824,
    "p_top10": 0.989,
-   "p_first": 0.022
+   "p_first": 0.021
   },
   {
    "pos": 6,
@@ -177,10 +177,10 @@
    "rating": 3.7,
    "coach": "Z. Obradovic",
    "proj_w": 23.9,
-   "p_top4": 0.395,
-   "p_top6": 0.787,
+   "p_top4": 0.402,
+   "p_top6": 0.791,
    "p_top10": 0.989,
-   "p_first": 0.011
+   "p_first": 0.012
   },
   {
    "pos": 7,
@@ -207,8 +207,8 @@
    "coach": "J. Penarroya",
    "proj_w": 18.9,
    "p_top4": 0.005,
-   "p_top6": 0.042,
-   "p_top10": 0.475,
+   "p_top6": 0.043,
+   "p_top10": 0.478,
    "p_first": 0.0
   },
   {
@@ -240,8 +240,8 @@
     1
    ],
    "proj_w": 20.6,
-   "p_top4": 0.031,
-   "p_top6": 0.173,
+   "p_top4": 0.033,
+   "p_top6": 0.174,
    "p_top10": 0.787,
    "p_first": 0.0
   },
@@ -276,7 +276,7 @@
    "proj_w": 19.4,
    "p_top4": 0.008,
    "p_top6": 0.063,
-   "p_top10": 0.575,
+   "p_top10": 0.576,
    "p_first": 0.0
   },
   {
@@ -305,7 +305,7 @@
    "proj_w": 18.5,
    "p_top4": 0.003,
    "p_top6": 0.026,
-   "p_top10": 0.375,
+   "p_top10": 0.374,
    "p_first": 0.0
   },
   {
@@ -332,9 +332,9 @@
    "rating": 3.7,
    "coach": "P. Martinez",
    "proj_w": 20.8,
-   "p_top4": 0.045,
+   "p_top4": 0.042,
    "p_top6": 0.221,
-   "p_top10": 0.825,
+   "p_top10": 0.821,
    "p_first": 0.0
   },
   {
@@ -365,10 +365,10 @@
     2,
     0
    ],
-   "proj_w": 19.5,
-   "p_top4": 0.01,
-   "p_top6": 0.079,
-   "p_top10": 0.569,
+   "proj_w": 19.4,
+   "p_top4": 0.009,
+   "p_top6": 0.074,
+   "p_top10": 0.565,
    "p_first": 0.0
   },
   {
@@ -394,10 +394,10 @@
    "streak": "L1",
    "rating": -2.0,
    "coach": "A. Mumbru",
-   "proj_w": 17.6,
-   "p_top4": 0.001,
+   "proj_w": 17.5,
+   "p_top4": 0.0,
    "p_top6": 0.01,
-   "p_top10": 0.197,
+   "p_top10": 0.196,
    "p_first": 0.0
   },
   {
@@ -426,7 +426,7 @@
    "proj_w": 17.1,
    "p_top4": 0.001,
    "p_top6": 0.005,
-   "p_top10": 0.141,
+   "p_top10": 0.147,
    "p_first": 0.0
   },
   {
@@ -455,7 +455,7 @@
    "proj_w": 16.0,
    "p_top4": 0.0,
    "p_top6": 0.001,
-   "p_top10": 0.075,
+   "p_top10": 0.077,
    "p_first": 0.0
   },
   {
@@ -573,7 +573,7 @@
    "streak": "L3",
    "rating": -4.6,
    "coach": "A. Gavel",
-   "proj_w": 11.0,
+   "proj_w": 11.1,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
@@ -602,7 +602,7 @@
    "streak": "L11",
    "rating": -9.2,
    "coach": "T. Parker",
-   "proj_w": 7.9,
+   "proj_w": 8.0,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
