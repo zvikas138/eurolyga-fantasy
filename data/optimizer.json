@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:04:55+00:00",
+ "updated": "2026-12-31T21:35:39+00:00",
  "round": 21,
  "ideal": {
   "players": [
@@ -62,7 +62,7 @@
   },
   "captain": "012878",
   "cost": 99.8,
-  "points": 171.1
+  "points": 170.9
  },
  "ideal_h": {
   "rounds": [
@@ -130,7 +130,7 @@
   },
   "captain": "003469",
   "cost": 100.0,
-  "points": 404.1
+  "points": 404.0
  },
  "horizon_weights": [
   1.0,
