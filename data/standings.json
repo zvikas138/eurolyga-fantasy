@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:35:39+00:00",
+ "updated": "2026-12-31T22:39:43+00:00",
  "games_played": 200,
  "games_left": 180,
  "sims": 5000,
@@ -32,10 +32,10 @@
    "rating": 9.4,
    "coach": "G. Bartzokas",
    "proj_w": 29.5,
-   "p_top4": 0.993,
+   "p_top4": 0.994,
    "p_top6": 1.0,
    "p_top10": 1.0,
-   "p_first": 0.805
+   "p_first": 0.807
   },
   {
    "pos": 2,
@@ -61,10 +61,10 @@
    "rating": 4.6,
    "coach": "S. Jasikevicius",
    "proj_w": 26.1,
-   "p_top4": 0.793,
-   "p_top6": 0.956,
+   "p_top4": 0.792,
+   "p_top6": 0.957,
    "p_top10": 0.999,
-   "p_first": 0.103
+   "p_first": 0.102
   },
   {
    "pos": 3,
@@ -91,8 +91,8 @@
    "coach": "X. Albert",
    "proj_w": 25.4,
    "p_top4": 0.702,
-   "p_top6": 0.94,
-   "p_top10": 0.999,
+   "p_top6": 0.941,
+   "p_top10": 0.998,
    "p_first": 0.04
   },
   {
@@ -119,10 +119,10 @@
    "rating": 2.9,
    "coach": "X. Pascual",
    "proj_w": 24.5,
-   "p_top4": 0.489,
-   "p_top6": 0.874,
-   "p_top10": 0.995,
-   "p_first": 0.014
+   "p_top4": 0.491,
+   "p_top6": 0.869,
+   "p_top10": 0.994,
+   "p_first": 0.013
   },
   {
    "pos": 5,
@@ -148,10 +148,10 @@
    "rating": 4.3,
    "coach": "I. Navarro",
    "proj_w": 24.3,
-   "p_top4": 0.516,
-   "p_top6": 0.822,
-   "p_top10": 0.988,
-   "p_first": 0.023
+   "p_top4": 0.524,
+   "p_top6": 0.829,
+   "p_top10": 0.987,
+   "p_first": 0.024
   },
   {
    "pos": 6,
@@ -177,10 +177,10 @@
    "rating": 3.7,
    "coach": "Z. Obradovic",
    "proj_w": 23.9,
-   "p_top4": 0.404,
-   "p_top6": 0.797,
-   "p_top10": 0.99,
-   "p_first": 0.015
+   "p_top4": 0.397,
+   "p_top6": 0.795,
+   "p_top10": 0.989,
+   "p_first": 0.014
   },
   {
    "pos": 7,
@@ -207,8 +207,8 @@
    "coach": "J. Penarroya",
    "proj_w": 19.0,
    "p_top4": 0.004,
-   "p_top6": 0.048,
-   "p_top10": 0.493,
+   "p_top6": 0.047,
+   "p_top10": 0.483,
    "p_first": 0.0
   },
   {
@@ -240,7 +240,7 @@
     1
    ],
    "proj_w": 20.6,
-   "p_top4": 0.032,
+   "p_top4": 0.031,
    "p_top6": 0.171,
    "p_top10": 0.778,
    "p_first": 0.0
@@ -275,8 +275,8 @@
    ],
    "proj_w": 19.4,
    "p_top4": 0.008,
-   "p_top6": 0.066,
-   "p_top10": 0.561,
+   "p_top6": 0.06,
+   "p_top10": 0.559,
    "p_first": 0.0
   },
   {
@@ -304,8 +304,8 @@
    "coach": "M. Lefevre",
    "proj_w": 18.5,
    "p_top4": 0.002,
-   "p_top6": 0.022,
-   "p_top10": 0.38,
+   "p_top6": 0.023,
+   "p_top10": 0.382,
    "p_first": 0.0
   },
   {
@@ -331,10 +331,10 @@
    "streak": "L2",
    "rating": 3.8,
    "coach": "P. Martinez",
-   "proj_w": 20.8,
+   "proj_w": 20.9,
    "p_top4": 0.042,
-   "p_top6": 0.21,
-   "p_top10": 0.828,
+   "p_top6": 0.216,
+   "p_top10": 0.831,
    "p_first": 0.0
   },
   {
@@ -366,9 +366,9 @@
     0
    ],
    "proj_w": 19.4,
-   "p_top4": 0.014,
-   "p_top6": 0.077,
-   "p_top10": 0.561,
+   "p_top4": 0.013,
+   "p_top6": 0.073,
+   "p_top10": 0.563,
    "p_first": 0.0
   },
   {
@@ -425,7 +425,7 @@
    "coach": "A. Sekulic",
    "proj_w": 17.1,
    "p_top4": 0.0,
-   "p_top6": 0.006,
+   "p_top6": 0.007,
    "p_top10": 0.154,
    "p_first": 0.0
   },
@@ -450,12 +450,12 @@
     "W"
    ],
    "streak": "W1",
-   "rating": -0.9,
+   "rating": -1.0,
    "coach": "P. Laso",
    "proj_w": 16.0,
    "p_top4": 0.0,
    "p_top6": 0.002,
-   "p_top10": 0.073,
+   "p_top10": 0.076,
    "p_first": 0.0
   },
   {
@@ -481,10 +481,10 @@
    "streak": "W1",
    "rating": -4.1,
    "coach": "D. Alimpijevic",
-   "proj_w": 13.4,
+   "proj_w": 13.5,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.002,
+   "p_top10": 0.004,
    "p_first": 0.0
   },
   {
@@ -518,7 +518,7 @@
    "proj_w": 13.4,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.006,
+   "p_top10": 0.004,
    "p_first": 0.0
   },
   {
@@ -544,7 +544,7 @@
    "streak": "L1",
    "rating": -3.5,
    "coach": "O. Kattash",
-   "proj_w": 12.0,
+   "proj_w": 12.1,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
@@ -602,7 +602,7 @@
    "streak": "L11",
    "rating": -9.2,
    "coach": "T. Parker",
-   "proj_w": 7.9,
+   "proj_w": 8.0,
    "p_top4": 0.0,
    "p_top6": 0.0,
    "p_top10": 0.0,
