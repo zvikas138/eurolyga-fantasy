@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:39:43+00:00",
+ "updated": "2027-01-01T02:14:13+00:00",
  "games_played": 200,
  "games_left": 180,
  "sims": 5000,
@@ -35,7 +35,7 @@
    "p_top4": 0.994,
    "p_top6": 1.0,
    "p_top10": 1.0,
-   "p_first": 0.807
+   "p_first": 0.811
   },
   {
    "pos": 2,
@@ -61,10 +61,10 @@
    "rating": 4.6,
    "coach": "S. Jasikevicius",
    "proj_w": 26.1,
-   "p_top4": 0.792,
-   "p_top6": 0.957,
-   "p_top10": 0.999,
-   "p_first": 0.102
+   "p_top4": 0.793,
+   "p_top6": 0.954,
+   "p_top10": 1.0,
+   "p_first": 0.104
   },
   {
    "pos": 3,
@@ -90,10 +90,10 @@
    "rating": 5.2,
    "coach": "X. Albert",
    "proj_w": 25.4,
-   "p_top4": 0.702,
-   "p_top6": 0.941,
-   "p_top10": 0.998,
-   "p_first": 0.04
+   "p_top4": 0.705,
+   "p_top6": 0.94,
+   "p_top10": 0.999,
+   "p_first": 0.036
   },
   {
    "pos": 4,
@@ -119,9 +119,9 @@
    "rating": 2.9,
    "coach": "X. Pascual",
    "proj_w": 24.5,
-   "p_top4": 0.491,
-   "p_top6": 0.869,
-   "p_top10": 0.994,
+   "p_top4": 0.485,
+   "p_top6": 0.871,
+   "p_top10": 0.995,
    "p_first": 0.013
   },
   {
@@ -145,13 +145,13 @@
     "W"
    ],
    "streak": "W5",
-   "rating": 4.3,
+   "rating": 4.2,
    "coach": "I. Navarro",
-   "proj_w": 24.3,
-   "p_top4": 0.524,
-   "p_top6": 0.829,
-   "p_top10": 0.987,
-   "p_first": 0.024
+   "proj_w": 24.2,
+   "p_top4": 0.521,
+   "p_top6": 0.821,
+   "p_top10": 0.989,
+   "p_first": 0.022
   },
   {
    "pos": 6,
@@ -177,10 +177,10 @@
    "rating": 3.7,
    "coach": "Z. Obradovic",
    "proj_w": 23.9,
-   "p_top4": 0.397,
-   "p_top6": 0.795,
-   "p_top10": 0.989,
-   "p_first": 0.014
+   "p_top4": 0.4,
+   "p_top6": 0.793,
+   "p_top10": 0.99,
+   "p_first": 0.013
   },
   {
    "pos": 7,
@@ -205,10 +205,10 @@
    "streak": "W1",
    "rating": -1.7,
    "coach": "J. Penarroya",
-   "proj_w": 19.0,
-   "p_top4": 0.004,
-   "p_top6": 0.047,
-   "p_top10": 0.483,
+   "proj_w": 18.9,
+   "p_top4": 0.005,
+   "p_top6": 0.041,
+   "p_top10": 0.479,
    "p_first": 0.0
   },
   {
@@ -240,9 +240,9 @@
     1
    ],
    "proj_w": 20.6,
-   "p_top4": 0.031,
-   "p_top6": 0.171,
-   "p_top10": 0.778,
+   "p_top4": 0.029,
+   "p_top6": 0.176,
+   "p_top10": 0.783,
    "p_first": 0.0
   },
   {
@@ -274,9 +274,9 @@
     1
    ],
    "proj_w": 19.4,
-   "p_top4": 0.008,
-   "p_top6": 0.06,
-   "p_top10": 0.559,
+   "p_top4": 0.01,
+   "p_top6": 0.061,
+   "p_top10": 0.566,
    "p_first": 0.0
   },
   {
@@ -304,8 +304,8 @@
    "coach": "M. Lefevre",
    "proj_w": 18.5,
    "p_top4": 0.002,
-   "p_top6": 0.023,
-   "p_top10": 0.382,
+   "p_top6": 0.025,
+   "p_top10": 0.375,
    "p_first": 0.0
   },
   {
@@ -331,10 +331,10 @@
    "streak": "L2",
    "rating": 3.8,
    "coach": "P. Martinez",
-   "proj_w": 20.9,
-   "p_top4": 0.042,
-   "p_top6": 0.216,
-   "p_top10": 0.831,
+   "proj_w": 20.8,
+   "p_top4": 0.043,
+   "p_top6": 0.22,
+   "p_top10": 0.823,
    "p_first": 0.0
   },
   {
@@ -367,8 +367,8 @@
    ],
    "proj_w": 19.4,
    "p_top4": 0.013,
-   "p_top6": 0.073,
-   "p_top10": 0.563,
+   "p_top6": 0.081,
+   "p_top10": 0.569,
    "p_first": 0.0
   },
   {
@@ -395,9 +395,9 @@
    "rating": -2.0,
    "coach": "A. Mumbru",
    "proj_w": 17.5,
-   "p_top4": 0.001,
-   "p_top6": 0.011,
-   "p_top10": 0.196,
+   "p_top4": 0.0,
+   "p_top6": 0.008,
+   "p_top10": 0.191,
    "p_first": 0.0
   },
   {
@@ -425,8 +425,8 @@
    "coach": "A. Sekulic",
    "proj_w": 17.1,
    "p_top4": 0.0,
-   "p_top6": 0.007,
-   "p_top10": 0.154,
+   "p_top6": 0.006,
+   "p_top10": 0.15,
    "p_first": 0.0
   },
   {
@@ -454,8 +454,8 @@
    "coach": "P. Laso",
    "proj_w": 16.0,
    "p_top4": 0.0,
-   "p_top6": 0.002,
-   "p_top10": 0.076,
+   "p_top6": 0.003,
+   "p_top10": 0.081,
    "p_first": 0.0
   },
   {
@@ -479,7 +479,7 @@
     "W"
    ],
    "streak": "W1",
-   "rating": -4.1,
+   "rating": -4.0,
    "coach": "D. Alimpijevic",
    "proj_w": 13.5,
    "p_top4": 0.0,
@@ -518,7 +518,7 @@
    "proj_w": 13.4,
    "p_top4": 0.0,
    "p_top6": 0.0,
-   "p_top10": 0.004,
+   "p_top10": 0.005,
    "p_first": 0.0
   },
   {
