@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T22:44:44+00:00",
+ "updated": "2027-01-02T02:57:14+00:00",
  "round": 21,
  "ideal": {
   "players": [
@@ -74,7 +74,7 @@
    {
     "id": "008325",
     "slot": "C",
-    "role": "sixth"
+    "role": "starter"
    },
    {
     "id": "014026",
@@ -89,7 +89,7 @@
    {
     "id": "011205",
     "slot": "G",
-    "role": "starter"
+    "role": "sixth"
    },
    {
     "id": "012878",
@@ -124,9 +124,9 @@
   ],
   "coach": "HC_MIL",
   "formation": {
-   "G": 3,
+   "G": 2,
    "F": 1,
-   "C": 1
+   "C": 2
   },
   "captain": "003469",
   "cost": 100.0,
