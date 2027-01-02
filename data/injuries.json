@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:57:09+00:00",
+ "updated": "2027-01-02T12:12:48+00:00",
  "source": "https://basketnews.com/leagues/25-euroleague/injured.html",
  "items": [
   {
@@ -231,17 +231,6 @@
    "note": "DNP in Rounds 11-20 (coach's decision)",
    "team": "BES",
    "player_id": "003783",
-   "source": "basketnews"
-  },
-  {
-   "name": "Patrick Baldwin Jr.",
-   "team_name": "Crvena zvezda Meridianbet",
-   "label": "Out",
-   "status": "out",
-   "until": "Round 21",
-   "note": "Deregistered from EuroLeague roster (12.28), expected to be loaned to ASVEL",
-   "team": "RED",
-   "player_id": "014728",
    "source": "basketnews"
   },
   {
@@ -564,6 +553,17 @@
    "source": "basketnews"
   },
   {
+   "name": "Patrick Baldwin Jr.",
+   "team_name": "LDLC ASVEL Villeurbanne",
+   "label": "Uncertain",
+   "status": "doubtful",
+   "until": "Round 21",
+   "note": "New signing from Crvena Zvezda (12.29)",
+   "team": "ASV",
+   "player_id": null,
+   "source": "basketnews"
+  },
+  {
    "name": "Juhann Begarin",
    "team_name": "LDLC ASVEL Villeurbanne",
    "label": "Uncertain",
@@ -612,7 +612,7 @@
    "team_name": "Maccabi Rapyd Tel Aviv",
    "label": "Out",
    "status": "out",
-   "until": "Round 20",
+   "until": "Round 21",
    "note": "Suffered a partial tear of a right ankle tendon (12.27), out for 6-8 weeks",
    "team": "TEL",
    "player_id": "012597",
@@ -623,7 +623,7 @@
    "team_name": "Maccabi Rapyd Tel Aviv",
    "label": "Out",
    "status": "out",
-   "until": "Round 20",
+   "until": "Round 21",
    "note": "Out indefinitely, as he's not included in official Euroleague roster",
    "team": "TEL",
    "player_id": "015398",
@@ -634,7 +634,7 @@
    "team_name": "Maccabi Rapyd Tel Aviv",
    "label": "Out",
    "status": "out",
-   "until": "Round 20",
+   "until": "Round 21",
    "note": "Will undergo surgery and not expected to return before February (quadriceps tendon partial tear)",
    "team": "TEL",
    "player_id": "010781",
@@ -645,7 +645,7 @@
    "team_name": "Maccabi Rapyd Tel Aviv",
    "label": "Out",
    "status": "out",
-   "until": "Round 20",
+   "until": "Round 21",
    "note": "Deregistered from EuroLeague roster (12.28)",
    "team": "TEL",
    "player_id": "004132",
@@ -1041,8 +1041,8 @@
    "team_name": "Zalgiris Kaunas",
    "label": "Out",
    "status": "out",
-   "until": "Round 20",
-   "note": "DNP in Rounds 15-19 (coach's decision). DNP in domestic action (12.26). Does not travel with the team to Belgrade",
+   "until": "Round 21",
+   "note": "Deregistered from EuroLeague roster (01.01), loaned to Joventut",
    "team": "ZAL",
    "player_id": "013845",
    "source": "basketnews"
@@ -1052,7 +1052,7 @@
    "team_name": "Zalgiris Kaunas",
    "label": "Out",
    "status": "out",
-   "until": "Round 20",
+   "until": "Round 21",
    "note": "Out indefinitely with foot injury",
    "team": "ZAL",
    "player_id": "002676",
@@ -1063,7 +1063,7 @@
    "team_name": "Zalgiris Kaunas",
    "label": "Out",
    "status": "out",
-   "until": "Round 20",
+   "until": "Round 21",
    "note": "Underwent knee surgery after an injury playing for national team (12.04). Will miss about five months",
    "team": "ZAL",
    "player_id": "007513",
@@ -1072,9 +1072,9 @@
   {
    "name": "Maodo Lo",
    "team_name": "Zalgiris Kaunas",
-   "label": "Out",
-   "status": "out",
-   "until": "Round 20",
+   "label": "Uncertain",
+   "status": "doubtful",
+   "until": "Round 21",
    "note": "Ruled out for Round 20 (virus). Played in the domestic league (12.26)",
    "team": "ZAL",
    "player_id": "007032",
